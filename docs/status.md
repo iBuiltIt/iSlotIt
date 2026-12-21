@@ -8,17 +8,20 @@ Updated 2026-12-21.
   Mac and iPhone. The signed development builds launched on Mac and
   iPhone 13 with the original bundle IDs and development iCloud. The
   iPhone test build keeps the checkmark icon. Mac About showed the new
-  icon, wordmark and terms. The owner’s walkthrough is next.
+  icon, wordmark and terms. The owner’s review of both manuals is next.
+- The text and pictures in both signed builds match the regenerated
+  [Help editions](help.md). Mac Help opened on the iSlotIt™ cover.
+  Use ™ on the About wordmarks, README heading and Help covers.
+  Omit it from the icons, menus, titles and filenames.
+- Both review builds use the checked-in GRDB 7.12.0 pin. Check
+  `Package.resolved` on the next build. Xcode automatically selected
+  7.12.1 on the first build in the renamed checkout.
 - Both unsigned Release builds passed, including Intel and Apple silicon
   on Mac with the verification ID. Two iPhone simulator tests passed for
   booking a repeat, Help, About, notices and backup controls. All seven
   build-tool tests and 52 focused Swift tests passed after using a fixed
   clock for the backup reader test. The full Swift run was stopped to
   let the builds proceed. No new two-device sync check was performed.
-- Both [Help editions](help.md) now use iSlotIt and include the updated
-  screenshots. The next app builds will bundle them. The installed builds
-  still have the earlier Help. Use ™ on the About wordmarks, README heading
-  and Help covers. Omit it from the icons, menus, titles and filenames.
 - Keep both App Store Connect records, all bundle IDs, iCloud containers,
   zone names, saved paths and the backup format unchanged. No migration
   or reset is needed. The current TestFlight builds still use SlotIt.
