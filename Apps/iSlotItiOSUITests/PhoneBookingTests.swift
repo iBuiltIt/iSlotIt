@@ -1100,19 +1100,7 @@ final class PhoneBookingTests: XCTestCase {
         app.buttons["save-planned-attendees"].tap()
         XCTAssertTrue(app.buttons["save-planned-attendees"].waitForNonExistence(timeout: 8))
 
-        func toggleFilter() {
-            let filter = element("client-filter", in: app)
-            if !filter.exists || !filter.isHittable { app.buttons["More"].tap() }
-            let action = filter.exists ? filter : labelled("Filter by client", in: app)
-            XCTAssertTrue(action.waitForExistence(timeout: 5))
-            action.tap()
-        }
-        toggleFilter()
-        let sam = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@ AND label == %@",
-                                                   "client-filter.client.", "Sam Example")).firstMatch
-        XCTAssertTrue(sam.waitForExistence(timeout: 5))
-        sam.tap()
-        toggleFilter()
+        applyClientFilter(toggling: ["Sam Example"], in: app)
         XCTAssertTrue(element("day.visit.\(other)", in: app).waitForNonExistence(timeout: 5))
         XCTAssertTrue(visit.exists)
         for period in ["Week", "Month"] {
@@ -1120,6 +1108,71 @@ final class PhoneBookingTests: XCTestCase {
             XCTAssertTrue(element("calendar.visit.\(id)", in: app).waitForExistence(timeout: 8))
             XCTAssertFalse(element("calendar.visit.\(other)", in: app).exists)
         }
+        tapToolbarItem("client-filter.clear", label: "Clear client filter", in: app)
+        XCTAssertTrue(element("calendar.visit.\(other)", in: app).waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testWeekCanChangeAndClearClientFilterWithoutUndoActions() {
+        // With no edits, the active filter is the only content of More on a folded Duo.
+        let app = launchSamplePractice(boundaryDate: "2026-03-01")
+        XCTAssertTrue(element("day.previous", in: app).waitForExistence(timeout: 10))
+        labelled("Week", in: app).tap()
+        func visit(_ name: String) -> XCUIElement {
+            app.descendants(matching: .any).matching(NSPredicate(
+                format: "identifier BEGINSWITH %@ AND label CONTAINS %@", "calendar.visit.", name)).firstMatch
+        }
+        let avery = visit("Avery Example")
+        let robin = visit("Robin Example")
+        XCTAssertTrue(avery.waitForExistence(timeout: 8))
+        XCTAssertTrue(robin.exists)
+        applyClientFilter(toggling: ["Avery Example"], in: app)
+        XCTAssertTrue(robin.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(avery.exists)
+        applyClientFilter(toggling: ["Avery Example", "Robin Example"], in: app)
+        XCTAssertTrue(robin.waitForExistence(timeout: 5))
+        XCTAssertFalse(avery.exists)
+        tapToolbarItem("client-filter.clear", label: "Clear client filter", in: app)
+        XCTAssertTrue(avery.waitForExistence(timeout: 5))
+        XCTAssertTrue(robin.exists)
+    }
+
+    @MainActor
+    func testDayAndOverviewCanClearEachOthersClientFilter() {
+        let app = launchSamplePractice(boundaryDate: "2026-03-01")
+        let booking = visits(in: app).firstMatch
+        XCTAssertTrue(booking.waitForExistence(timeout: 10))
+        applyClientFilter(toggling: ["Sam Example"], in: app)
+        XCTAssertTrue(booking.waitForNonExistence(timeout: 5))
+
+        openWorkspacePage("Overview", in: app)
+        let empty = labelled("No sessions for the selected clients.", in: app)
+        XCTAssertTrue(empty.waitForExistence(timeout: 8))
+        tapToolbarItem("client-filter.clear", label: "Clear client filter", in: app)
+        let subject = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "overview.subject.")).firstMatch
+        XCTAssertTrue(subject.waitForExistence(timeout: 5))
+        applyClientFilter(toggling: ["Sam Example"], in: app)
+        XCTAssertTrue(empty.waitForExistence(timeout: 5))
+
+        openWorkspacePage("Calendar", in: app)
+        XCTAssertTrue(element("day.previous", in: app).waitForExistence(timeout: 5))
+        XCTAssertFalse(booking.exists)
+        tapToolbarItem("client-filter.clear", label: "Clear client filter", in: app)
+        XCTAssertTrue(booking.waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    private func applyClientFilter(toggling names: [String], in app: XCUIApplication) {
+        tapToolbarItem("client-filter", label: "Filter by client", in: app)
+        for name in names {
+            let matches = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@ AND label == %@",
+                                                           "client-filter.client.", name))
+            XCTAssertTrue(matches.firstMatch.waitForExistence(timeout: 5), app.debugDescription)
+            XCTAssertEqual(matches.count, 1)
+            matches.element.tap()
+        }
+        tapToolbarItem("client-filter", label: "Filter by client", in: app)
+        XCTAssertTrue(element("client-filter.search", in: app).waitForNonExistence(timeout: 5))
     }
 
     @MainActor
@@ -3101,6 +3154,11 @@ final class PhoneBookingTests: XCTestCase {
 
     @MainActor
     private func openDayScheduleActions(in app: XCUIApplication, identifier: String = "day.schedule-actions") {
+        tapToolbarItem(identifier, label: "Calendar actions", in: app)
+    }
+
+    @MainActor
+    private func tapToolbarItem(_ identifier: String, label: String, in app: XCUIApplication) {
         let actions = element(identifier, in: app)
         if actions.exists, actions.isHittable {
             actions.tap()
@@ -3109,7 +3167,7 @@ final class PhoneBookingTests: XCTestCase {
         let more = app.buttons["More"]
         XCTAssertTrue(more.waitForExistence(timeout: 5), app.debugDescription)
         more.tap()
-        let menu = actions.exists ? actions : labelled("Calendar actions", in: app)
+        let menu = actions.exists ? actions : labelled(label, in: app)
         XCTAssertTrue(menu.waitForExistence(timeout: 5), app.debugDescription)
         menu.tap()
     }

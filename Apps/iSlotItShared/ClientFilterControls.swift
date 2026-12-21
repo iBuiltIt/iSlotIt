@@ -1,20 +1,8 @@
 import iSlotItDomain
 import SwiftUI
 
-struct ClientFilterButtons: View {
+struct ClientFilterButtons {
     @Binding var filter: ClientViewFilter
-
-    var body: some View {
-        HStack(spacing: 4) {
-            #if os(iOS)
-            if filter.isActive { clearButton }
-            filterButton
-            #else
-            filterButton
-            if filter.isActive { clearButton }
-            #endif
-        }
-    }
 
     private var filterButton: some View {
         Button(action: { filter.toggleChooser() }) {
@@ -23,8 +11,6 @@ struct ClientFilterButtons: View {
                   : "line.3.horizontal.decrease.circle")
         }
         .labelStyle(.iconOnly)
-        .buttonStyle(.borderless)
-        .modifier(ClientFilterButtonMetrics())
         .accessibilityIdentifier("client-filter")
         .accessibilityValue(filter.isActive ? "On" : (filter.chooserOpen ? "Choosing" : ""))
         .help("Filter by client")
@@ -35,22 +21,32 @@ struct ClientFilterButtons: View {
             Label("Clear client filter", systemImage: "xmark.circle")
         }
         .labelStyle(.iconOnly)
-        .buttonStyle(.borderless)
-        .modifier(ClientFilterButtonMetrics())
         .accessibilityIdentifier("client-filter.clear")
         .help("Clear client filter")
     }
 }
 
-private struct ClientFilterButtonMetrics: ViewModifier {
-    @ViewBuilder func body(content: Content) -> some View {
-        #if os(iOS)
-        content.frame(minWidth: 44, minHeight: 44)
-        #else
-        content
-        #endif
+#if os(iOS)
+extension ClientFilterButtons: ToolbarContent {
+    var body: some ToolbarContent {
+        // More can omit both actions if a single toolbar item contains two buttons.
+        if filter.isActive {
+            ToolbarItem(placement: .topBarTrailing) { clearButton }
+        }
+        ToolbarItem(placement: .topBarTrailing) { filterButton }
     }
 }
+#else
+extension ClientFilterButtons: View {
+    var body: some View {
+        HStack(spacing: 4) {
+            filterButton
+            if filter.isActive { clearButton }
+        }
+        .buttonStyle(.borderless)
+    }
+}
+#endif
 
 struct ClientFilterChooser: View {
     @Binding var filter: ClientViewFilter

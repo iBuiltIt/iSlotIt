@@ -111,7 +111,7 @@ struct PhoneCalendarView<DayContent: View>: View {
                         Button("Today", action: showToday)
                             .accessibilityIdentifier(pagingID("today"))
                     }
-                    ToolbarItem(placement: .topBarTrailing) {
+                    if history.page == .calendar {
                         ClientFilterButtons(filter: clientFilter)
                     }
                     if page.period == .week || page.period == .month {
@@ -179,7 +179,7 @@ struct PhoneCalendarView<DayContent: View>: View {
             .accessibilityIdentifier("calendar.period")
             .padding(.horizontal)
             .padding(.vertical, 8)
-            if clientFilter.wrappedValue.chooserOpen {
+            if history.page == .calendar, clientFilter.wrappedValue.chooserOpen {
                 PhoneClientFilterChooser(practice: practice, filter: clientFilter, dataRevision: dataRevision)
             }
             Divider()

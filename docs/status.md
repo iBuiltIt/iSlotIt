@@ -4,6 +4,11 @@ Updated 2026-12-21.
 
 ## Current focus
 
+- The owner accepted the client filter fix after **iSlotIt Test** launched
+  on the iPhone 13. On the folded iPhone Duo simulator, three UI tests
+  passed, including changing and clearing the filter in Week with nothing
+  to undo and clearing it across Calendar and Overview. Week kept the
+  selection through folding and unfolding.
 - The owner chose **iSlotIt** and approved the artwork and app rename on
   Mac and iPhone. The signed development builds launched on Mac and
   iPhone 13 with the original bundle IDs and development iCloud. The
@@ -13,9 +18,7 @@ Updated 2026-12-21.
   [Help editions](help.md). Mac Help opened on the iSlotIt™ cover.
   Use ™ on the About wordmarks, README heading and Help covers.
   Omit it from the icons, menus, titles and filenames.
-- Both review builds use the checked-in GRDB 7.12.0 pin. Check
-  `Package.resolved` on the next build. Xcode automatically selected
-  7.12.1 on the first build in the renamed checkout.
+- Both review builds and both `Package.resolved` files still use GRDB 7.12.0.
 - Both unsigned Release builds passed, including Intel and Apple silicon
   on Mac with the verification ID. Two iPhone simulator tests passed for
   booking a repeat, Help, About, notices and backup controls. All seven

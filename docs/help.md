@@ -89,4 +89,6 @@ Track pending chapters, wording, and pictures here. For a picture, record
 the edition, chapter, image filename, and state it should show. Remove the
 entry after the revised material is in the generated edition.
 
-No open Help work.
+- iPhone [Overview](../manual/ios/overview.md) should mention **More** (…)
+  when **Filter by client** or **Clear client filter** is tucked away,
+  as [Day and Calendar](../manual/ios/day-calendar.md) does.

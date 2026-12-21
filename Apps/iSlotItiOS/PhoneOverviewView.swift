@@ -69,7 +69,7 @@ struct PhoneOverviewView: View {
                     Button("Today") { select(practice.now) }
                         .accessibilityIdentifier("overview.today")
                 }
-                ToolbarItem(placement: .topBarTrailing) {
+                if isVisible {
                     ClientFilterButtons(filter: clientFilter)
                 }
             }
@@ -123,7 +123,7 @@ struct PhoneOverviewView: View {
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("overview.period.title")
             }
-            if clientFilter.wrappedValue.chooserOpen {
+            if isVisible, clientFilter.wrappedValue.chooserOpen {
                 PhoneClientFilterChooser(practice: practice, filter: clientFilter, dataRevision: dataRevision,
                                          includesHorizontalPadding: false)
             }

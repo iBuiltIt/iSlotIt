@@ -41,6 +41,11 @@ data, backend paths, and native conflict reviews for those records.
   recording attendance. Who pays makes no difference. Selecting several
   people on the same visit counts it once. An unnamed guest has no client
   to select. Blackouts stay visible.
+- On iPhone, keep **Filter by client** and, when a filter is active,
+  **Clear client filter** available in every Calendar view and in Overview.
+  Each action must work from the toolbar or **More**, even when there are
+  no matching visits or changes to undo. Clearing shows everyone again
+  in both Calendar and Overview.
 - Distinguish availability and preferences, standing rules, exceptions, dated
   commitments, confirmations, attendance, and charges. Viewing any period or
   opening an editor is read-only. Derived repeat dates follow effective rules.
