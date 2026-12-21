@@ -15,19 +15,17 @@ Updated 2026-12-21.
   build-tool tests and 52 focused Swift tests passed after using a fixed
   clock for the backup reader test. The full Swift run was stopped to
   let the builds proceed. No new two-device sync check was performed.
-- Both builds still bundle the SlotIt manuals. A separate
-  [Help pass](help.md#open-help-work) awaits approval. Use ™ on the
-  About wordmarks, README heading and Help covers. Omit it from the
-  icons, menus, titles and filenames.
+- Both [Help editions](help.md) now use iSlotIt and include the updated
+  screenshots. The next app builds will bundle them. The installed builds
+  still have the earlier Help. Use ™ on the About wordmarks, README heading
+  and Help covers. Omit it from the icons, menus, titles and filenames.
 - Keep both App Store Connect records, all bundle IDs, iCloud containers,
   zone names, saved paths and the backup format unchanged. No migration
   or reset is needed. The current TestFlight builds still use SlotIt.
   Check availability of **iSlotIt** and **iSlotIt for Mac** in App Store
   Connect before distribution. No upload has been approved.
-- GitHub and `origin` now use `iBuiltIt/iSlotIt`. The owner plans to
-  rename the local checkout and reopen it in Codex between sessions.
-  The project and schemes already use iSlotIt.
-
+- GitHub and `origin` use `iBuiltIt/iSlotIt`. The local checkout,
+  project and schemes use iSlotIt.
 - The owner wants to run the whole practice from either device and approved
   the changes to attendance, payments, notes, recovery, calendar visits,
   group finances and client files. The owner also approved the performance
@@ -453,10 +451,6 @@ Updated 2026-12-21.
   scroll position in iPhone History. On iPhone 13 some longer time ranges
   still wrap when the balance is shown. Shared checks covered recovery after
   clearing drop-in attendance and review for competing outcomes.
-- Both unsigned Release builds passed after the Mac account fix,
-  including Apple silicon and Intel on Mac. Their bundled Help matches
-  the generated editions. Both explain the first Apple Account check.
-  iPhone Help also covers missed changes while the practice is open.
 
 ## Approved work
 

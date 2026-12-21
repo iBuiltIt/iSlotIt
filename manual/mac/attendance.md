@@ -1,6 +1,6 @@
 # Record attendance and add a note
 
-Record who came from Day. If you track payments, SlotIt works out which prepaid session to use when you save attendance.
+Record who came from Day. If you track payments, iSlotIt works out which prepaid session to use when you save attendance.
 
 ## Mark Sam as attended
 
@@ -30,13 +30,13 @@ While you’re editing, **$!** beside a drop-in or group member means the visit�
 
 The count beside a payer shows how many sessions match the visit length and the number of people they cover. **3×1** means three sessions are available for one person. **0×2** means none are available for two.
 
-SlotIt looks for the smallest prepaid session that covers the visit length and the number of people billed together. When two purchases fit equally well, it starts with the older one. The group owner can pay even when they’re away. An attendee with **No Charge** on their profile can be marked present without using anyone’s credit.
+iSlotIt looks for the smallest prepaid session that covers the visit length and the number of people billed together. When two purchases fit equally well, it starts with the older one. The group owner can pay even when they’re away. An attendee with **No Charge** on their profile can be marked present without using anyone’s credit.
 
 If no session fits, you can still save who came. **$!** beside the visit name means a payment is due. [Review the payment](follow-up.md#apply-a-session-to-an-unpaid-visit) from the payer’s History.
 
 ## Correct attendance
 
-Click the saved check or no-show circle in **Day** to reopen **Attendees**, or use **… → Attendees** on its History row. Update the checkboxes and choose **Save**. A different roster changes only this date. SlotIt returns any session that no longer applies and uses one that fits the revised visit.
+Click the saved check or no-show circle in **Day** to reopen **Attendees**, or use **… → Attendees** on its History row. Update the checkboxes and choose **Save**. A different roster changes only this date. iSlotIt returns any session that no longer applies and uses one that fits the revised visit.
 
 To clear the outcome, uncheck **Attendance recorded** and choose **Save**. The time stays booked and any session used for that outcome goes back to the balance it came from. Look in **Needs Attention** to record a finished visit again.
 
@@ -98,7 +98,7 @@ In Day, choose **Resolve Overlapping Attendance…**. Check which session will g
 
 When **Review Billing Conflict…** appears in the attendance editor, compare the saved rates or charging policies before recording the outcome.
 
-![Review Billing Conflict shows two visit rates under Account defaults.](images/mac-billing-policy-conflict.png "Choose which value to keep. If another setting needs review, SlotIt opens it after you save.")
+![Review Billing Conflict shows two visit rates under Account defaults.](images/mac-billing-policy-conflict.png "Choose which value to keep. If another setting needs review, iSlotIt opens it after you save.")
 
 Open **Review Payment…** in Day. For a balance due, [apply a session or record a purchase](follow-up.md#apply-a-session-to-an-unpaid-visit).
 

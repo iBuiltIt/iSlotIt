@@ -8,7 +8,7 @@ Choose **Clients**, open **Sam Reed**, then choose **Buy** under **Sessions**. C
 
 Choose **60 minutes** under **Duration**, set **People per session** to **1 person** and enter 5 in **Sessions**. For a package the buyer will share with a guest, choose two people per session. The number of sessions is how many visits the buyer can pay for. If the combination you want has no price, [set a rate for it in Settings](practice-setup.md#set-your-first-rate).
 
-Check **Price per Session**, the **Subtotal** for all five and any **Discount**. For a special price, change the session price or enter a discount as a percentage or an amount. SlotIt updates the other figures as you type. Check **Charge** for the amount Sam paid and the tax shown beneath it, then choose **Record Purchase**.
+Check **Price per Session**, the **Subtotal** for all five and any **Discount**. For a special price, change the session price or enter a discount as a percentage or an amount. iSlotIt updates the other figures as you type. Check **Charge** for the amount Sam paid and the tax shown beneath it, then choose **Record Purchase**.
 
 ## Check how many visits are left
 
@@ -16,7 +16,7 @@ Look under **Available Sessions** on Sam’s card. You’ll see five 60-minute s
 
 Sessions belong to the person who bought them. If one person pays for a [group](groups.md), buy the package on that person’s card and choose the number of people it should cover.
 
-If SlotIt says session balances may be out of date, choose **Try Again** before quoting a balance. **Sessions remaining (last read)** on a booking form is the last count SlotIt could read. A missing count after a failed refresh tells you the balance is unavailable.
+If iSlotIt says session balances may be out of date, choose **Try Again** before quoting a balance. **Sessions remaining (last read)** on a booking form is the last count iSlotIt could read. A missing count after a failed refresh tells you the balance is unavailable.
 
 ## Find a receipt
 
@@ -34,9 +34,9 @@ To correct a saved receipt, open **Purchase Details** and choose **Edit Purchase
 
 Suppose Sam bought two one-hour visits for two people at $100 each, with no tax or discount. Sam has already used one with a guest. To correct the agreed price, open that receipt, choose **Edit Purchase…**, change **Price per Session** to **90**, and choose **Save Changes**. Open the receipt again. **Sessions** still shows two and **Charge** now shows $180. Sam’s card has one two-person session left.
 
-If you try changing **People per session** to one, SlotIt refuses the change because the visit with the guest used two places. Keep enough places for that visit. The quantity on a corrected receipt must also cover any sessions already used or transferred.
+If you try changing **People per session** to one, iSlotIt refuses the change because the visit with the guest used two places. Keep enough places for that visit. The quantity on a corrected receipt must also cover any sessions already used or transferred.
 
-To remove a purchase later, select its row in **Purchases** and press **Delete**, or open its receipt and choose **Delete Purchase…**. Check the date, amount and session count, then choose **Delete Purchase**. If any sessions have been used or transferred, SlotIt explains why the purchase must stay. If you delete the wrong unused purchase, press **⌘Z** to restore it.
+To remove a purchase later, select its row in **Purchases** and press **Delete**, or open its receipt and choose **Delete Purchase…**. Check the date, amount and session count, then choose **Delete Purchase**. If any sessions have been used or transferred, iSlotIt explains why the purchase must stay. If you delete the wrong unused purchase, press **⌘Z** to restore it.
 
 ## Transfer unused sessions to another client
 
@@ -54,7 +54,7 @@ Open the receipt in personal or group purchase history. If **Review Purchase Con
 
 ![The Price and package choices compare $104.00 and $102.00 for two sessions.](images/mac-purchase-price-conflict.png "Use Price and package to compare how each total was calculated.")
 
-When SlotIt offers **Review Refund Conflict**, check what has already been refunded and how many sessions remain before choosing a refund.
+When iSlotIt offers **Review Refund Conflict**, check what has already been refunded and how many sessions remain before choosing a refund.
 
 If one edit reduced a package and the other added a fixed discount, check the total on each choice. Choose terms that match the sale. When more than one refund competes for the same sessions, select the refunds you want to keep. If the selection exceeds the available sessions, choose fewer refunds before saving.
 
@@ -74,7 +74,7 @@ In Day, right-click either visit and choose **Review Prepaid Session…**. On th
 
 At **Which visit should this payment cover?**, choose the visit that keeps the session and choose **Save Choice**. Both visits stay attended. Open **Review Payment…** on the visit that gave up the session. You can usually [apply another session or record a purchase](follow-up.md#apply-a-session-to-an-unpaid-visit).
 
-If SlotIt says it can’t apply a session to this attendance record, the visit stays unpaid. Check the payer’s card for an earlier receipt before recording another purchase. Choose **Purchases** or, with payment tracking off, **Purchase History**. A new purchase alone won’t settle this visit.
+If iSlotIt says it can’t apply a session to this attendance record, the visit stays unpaid. Check the payer’s card for an earlier receipt before recording another purchase. Choose **Purchases** or, with payment tracking off, **Purchase History**. A new purchase alone won’t settle this visit.
 
 If the visit is on hold, check the booking and prepaid-session issues separately. Open the payment review from the hold row when it offers that action.
 

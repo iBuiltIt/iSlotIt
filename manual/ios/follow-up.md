@@ -1,6 +1,6 @@
 # Follow up on a visit
 
-Tap **Menu → Clients**. A red dot means someone has a visit to check. Turn on **Needs Attention**, open the client’s card, then tap **History**. SlotIt opens to **Needs Attention** when something needs checking now.
+Tap **Menu → Clients**. A red dot means someone has a visit to check. Turn on **Needs Attention**, open the client’s card, then tap **History**. iSlotIt opens to **Needs Attention** when something needs checking now.
 
 Tap **…** beside the visit to see the available actions.
 
@@ -28,7 +28,7 @@ If you see **Choose Payer…**, select the group member who’s paying and choos
 
 **Available to apply** means a session fits and you haven’t used it for this visit yet. Tap **Apply Prepaid Session**, check the session and tap **Apply Session** to confirm.
 
-If Sam buys more sessions, tap **Record Purchase…** and [enter the sale](purchases.md#sell-five-sessions-to-sam). SlotIt saves the receipt and tries to apply a matching session to this visit.
+If Sam buys more sessions, tap **Record Purchase…** and [enter the sale](purchases.md#sell-five-sessions-to-sam). iSlotIt saves the receipt and tries to apply a matching session to this visit.
 
 If the receipt was saved but the visit still needs payment, check **Purchase History** on the payer’s card. If the receipt is there, reopen **Review Payment** and tap **Apply Prepaid Session** if it’s available.
 

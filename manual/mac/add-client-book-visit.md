@@ -38,6 +38,6 @@ For a visit on Mondays and Wednesdays every three weeks, choose **Repeats → Cu
 
 In **New Appointment**, leave **Repeats** set to **Never**. Choose the **Date**, enter the **Start time** and **Duration in minutes**, then choose **Book Appointment**. You’ll see the visit on the calendar for that date.
 
-### If SlotIt says the time is taken
+### If iSlotIt says the time is taken
 
 Read the message to see what’s in the way. If another booking, a client’s usual visit, or a blackout covers that time, change the start time or date in the form and try again. To look at the day first, cancel the form and open that date in Calendar. If you’ve agreed to [move the other visit](day-calendar.md#move-an-appointment), move it before trying Sam’s booking again.

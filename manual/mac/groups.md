@@ -16,7 +16,7 @@ If the owner already has personal repeats that the pair will share, select **Tra
 
 Choose **Create Group**. In **Calendar**, open **File → New Appointment…** and select the group in **Search people or groups**. Choose the date, time, and duration. For a single visit choose **Book Appointment**. For a regular meeting choose the pattern under **Repeats**, check the first date, and choose **Save Repeating Appointment**.
 
-With tracking on, the booking form and Day card show how many of the owner’s sessions cover the group. For a pair meeting for an hour, a 60-minute package for two or more people can count. The count is a guide while booking. SlotIt works out the charge when you save who came.
+With tracking on, the booking form and Day card show how many of the owner’s sessions cover the group. For a pair meeting for an hour, a 60-minute package for two or more people can count. The count is a guide while booking. iSlotIt works out the charge when you save who came.
 
 ## Mark someone away or add a guest
 
@@ -40,7 +40,7 @@ To change the remaining dates, open the visit where the change should start. Cho
 
 To stop an entire plan, choose **Recurring Attendees…**, then **End Plan…** beside the person. Confirm, choose **Done**, and save the attendee list. Use a future repeat to change future plans while keeping earlier attendance and charges.
 
-If Day shows **Attendee plan needs review**, SlotIt has different saved lists for that visit. Open the visit’s actions and use the attendee plan review when offered. Compare who is expected, who is away, and who pays before saving a choice. Settle the attendee list before recording attendance.
+If Day shows **Attendee plan needs review**, iSlotIt has different saved lists for that visit. Open the visit’s actions and use the attendee plan review when offered. Compare who is expected, who is away, and who pays before saving a choice. Settle the attendee list before recording attendance.
 
 ## Record who came and who pays
 
@@ -54,7 +54,7 @@ On a member’s card, choose **Edit** beside the group. Add a new regular, or ch
 
 To change who pays, choose **Transfer** beside **Owner** on the member’s card, select an active member, and choose **Transfer Ownership**. Do this before removing or archiving the current owner. If a group shows **Choose Owner**, pick its usual payer there. New group quotes use the owner’s price plan. A transfer changes who covers visits whose payer hasn’t been recorded yet. An earlier unpaid visit still belongs to its recorded payer.
 
-Look next to **Owner** for the group’s **Default session length**. SlotIt fills in that length when you start a booking for the group.
+Look next to **Owner** for the group’s **Default session length**. iSlotIt fills in that length when you start a booking for the group.
 
 ## When the group stops meeting
 

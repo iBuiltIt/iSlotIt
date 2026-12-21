@@ -18,7 +18,7 @@ On the card, **Available Sessions** shows what the person has left. Tap **Purcha
 
 ## Find a visit in the Session Log
 
-Use **Search** below the History title. Enter a weekday, a full date or a name. Open **Show sessions** to change what you’re searching. SlotIt starts in **Needs Attention** when this client has an issue to check now.
+Use **Search** below the History title. Enter a weekday, a full date or a name. Open **Show sessions** to change what you’re searching. iSlotIt starts in **Needs Attention** when this client has an issue to check now.
 
 Below **Show sessions**, **Available Sessions** lists the current balance for each package by length and group size. **Earlier sessions** shows any older credit separately. The balance is current even when you look up an old visit.
 
@@ -70,7 +70,7 @@ To rename the link, edit **File label**. To remove it, tap **Remove Link**. Tap 
 
 ## Return to an unfinished edit
 
-Reopen **Clients**. If SlotIt returns to an unfinished profile, finish and tap **Save**. To abandon the edit, tap **Cancel → Discard Changes**.
+Reopen **Clients**. If iSlotIt returns to an unfinished profile, finish and tap **Save**. To abandon the edit, tap **Cancel → Discard Changes**.
 
 ## Archive or restore a client
 
@@ -80,7 +80,7 @@ To bring someone back, choose **Archived** in Clients, open their card and tap *
 
 ## Review a profile conflict
 
-Tap **Review Profile Conflict** on the card or choose the client under **Menu → Review Sync Issues**. Compare the saved values and tap **Save Choice**. SlotIt shows the next disputed field if there is one. Tap **Skip for Now** if you need to check a detail first.
+Tap **Review Profile Conflict** on the card or choose the client under **Menu → Review Sync Issues**. Compare the saved values and tap **Save Choice**. iSlotIt shows the next disputed field if there is one. Tap **Skip for Now** if you need to check a detail first.
 
 ![Tess Example’s name is already saved. The review compares two phone numbers and offers Skip for Now and Save Choice.](images/ios-profile-conflict.png "Save the phone number you want to keep.")
 

@@ -1,20 +1,20 @@
-# Set up SlotIt
+# Set up iSlotIt
 
 ## Open your practice on Mac
 
-Before you open SlotIt for the first time, check which Apple Account you’re using for iCloud on this Mac. If you already use SlotIt on iPhone, use the same account. SlotIt remembers the first account it verifies, even if you quit before choosing **Set Up SlotIt**.
+Before you open iSlotIt for the first time, check which Apple Account you’re using for iCloud on this Mac. If you already use iSlotIt on iPhone, use the same account. iSlotIt remembers the first account it verifies, even if you quit before choosing **Set Up iSlotIt**.
 
-Go online to set up or recover your practice. Choose **Sync Existing SlotIt Data** to open your practice from iCloud. To start your first calendar, choose **Set Up SlotIt**. If you expected to see appointments, [check your Apple Account](#sync-with-icloud) before starting a new calendar.
+Go online to set up or recover your practice. Choose **Sync Existing iSlotIt Data** to open your practice from iCloud. To start your first calendar, choose **Set Up iSlotIt**. If you expected to see appointments, [check your Apple Account](#sync-with-icloud) before starting a new calendar.
 
-If you see **Recover Your SlotIt Data**, [check what happened on the other device](backup.md#restore-when-slotit-has-no-saved-work) before deciding which copy to open.
+If you see **Recover Your iSlotIt Data**, [check what happened on the other device](backup.md#restore-when-islotit-has-no-saved-work) before deciding which copy to open.
 
 ## Open Settings
 
-Open **SlotIt → Settings…** to set your practice hours and choose whether to track payments.
+Open **iSlotIt → Settings…** to set your practice hours and choose whether to track payments.
 
 ## Choose whether to track payments
 
-SlotIt starts with **Track payments** checked. If you only need the schedule and attendance, clear **Track payments** directly above **Currency**. You can skip pricing setup and [add your first client](add-client-book-visit.md).
+iSlotIt starts with **Track payments** checked. If you only need the schedule and attendance, clear **Track payments** directly above **Currency**. You can skip pricing setup and [add your first client](add-client-book-visit.md).
 
 The setting applies to new attendance records, including visits you’ve already booked. Turning it back on brings back your saved pricing. You can still [look up earlier payments](client-history.md#check-a-charge-or-come-back-to-an-issue) while tracking is off.
 
@@ -38,11 +38,11 @@ Under **Session Prices**, choose the **Plan** you want to price. Find the **60 m
 
 ## Set tax and package discounts
 
-Under **Sales Tax**, enter your **Tax rate (%)**. Leave it at zero if you don’t charge tax. Select **Included in price** if the price you entered already includes tax. Clear it to have SlotIt add tax after any discount.
+Under **Sales Tax**, enter your **Tax rate (%)**. Leave it at zero if you don’t charge tax. Select **Included in price** if the price you entered already includes tax. Clear it to have iSlotIt add tax after any discount.
 
-If you charge the same price per visit whatever the quantity, leave **Package Discounts** at zero. To give a discount starting with five sessions, choose **Add Discount Band**. In the first row, enter 4 under **Through** and 0 under **Discount (%)**. The next row starts at five. Enter your discount percentage there and leave **Through** at **No limit**. When Sam buys five sessions together, SlotIt will suggest that discount for the whole purchase.
+If you charge the same price per visit whatever the quantity, leave **Package Discounts** at zero. To give a discount starting with five sessions, choose **Add Discount Band**. In the first row, enter 4 under **Through** and 0 under **Discount (%)**. The next row starts at five. Enter your discount percentage there and leave **Through** at **No limit**. When Sam buys five sessions together, iSlotIt will suggest that discount for the whole purchase.
 
-Choose **Save Pricing** or press **⌘S**. SlotIt saves the rates on your Mac and queues them for iCloud automatically. Check **Settings → iCloud** for changes waiting to sync. You’re ready to [add a client and book a visit](add-client-book-visit.md) or [record a purchase](purchases.md).
+Choose **Save Pricing** or press **⌘S**. iSlotIt saves the rates on your Mac and queues them for iCloud automatically. Check **Settings → iCloud** for changes waiting to sync. You’re ready to [add a client and book a visit](add-client-book-visit.md) or [record a purchase](purchases.md).
 
 ## Change a rate or give someone a different plan
 
@@ -56,13 +56,13 @@ If you change your mind before saving, choose **Revert Changes** to bring back y
 
 ## Sync with iCloud
 
-After the first online check, you can reopen your practice and save changes offline while SlotIt can confirm your Apple Account.
+After the first online check, you can reopen your practice and save changes offline while iSlotIt can confirm your Apple Account.
 
-If you’ve signed out or switched accounts, sign back in to iCloud with the Apple Account you first used with SlotIt on this Mac. If SlotIt can’t confirm the account, reconnect to the internet and choose **Verify iCloud Account** when it appears.
+If you’ve signed out or switched accounts, sign back in to iCloud with the Apple Account you first used with iSlotIt on this Mac. If iSlotIt can’t confirm the account, reconnect to the internet and choose **Verify iCloud Account** when it appears.
 
-Check **Settings → iCloud** for changes waiting to sync. SlotIt retries while the app is active. To try right away, choose **Sync Now**.
+Check **Settings → iCloud** for changes waiting to sync. iSlotIt retries while the app is active. To try right away, choose **Sync Now**.
 
-Even after iCloud receives a change, your other device needs to sync before you’ll see it there. If a move is waiting for attendance, let the device where you recorded it finish syncing, then try again. If SlotIt asks for an update, install it and reopen the app.
+Even after iCloud receives a change, your other device needs to sync before you’ll see it there. If a move is waiting for attendance, let the device where you recorded it finish syncing, then try again. If iSlotIt asks for an update, install it and reopen the app.
 
 ![Connected Mac Settings shows the last sync time and Sync Now under iCloud, with Track payments checked directly above Currency.](images/mac-practice-sync-settings.png "Open Settings and choose Sync Now to check for changes on a connected Mac.")
 
@@ -86,13 +86,13 @@ If one choice removes a plan, check which plan it leaves under **Default price p
 
 ### Review package discount bands
 
-For a disputed band, compare the session quantities and rates together. If separate ranges need decisions, SlotIt shows the next range after you save the first.
+For a disputed band, compare the session quantities and rates together. If separate ranges need decisions, iSlotIt shows the next range after you save the first.
 
 ![A six-session threshold at one percent competes with a five-session threshold at three percent.](images/mac-pricing-discount-band-conflict.png "Check the threshold and its rate together before saving.")
 
 ![The pricing review shows two sets of discount bands through 20 sessions.](images/mac-pricing-discount-ranges-conflict.png "Compare the thresholds and percentages for this range. A separate range can still need a choice.")
 
-![After saving the first range, the review compares sets of bands through five sessions.](images/mac-pricing-discount-next-range.png "SlotIt opens the next disputed range after you save the first.")
+![After saving the first range, the review compares sets of bands through five sessions.](images/mac-pricing-discount-next-range.png "iSlotIt opens the next disputed range after you save the first.")
 
 ![The final discount band splits after 12 sessions on one device and 14 sessions on the other.](images/mac-pricing-discount-split-conflict.png "Compare where the next rate starts and what the discount will be.")
 

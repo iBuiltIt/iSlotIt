@@ -14,7 +14,7 @@ Choose **Filter by client**, the circle with three lines, in **Day**, **Week**, 
 
 In Day, Week and Month, a group visit appears if you select any member. Selecting a named drop-in shows visits where you’ve included them in the plan or recorded that they came, whoever pays. If you select both the host and the drop-in, the visit appears once.
 
-The choice follows you between Calendar and **Overview** while SlotIt is open. Blackouts stay visible. **Year** keeps the same date grid. Click **Clear client filter** to the right of the filled filter button to see every client again.
+The choice follows you between Calendar and **Overview** while iSlotIt is open. Blackouts stay visible. **Year** keeps the same date grid. Click **Clear client filter** to the right of the filled filter button to see every client again.
 
 Scroll to see the rest of a busy week. Timed blackouts appear among the visits with their start and end times.
 
@@ -46,7 +46,7 @@ If this is someone’s first visit, [add their client card](add-client-book-visi
 
 In Calendar, press **⌘N** to start a booking on the selected date. If you can see the time you want in **Day**, right-click it and choose **New Appointment…** to fill in the start time to the nearest quarter hour. [Choose the client or group and set the repeat pattern](add-client-book-visit.md#book-an-appointment).
 
-Enter a start time such as **3 pm** or **15:00**. For a single-digit hour with no **am** or **pm**, SlotIt uses the first matching time within your **Practice Hours** for the selected date. If your hours are 8 a.m. to 10 p.m. that day, **7:30** means 7:30 p.m. If both times fit, SlotIt uses the morning time. Press **Tab** to check the result. Add **am** or **pm** when neither time fits or when booking outside your usual hours. When the rest of the form is ready, press **Return**.
+Enter a start time such as **3 pm** or **15:00**. For a single-digit hour with no **am** or **pm**, iSlotIt uses the first matching time within your **Practice Hours** for the selected date. If your hours are 8 a.m. to 10 p.m. that day, **7:30** means 7:30 p.m. If both times fit, iSlotIt uses the morning time. Press **Tab** to check the result. Add **am** or **pm** when neither time fits or when booking outside your usual hours. When the rest of the form is ready, press **Return**.
 
 A visit stays at the time you booked, even when you travel.
 
@@ -72,13 +72,13 @@ To move a visit to another time on the same day, drag its card up or down in **D
 
 ![Day calendar with Sam Reed’s purple card lined up with 4 p.m.](images/calendar-move.png "Sam’s card stays purple after the move because the visit is part of a repeating schedule.")
 
-If the time you want is out of view, hold the card near the top or bottom of the calendar to scroll. Press Escape before you release it if you change your mind. If moving the visit would shift other bookings, SlotIt shows their old and new times. Choose **Save moves** to accept them or **Cancel** to keep the original times. A locked visit stays put. If it’s in the way, choose another time.
+If the time you want is out of view, hold the card near the top or bottom of the calendar to scroll. Press Escape before you release it if you change your mind. If moving the visit would shift other bookings, iSlotIt shows their old and new times. Choose **Save moves** to accept them or **Cancel** to keep the original times. A locked visit stays put. If it’s in the way, choose another time.
 
 To change the date, duration, or exact start time, double-click the card. You can also select it and press Return, or right-click it and choose **Edit Appointment…**. For a repeating appointment, leave **Apply Changes To** on **This Visit** to change one date. Enter the new date, time, or duration and choose **Save Changes**.
 
 If there’s a padlock beside the visit name, right-click it and choose **Unlock Time** before moving it. If a blackout paused the visit, you can move it through **Edit Appointment…** while it is still locked. Moving it clears the old time lock.
 
-If SlotIt shows another standing visit on the new date, review both times. Choose **Move and Keep Both Visits** to keep both appointments, or **Cancel** to leave the booking where it was.
+If iSlotIt shows another standing visit on the new date, review both times. Choose **Move and Keep Both Visits** to keep both appointments, or **Cancel** to leave the booking where it was.
 
 ## Change the repeating schedule
 
@@ -138,7 +138,7 @@ If Day shows **Time held for review**, open that row or choose **Review Booking 
 
 ![Mac Day shows red dots beside Clients and Review Sync Issues, with Taylor’s disputed booking below.](images/mac-sync-issues.png "Open Review Sync Issues or choose Review Conflict beside the booking.")
 
-If SlotIt lists two versions of one booking, select a time under **Competing Changes**, then choose **Use Selected Change → Save Change**. Close the review to see the saved time in Day. To leave the competing times on hold while you check with the client, choose **Done** before saving.
+If iSlotIt lists two versions of one booking, select a time under **Competing Changes**, then choose **Use Selected Change → Save Change**. Close the review to see the saved time in Day. To leave the competing times on hold while you check with the client, choose **Done** before saving.
 
 ![The Mac booking review lists Taylor Example’s earlier booking and both revised times under Competing Changes and Times on Hold.](images/mac-booking-conflict.png "Select the time you agreed to, then choose Use Selected Change.")
 

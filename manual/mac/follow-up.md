@@ -1,6 +1,6 @@
 # Follow up on a visit
 
-A red dot on **Clients** in Calendar means someone has a visit to check. Open **Clients** and turn on **Needs Attention** to find those clients. Open a client’s **History**. SlotIt selects **Needs Attention** when there’s something to check now. Open **…** beside the visit you want. Turn off the filter in **Clients** to return to the full list.
+A red dot on **Clients** in Calendar means someone has a visit to check. Open **Clients** and turn on **Needs Attention** to find those clients. Open a client’s **History**. iSlotIt selects **Needs Attention** when there’s something to check now. Open **…** beside the visit you want. Turn off the filter in **Clients** to return to the full list.
 
 ## Find out what needs attention
 
@@ -24,7 +24,7 @@ If you see **Choose Payer…**, select the group member who’s paying and choos
 
 **Available to apply** means a session fits and you haven’t used it for this visit yet. Choose **Apply Prepaid Session** to use it.
 
-If Sam buys more sessions, choose **Record Purchase…** and [enter the sale](purchases.md#sell-five-sessions-to-sam). SlotIt saves the receipt and tries to apply a matching session to this visit.
+If Sam buys more sessions, choose **Record Purchase…** and [enter the sale](purchases.md#sell-five-sessions-to-sam). iSlotIt saves the receipt and tries to apply a matching session to this visit.
 
 If the receipt was saved but the visit still needs payment, check the payer’s purchase history. Choose **Purchases** on their card, or **Purchase History** if you’ve turned off payment tracking. If the receipt is there, reopen **Review Payment** and choose **Apply Prepaid Session** if it’s available.
 

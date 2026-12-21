@@ -20,7 +20,7 @@ To look up someone who usually comes with Sam, click their group name on the car
 
 Under **History: Sam Reed**, enter **Wednesday** in **Search sessions** to narrow Sam’s list, or type a full date such as **2026-12-02**. You can also search for a group, another attendee, a time, or words such as **repeating** or **no-show**. Clear the search with the × to see the full list again.
 
-When you open a client’s **History**, SlotIt selects **Needs Attention** if they have an issue to check now. To see attended visits, choose **History** in the filter beside the search box.
+When you open a client’s **History**, iSlotIt selects **Needs Attention** if they have an issue to check now. To see attended visits, choose **History** in the filter beside the search box.
 
 **History** shows visits this person attended, newest first, including visits they joined as a named drop-in. Read across for the date, start time, and duration. A **+2** beside a group name means two extra people actually attended, including any unnamed guests.
 
@@ -74,7 +74,7 @@ To keep a document handy, use the plus beside **Files** and choose the file on t
 
 You can add a link on either device. The label syncs, but you choose the document on each device. On iPhone, use **Locate File…** on the card.
 
-For a link you added on iPhone, a file that moved or a link you restored from a backup, choose **Edit Profile**. Under **Files**, click **Relink…** on the existing entry, choose the file on this Mac, then choose **Save Profile**. The same name now opens the file you chose. SlotIt keeps a link to the file. Keep a separate backup of the document itself.
+For a link you added on iPhone, a file that moved or a link you restored from a backup, choose **Edit Profile**. Under **Files**, click **Relink…** on the existing entry, choose the file on this Mac, then choose **Save Profile**. The same name now opens the file you chose. iSlotIt keeps a link to the file. Keep a separate backup of the document itself.
 
 ## Return to an unfinished edit
 
@@ -90,7 +90,7 @@ To bring someone back, switch the client list from **Active** to **Archived**, s
 
 ## Review a profile conflict
 
-Changes such as an edit to the name on one device and to the phone number on another can come together. If both devices changed the same detail, open **Review Profile Conflict** on the client’s card, or choose their name under **Review Sync Issues**. Compare the saved values and choose **Save Choice**. If there’s another disputed field, SlotIt opens it next. Use **Skip for Now** if you need to check a detail first. Review disputes about active dates and web references the same way.
+Changes such as an edit to the name on one device and to the phone number on another can come together. If both devices changed the same detail, open **Review Profile Conflict** on the client’s card, or choose their name under **Review Sync Issues**. Compare the saved values and choose **Save Choice**. If there’s another disputed field, iSlotIt opens it next. Use **Skip for Now** if you need to check a detail first. Review disputes about active dates and web references the same way.
 
 ![Tess Example’s name is already saved. The review compares two phone numbers and offers Skip for Now and Save Choice.](images/mac-profile-conflict.png "Save the phone number you want to keep.")
 

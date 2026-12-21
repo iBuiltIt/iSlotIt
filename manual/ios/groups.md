@@ -14,7 +14,7 @@ Tap **Add Member** and choose the other client. Add a name if you want one. If y
 
 If the owner already has repeats you want to share, review the option to transfer their personal repeats. Booked visits keep their existing names and times. Tap **Create**.
 
-In Day, open [New Visit](day-calendar.md#book-an-appointment), choose the group, and set the date and time. For a regular meeting, choose its pattern under **Repeats**. Tap **Save**. If you track payments for a pair meeting for an hour, look for a 60-minute package that covers two or more people on the owner’s card. SlotIt works out the charge when you record who came.
+In Day, open [New Visit](day-calendar.md#book-an-appointment), choose the group, and set the date and time. For a regular meeting, choose its pattern under **Repeats**. Tap **Save**. If you track payments for a pair meeting for an hour, look for a 60-minute package that covers two or more people on the owner’s card. iSlotIt works out the charge when you record who came.
 
 ## Mark someone away or add a guest
 
@@ -24,7 +24,7 @@ Under **Other Attendees**, tap **Find a client or guest** to search or choose a 
 
 ![The enlarged iPhone Attendees editor has Cancel and Save in its header, a payer symbol beside Robin, and search and Guest below.](images/ios-planned-attendees-large-text.png "Tap the payer symbol on the drop-in’s row to choose whose sessions they’ll use.")
 
-If the list has changed, tap **Review Latest Plan** before editing it. If SlotIt can’t load the plan, tap **Try Again**.
+If the list has changed, tap **Review Latest Plan** before editing it. If iSlotIt can’t load the plan, tap **Try Again**.
 
 ## Include someone for several visits
 

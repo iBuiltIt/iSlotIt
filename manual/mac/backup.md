@@ -1,30 +1,30 @@
 # Back up and restore your data
 
-A SlotIt backup gives you a copy of your bookings, client cards, visit notes, purchases, and remaining sessions. Save it somewhere you can reach if you lose access to this device. Anyone who can read the file can read the client information in it.
+An iSlotIt backup gives you a copy of your bookings, client cards, visit notes, purchases, and remaining sessions. Save it somewhere you can reach if you lose access to this device. Anyone who can read the file can read the client information in it.
 
 ## Save a backup
 
 Let your other devices finish syncing first if you want their latest changes in this copy. Include the date in the file name so it’s easy to find later.
 
-From the main SlotIt window, choose **File → Back Up SlotIt Data…**. If you’ve backed up before, the window shows the date of your last verified backup. Choose a folder, give the file a name and choose **Save**.
+From the main iSlotIt window, choose **File → Back Up iSlotIt Data…**. If you’ve backed up before, the window shows the date of your last verified backup. Choose a folder, give the file a name and choose **Save**.
 
-While you see **Preparing backup…**, SlotIt gathers the records on your Mac. **Saving and verifying the backup…** means SlotIt is writing the file and checking the saved copy. Wait for **Backup verified** before relying on it. Check the date, client and booking counts, payments, remaining sessions and edits waiting to sync.
+While you see **Preparing backup…**, iSlotIt gathers the records on your Mac. **Saving and verifying the backup…** means iSlotIt is writing the file and checking the saved copy. Wait for **Backup verified** before relying on it. Check the date, client and booking counts, payments, remaining sessions and edits waiting to sync.
 
-Back up linked documents separately. SlotIt saves their labels and links. You’ll need the files themselves to open them again.
+Back up linked documents separately. iSlotIt saves their labels and links. You’ll need the files themselves to open them again.
 
-## Restore when SlotIt has no saved work
+## Restore when iSlotIt has no saved work
 
-On a new Mac, go online and sign in with the same Apple Account. Choose **Sync Existing SlotIt Data** to open your practice from iCloud. To go back to an earlier copy, choose **Restore Backup…** and [review the backup](#restore-a-shared-icloud-workspace). If you want to back up the current practice first, open it with **Sync Existing SlotIt Data**.
+On a new Mac, go online and sign in with the same Apple Account. Choose **Sync Existing iSlotIt Data** to open your practice from iCloud. To go back to an earlier copy, choose **Restore Backup…** and [review the backup](#restore-a-shared-icloud-workspace). If you want to back up the current practice first, open it with **Sync Existing iSlotIt Data**.
 
-If **Recover Your SlotIt Data** appears, another device started a restore or **Start Over**. Check which one you started before you decide whether to finish it.
+If **Recover Your iSlotIt Data** appears, another device started a restore or **Start Over**. Check which one you started before you decide whether to finish it.
 
-**Keep Current Data…** is available while SlotIt can verify the previous iCloud copy and still cancel the replacement. Confirm **Cancel Replacement and Keep Data** to keep that copy on all devices.
+**Keep Current Data…** is available while iSlotIt can verify the previous iCloud copy and still cancel the replacement. Confirm **Cancel Replacement and Keep Data** to keep that copy on all devices.
 
-**Finish Replacement…** is available once SlotIt can verify the replacement. Read what will happen to unsent edits and drafts. Confirm **Finish Replacement** to use the replacement on every device. If you started over, you’ll open an empty calendar.
+**Finish Replacement…** is available once iSlotIt can verify the replacement. Read what will happen to unsent edits and drafts. Confirm **Finish Replacement** to use the replacement on every device. If you started over, you’ll open an empty calendar.
 
-![Recover Your SlotIt Data on Mac offers Keep Current Data, Finish Replacement and Check iCloud Again.](images/mac-recovery.png "While both choices are available, you can still keep the practice you had before.")
+![Recover Your iSlotIt Data on Mac offers Keep Current Data, Finish Replacement and Check iCloud Again.](images/mac-recovery.png "While both choices are available, you can still keep the practice you had before.")
 
-If another device is still uploading or you’re waiting for a choice to appear, choose **Check iCloud Again**. Once SlotIt says it’s too late to cancel, finish the replacement to reopen your practice.
+If another device is still uploading or you’re waiting for a choice to appear, choose **Check iCloud Again**. Once iSlotIt says it’s too late to cancel, finish the replacement to reopen your practice.
 
 ## Restore a shared iCloud workspace
 
@@ -48,7 +48,7 @@ On the Mac that started the restore, open **Review Sync Issues**. Choose **Conti
 
 ## Review work set aside during a restore
 
-Go online so SlotIt can verify your Apple Account. On this Mac, open **Review Sync Issues → Preserved Work…**. Compare the list with the restored calendar before entering anything again. Check your other device separately.
+Go online so iSlotIt can verify your Apple Account. On this Mac, open **Review Sync Issues → Preserved Work…**. Compare the list with the restored calendar before entering anything again. Check your other device separately.
 
 For a move, check both times. For attendance, check who came and whether you already used a session. Read any unfinished note before saving a new one. Some other edits show only the type of change and an ID.
 
@@ -62,12 +62,12 @@ When you’ve finished with the whole list, choose **Discard Preserved Work…**
 
 To erase your practice, go online and choose **File → Start Over…**. If you want to keep a copy, [save a verified backup](#save-a-backup) first. A backup made on this Mac can include only the changes from other devices that have already synced to it.
 
-Choose **Erase SlotIt Data on All Devices** to confirm. SlotIt shows the **Starting over…** sheet while it clears your clients, appointments, payments, and other saved records. Your other devices open an empty calendar the next time they sync and discard unsent changes from the old workspace.
+Choose **Erase iSlotIt Data on All Devices** to confirm. iSlotIt shows the **Starting over…** sheet while it clears your clients, appointments, payments, and other saved records. Your other devices open an empty calendar the next time they sync and discard unsent changes from the old workspace.
 
 After the erase, check your practice hours and pricing in **Settings**. If the erase was interrupted, open **Review Sync Issues** on that Mac and review the [replacement choices](#if-a-restore-stops-partway-through).
 
 ![After Start Over, Mac Settings shows Track payments checked above Currency and an empty Sessions list.](images/mac-start-over-settings.png "Review the default settings before you start using the empty workspace.")
 
-## If SlotIt can’t open the backup
+## If iSlotIt can’t open the backup
 
 A backup from a different practice won’t open here. Choose a file you saved from this practice. If it can’t verify the file, choose another verified copy. If it asks for an update, install the update and try again.

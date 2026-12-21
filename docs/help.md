@@ -2,6 +2,8 @@
 
 [Mac Help](../manual/mac/index.md) and [iPhone Help](../manual/ios/index.md)
 have separate chapters and illustrations. Both are available offline.
+Use **iSlotIt™** in each index heading and **iSlotIt** in chapters,
+captions, alt text and UI labels.
 
 ## Generate Help
 
@@ -40,6 +42,7 @@ capture. Build a disposable app only if the capture needs changed UI.
 
 Move the pointer out of the capture and keep the menus, headings, and
 buttons the reader needs. Compare the caption and alt text with the picture.
+The [README](../README.md) also uses the Mac picture `client-history.png`.
 
 ### Mac
 
@@ -86,63 +89,4 @@ Track pending chapters, wording, and pictures here. For a picture, record
 the edition, chapter, image filename, and state it should show. Remove the
 entry after the revised material is in the generated edition.
 
-### iSlotIt rename
-
-After the owner reviews the builds, update both manuals in a separate
-pass. Use **iSlotIt™** on the two index headings and **iSlotIt** in the
-chapters, captions, alt text and UI labels. Check links to renamed headings,
-including the restore instructions.
-
-Review the pictures below and recapture each affected view in the same
-state with the new name. Check the remaining pictures visually for missed
-references. Keep filenames stable. The README shares `client-history.png`.
-
-#### Mac
-
-- `practice-setup.md` Show iSlotIt Settings above sync and pricing.
-  `mac-practice-sync-settings.png`, `pricing-setup.png`.
-- `add-client-book-visit.md` Show the new window title behind the new client form.
-  `mac-new-client.png`.
-- `purchases.md` Update the title bar and the purchase review questions.
-  `mac-held-prepaid-visit.png`, `mac-purchase-conflict.png`,
-  `mac-purchase-price-conflict.png`,
-  `mac-purchase-shape-discount-conflict.png`,
-  `mac-purchase-transfer-history.png`, `mac-released-assignment-charge.png`.
-- `day-calendar.md` Show the new window title and booking conflict message.
-  `calendar-move.png`, `calendar-week.png`, `calendar-year.png`,
-  `mac-blackout-lock-resumed.png`, `mac-booking-conflict.png`,
-  `mac-paused-blackout.png`, `mac-remove-week-visit.png`,
-  `mac-sync-issues.png`.
-- `attendance.md` Show the new window title behind Attendees.
-  `mac-attendees-correction.png`.
-- `groups.md` Use the new name in the disband, name and roster questions.
-  `mac-disband-assignment-hold.png`, `mac-disband-cutoff-conflict.png`,
-  `mac-disband-unassigned-review.png`, `mac-group-disband-conflict.png`,
-  `mac-group-metadata-conflict.png`, `mac-group-roster-conflict.png`.
-- `client-history.md` Show the new window title and profile review questions.
-  `client-history.png`, `mac-client-profile-dates.png`,
-  `mac-clients-needs-attention.png`, `mac-profile-conflict.png`,
-  `mac-profile-reference-conflict.png`.
-- `overview.md` Show the new title on each Overview screen.
-  `mac-overview-payments-off.png`, `overview-live.png`, `overview-month.png`.
-- `backup.md` Update recovery, the example backup filename, replacement text and Settings title.
-  `mac-recovery.png`, `mac-shared-restore-preview.png`,
-  `mac-start-over-settings.png`.
-
-#### iPhone
-
-- `practice-setup.md` Show Set Up iSlotIt, the sync hold and About iSlotIt.
-  `ios-attendance-sync-hold.png`, `ios-practice-setup.png`.
-- `purchases.md` Show the renamed app in the purchase question.
-  `ios-purchase-conflict.png`.
-- `groups.md` Use the new name in disband, length, name and roster questions.
-  `ios-disband-assignment-hold.png`, `ios-disband-cutoff-conflict.png`,
-  `ios-disband-unassigned-review.png`, `ios-group-disband-conflict.png`,
-  `ios-group-length-conflict.png`, `ios-group-metadata-conflict.png`,
-  `ios-group-roster-conflict.png`.
-- `client-history.md` Check the system return link and the profile review questions at both text sizes.
-  `ios-clients-needs-attention.png`, `ios-profile-active-dates-conflict.png`,
-  `ios-profile-conflict-large-text.png`, `ios-profile-conflict.png`.
-- `backup.md` Update the backup button, Files preview and recovery heading.
-  `ios-backup-restore.png`, `ios-files-restore-preview.png`,
-  `ios-recovery.png`.
+No open Help work.

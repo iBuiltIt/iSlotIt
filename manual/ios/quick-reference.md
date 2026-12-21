@@ -8,7 +8,7 @@ Tap **Menu** in the upper-left corner for **Calendar**, **Clients**, **Overview*
 
 ![The iPhone Menu lists Calendar, Clients, Overview and Settings.](images/ios-workspace-menu.png "Open Menu from the upper-left corner.")
 
-Tap **Menu → Settings → About SlotIt** to see the version and notices.
+Tap **Menu → Settings → About iSlotIt** to see the version and notices.
 
 ## Calendar
 

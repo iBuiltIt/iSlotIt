@@ -14,7 +14,7 @@ With [payment tracking off](practice-setup.md#choose-whether-to-track-payments),
 
 Tap **Menu → Calendar → Day** and choose the date. For a single visit, [tap Available or Add](day-calendar.md#book-an-appointment). Choose Sam and check the start time.
 
-In **New Visit** and **New Standing Appointment**, choosing Sam fills in **Duration** with the length on Sam’s card. If you left it blank, SlotIt starts at 60 minutes. Tap the number to replace it for this booking, then tap **Save**.
+In **New Visit** and **New Standing Appointment**, choosing Sam fills in **Duration** with the length on Sam’s card. If you left it blank, iSlotIt starts at 60 minutes. Tap the number to replace it for this booking, then tap **Save**.
 
 ### If the visit repeats
 
@@ -22,6 +22,6 @@ For Sam’s weekly visit, tap **Calendar actions → New Standing Appointment…
 
 The first Wednesday is booked. Later Wednesdays follow the standing schedule until you book or change an individual visit. For a repeating group visit, choose the group in **New Visit** and set **Repeats** there.
 
-### If SlotIt says the time is taken
+### If iSlotIt says the time is taken
 
 Read the message to see what’s in the way. If another booking, a standing visit, or a blackout covers that time, choose a new start time or date and try again. To look at the day first, tap **Cancel** and open the date in Calendar. If you’ve agreed to [move the other visit](day-calendar.md#move-an-appointment), move it first.

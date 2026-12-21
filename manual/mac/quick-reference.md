@@ -12,9 +12,9 @@
 
 **⌘[** goes back to the last screen you visited. **⌘]** takes you forward again.
 
-Open **SlotIt → About SlotIt** and choose **Copy version information**. Choose **License and terms… → Read full Unlicense…** for the full license, or **Third-party software…** for dependency notices.
+Open **iSlotIt → About iSlotIt** and choose **Copy version information**. Choose **License and terms… → Read full Unlicense…** for the full license, or **Third-party software…** for dependency notices.
 
-**⌘,** opens Settings. **⌘?** opens SlotIt Help. **⌘W** closes the current window. **⌘Q** quits SlotIt. If SlotIt asks about unfinished changes, choose **Review Changes** to return to your work.
+**⌘,** opens Settings. **⌘?** opens iSlotIt Help. **⌘W** closes the current window. **⌘Q** quits iSlotIt. If iSlotIt asks about unfinished changes, choose **Review Changes** to return to your work.
 
 **⌘Z** undoes an edit. **⇧⌘Z** redoes it. When you’re editing text, these keys can undo or redo your typing. For a saved change, look in **Edit** to see exactly what Undo or Redo will do. Saving another change clears Redo. You can undo a saved change while it’s still in this session’s Edit menu.
 
@@ -40,7 +40,7 @@ In **Block Time**, **Return** opens **Review Blackout**. Once you’ve checked t
 
 In **Search people or groups**, type a name. Use **↓** or **↑** to highlight a match and **Return** to choose it. If there’s only one match, Return chooses it straight away.
 
-In **Start time**, type **3 pm** or **15:00** for three in the afternoon. With a single-digit hour such as **7:30**, SlotIt uses the first time within **Practice Hours** for the selected date. Press **Tab** to check it. Add **am** or **pm** when neither time fits or when booking outside your usual hours.
+In **Start time**, type **3 pm** or **15:00** for three in the afternoon. With a single-digit hour such as **7:30**, iSlotIt uses the first time within **Practice Hours** for the selected date. Press **Tab** to check it. Add **am** or **pm** when neither time fits or when booking outside your usual hours.
 
 **Return** activates the form’s main button when it’s ready. Check the label first. **Book Appointment** saves the visit, while **Review Changes** shows you the proposed changes to a repeat. **Escape** takes you back from a review or cancels the form. [Move one visit or change a repeat](day-calendar.md#move-an-appointment)
 
@@ -58,7 +58,7 @@ In Clients, **⌥2** or **⌘F** puts you in **Search clients** and selects the 
 
 **Tab** moves to the next field. **⇧Tab** moves to the previous one. **Return** starts a new line in **Notes**.
 
-**⌘S** saves the new client or the changes to the open profile. **Escape** cancels editing. If SlotIt asks whether to discard changes, **Return** or **Escape** chooses **Keep Editing**.
+**⌘S** saves the new client or the changes to the open profile. **Escape** cancels editing. If iSlotIt asks whether to discard changes, **Return** or **Escape** chooses **Keep Editing**.
 
 ## Session Log and notes
 

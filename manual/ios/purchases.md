@@ -10,9 +10,9 @@ Choose **60 minutes** and **1 person**, then enter 5 under **Sessions**. Tap a f
 
 ![The iPhone Buy Sessions form shows the session count, price per session, subtotal, and percentage discount beside their values.](images/ios-buy-sessions.png "Check the session count and price. Scroll down to review the final total before recording the purchase.")
 
-Check the price per session, subtotal, discount and tax. If you change the price or discount, SlotIt updates the total as you type. Tap **Record** when the terms match the sale.
+Check the price per session, subtotal, discount and tax. If you change the price or discount, iSlotIt updates the total as you type. Tap **Record** when the terms match the sale.
 
-You can also open **Record Purchase** from a visit’s payment review. Scroll through the form to check the plan, quantity and total. Tap **Record** to save the receipt. SlotIt tries to [apply a matching session](follow-up.md#apply-a-session-to-an-unpaid-visit) to the visit.
+You can also open **Record Purchase** from a visit’s payment review. Scroll through the form to check the plan, quantity and total. Tap **Record** to save the receipt. iSlotIt tries to [apply a matching session](follow-up.md#apply-a-session-to-an-unpaid-visit) to the visit.
 
 ![Record Purchase at the largest iPhone text size shows the full heading, purchase date, Cancel and Record.](images/ios-record-payment-purchase.png "Check who is buying the sessions before moving down the form.")
 
@@ -24,7 +24,7 @@ You can also open **Record Purchase** from a visit’s payment review. Scroll th
 
 Look under **Available Sessions** on Sam’s card. Booking Wednesday leaves all five sessions available. After you [record attendance](attendance.md) and use a session to pay for the visit, four are left.
 
-Sessions you record on a client’s card belong to that person. If one person pays for a [group](groups.md), buy the package on that person’s card and choose the number of people it should cover. Tap **Try Again** if SlotIt says the balance may be out of date.
+Sessions you record on a client’s card belong to that person. If one person pays for a [group](groups.md), buy the package on that person’s card and choose the number of people it should cover. Tap **Try Again** if iSlotIt says the balance may be out of date.
 
 ## Find a receipt
 
@@ -36,9 +36,9 @@ If a group session didn’t cover everyone, tap **Review Overage…** in the gro
 
 ## Correct or remove a purchase
 
-In either purchase history, open the receipt and tap **Edit Purchase…**. Check the purchase date and quantity. To correct a discount or session price, update it and compare the total before tapping **Save**. SlotIt keeps the original currency and tax setting. Keep enough matching sessions to cover any that were used, transferred or assigned to group members.
+In either purchase history, open the receipt and tap **Edit Purchase…**. Check the purchase date and quantity. To correct a discount or session price, update it and compare the total before tapping **Save**. iSlotIt keeps the original currency and tax setting. Keep enough matching sessions to cover any that were used, transferred or assigned to group members.
 
-To remove an unused receipt, tap **Delete Purchase…** when offered. Check the date, amount and quantity before confirming **Delete Purchase**. If sessions have been used or transferred, SlotIt explains why the receipt must stay.
+To remove an unused receipt, tap **Delete Purchase…** when offered. Check the date, amount and quantity before confirming **Delete Purchase**. If sessions have been used or transferred, iSlotIt explains why the receipt must stay.
 
 If you just recorded a purchase in **Review Payment** and no session was applied, finish the review and open **Menu → Calendar → Day**. Tap **Calendar actions → Undo Purchase** when offered. Open **More** first if needed. Check **Purchase History** for the receipt. **Redo Purchase** puts it back.
 
@@ -70,7 +70,7 @@ In **Menu → Calendar → Day**, tap the action button beside either visit and 
 
 Tap the visit that keeps the session, then tap **Save Choice**. Both visits stay attended. Open **Review Payment…** on the visit that gave up the session. You can usually [apply another session or record a purchase](follow-up.md#apply-a-session-to-an-unpaid-visit).
 
-If SlotIt says it can’t apply a session to this attendance record, the visit stays unpaid. Check **Purchase History** on the payer’s card for a receipt before recording another purchase. A new purchase alone won’t settle this visit.
+If iSlotIt says it can’t apply a session to this attendance record, the visit stays unpaid. Check **Purchase History** on the payer’s card for a receipt before recording another purchase. A new purchase alone won’t settle this visit.
 
 On a held visit, open **More actions → Review Prepaid Session…** when it is offered. Tap the held visit itself to review the competing booking times.
 

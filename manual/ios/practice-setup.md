@@ -1,14 +1,14 @@
-# Set up SlotIt
+# Set up iSlotIt
 
 ## Open your practice on iPhone
 
-Before you open SlotIt for the first time, check which Apple Account you’re using for iCloud on this iPhone. If you already use SlotIt on a Mac, use the same account. SlotIt remembers the first account it verifies, even if you close the app before tapping **Set Up SlotIt**.
+Before you open iSlotIt for the first time, check which Apple Account you’re using for iCloud on this iPhone. If you already use iSlotIt on a Mac, use the same account. iSlotIt remembers the first account it verifies, even if you close the app before tapping **Set Up iSlotIt**.
 
-Go online to set up or recover your practice. SlotIt checks iCloud and opens your existing practice. If you’re starting your first calendar, tap **Set Up SlotIt**. If you expected to see appointments, [check your Apple Account](#sync-with-icloud) before starting a new calendar.
+Go online to set up or recover your practice. iSlotIt checks iCloud and opens your existing practice. If you’re starting your first calendar, tap **Set Up iSlotIt**. If you expected to see appointments, [check your Apple Account](#sync-with-icloud) before starting a new calendar.
 
-![Set Up SlotIt on iPhone after the iCloud check, with a reminder to use the same Apple Account on Mac.](images/ios-practice-setup.png "Tap Set Up SlotIt to start your first calendar.")
+![Set Up iSlotIt on iPhone after the iCloud check, with a reminder to use the same Apple Account on Mac.](images/ios-practice-setup.png "Tap Set Up iSlotIt to start your first calendar.")
 
-If you see **Recover Your SlotIt Data**, [check what happened on the other device](backup.md#restore-when-slotit-has-no-saved-work) before deciding which copy to open.
+If you see **Recover Your iSlotIt Data**, [check what happened on the other device](backup.md#restore-when-islotit-has-no-saved-work) before deciding which copy to open.
 
 ## Open Settings
 
@@ -22,7 +22,7 @@ Tap **Menu → Settings** to set your practice hours and choose whether to track
 
 ## Choose whether to track payments
 
-SlotIt starts with **Track payments** on. If you only need the schedule and attendance, turn it off under **Account**. You can skip Pricing and [add your first client](add-client-book-visit.md).
+iSlotIt starts with **Track payments** on. If you only need the schedule and attendance, turn it off under **Account**. You can skip Pricing and [add your first client](add-client-book-visit.md).
 
 The setting applies to new attendance records, including visits you’ve already booked. Turning it back on brings back your saved pricing. You can still [look up earlier payments](client-history.md#check-a-charge-or-come-back-to-an-issue) while tracking is off.
 
@@ -50,7 +50,7 @@ Tap **Back** in the lower-left corner to return to Pricing Settings and choose t
 
 In **Pricing**, enter your tax rate or leave it at zero. Turn on **Included in price** if the prices already include tax. Leave it off to add tax after any discount.
 
-For a discount that starts at five sessions, tap **Add Discount Band**. Set the first band to cover through four sessions at zero percent. Enter the discount percentage in the next band. SlotIt suggests that discount when Sam buys five sessions together. Tap **Save** in Pricing Settings.
+For a discount that starts at five sessions, tap **Add Discount Band**. Set the first band to cover through four sessions at zero percent. Enter the discount percentage in the next band. iSlotIt suggests that discount when Sam buys five sessions together. Tap **Save** in Pricing Settings.
 
 ## Change a rate or give someone a different plan
 
@@ -66,13 +66,13 @@ If you change your mind before saving prices, use **Revert Changes…** in Prici
 
 ## Sync with iCloud
 
-After the first online check, you can reopen your practice and save changes offline while SlotIt can confirm your Apple Account.
+After the first online check, you can reopen your practice and save changes offline while iSlotIt can confirm your Apple Account.
 
-If you’ve signed out or switched accounts, sign back in to iCloud with the Apple Account you first used with SlotIt on this iPhone. If SlotIt can’t confirm the account, reconnect to the internet and tap **Check iCloud Again** when it appears.
+If you’ve signed out or switched accounts, sign back in to iCloud with the Apple Account you first used with iSlotIt on this iPhone. If iSlotIt can’t confirm the account, reconnect to the internet and tap **Check iCloud Again** when it appears.
 
-Check **Menu → Settings → iCloud** for changes waiting to sync. While your practice is open on screen, SlotIt retries sending your edits and checks for changes it may have missed from your Mac. To check right away, tap **Sync Now** or pull down in Clients or History.
+Check **Menu → Settings → iCloud** for changes waiting to sync. While your practice is open on screen, iSlotIt retries sending your edits and checks for changes it may have missed from your Mac. To check right away, tap **Sync Now** or pull down in Clients or History.
 
-Even after iCloud receives a change, your other device needs to sync before you’ll see it there. If a move is waiting for attendance, let the device where you recorded it finish syncing, then try again. If SlotIt asks for an update, install it and reopen the app.
+Even after iCloud receives a change, your other device needs to sync before you’ll see it there. If a move is waiting for attendance, let the device where you recorded it finish syncing, then try again. If iSlotIt asks for an update, install it and reopen the app.
 
 ![The iCloud section of Settings shows one change waiting to sync and a move waiting for its recorded attendance.](images/ios-attendance-sync-hold.png "Open Settings to check which changes still need to sync.")
 

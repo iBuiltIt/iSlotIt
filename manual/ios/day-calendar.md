@@ -14,7 +14,7 @@ Tap **Filter by client**, the circle with three lines, in **Day**, **Week**, **M
 
 In Day, Week and Month, a group visit appears if you select any member. Selecting a named drop-in shows visits where you’ve included them in the plan or recorded that they came, whoever pays. If you select both the host and the drop-in, the visit appears once.
 
-The choice follows you between Calendar and **Overview** while SlotIt is open. Blackouts stay visible. **Year** keeps the same date grid. Tap **Clear client filter** to the left of the filled filter button to see every client again. If the button is tucked away, look under **More**.
+The choice follows you between Calendar and **Overview** while iSlotIt is open. Blackouts stay visible. **Year** keeps the same date grid. Tap **Clear client filter** to the left of the filled filter button to see every client again. If the button is tucked away, look under **More**.
 
 **Day** and **Week** show the names of active clients with a birthday on the date you’re viewing, even if they have no visit. A visit with that client, including as a drop-in, also shows a gift. In **Month**, open a date marked with a gift to see whose birthday it is. Birthday marks follow your client filter. In years without February 29, those birthdays appear on March 1.
 
@@ -50,7 +50,7 @@ If you picked the wrong date, open **Calendar actions** and tap **Undo Book Visi
 
 Tap a Day card to open its details. Day scrolls to bring the panel into view. Use **Attendees** to plan a future roster, include a drop-in, or correct a saved visit. For a flagged visit, choose the review shown in its details. [Record or correct attendance](attendance.md#mark-sam-as-attended) with the circle at the far right. When you track payments, the balance can appear beside the time. **$!** beside the visit name means payment is due.
 
-If Day can’t load attendance, balances or planned attendees, you can still see the schedule. Tap **Try Again** to bring back the missing details and attendance circle. **0 left** means SlotIt checked the balance and found no matching sessions. You can still record who came.
+If Day can’t load attendance, balances or planned attendees, you can still see the schedule. Tap **Try Again** to bring back the missing details and attendance circle. **0 left** means iSlotIt checked the balance and found no matching sessions. You can still record who came.
 
 After you save attendance, look under **Other attendees:** on the visit card to see which extra attendees came.
 

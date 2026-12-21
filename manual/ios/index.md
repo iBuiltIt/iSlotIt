@@ -1,8 +1,8 @@
-# SlotIt Help for iPhone
+# iSlotIt™ Help for iPhone
 
-[1. Your first week with SlotIt](first-week.md)
+[1. Your first week with iSlotIt](first-week.md)
 
-[2. Set up SlotIt](practice-setup.md)
+[2. Set up iSlotIt](practice-setup.md)
 
 [3. Add a client and book a visit](add-client-book-visit.md)
 

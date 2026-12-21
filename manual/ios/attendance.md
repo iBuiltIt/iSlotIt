@@ -1,6 +1,6 @@
 # Record attendance and add a note
 
-Record who came from Day. If you track payments, SlotIt works out which prepaid session to use when you save attendance.
+Record who came from Day. If you track payments, iSlotIt works out which prepaid session to use when you save attendance.
 
 ## Mark Sam as attended
 
@@ -30,13 +30,13 @@ After you save, **Other attendees:** on the Day card lists the extra attendees w
 
 While you’re editing, **$!** beside a drop-in or group member means the visit’s usual payer covers them. Tap **$!** to switch to **$** if that person is paying separately. The group owner can cover the group even when they’re away. An attendee with **No Charge** on their profile can be marked present without using anyone’s credit.
 
-The count beside the payer shows the sessions that fit the visit length and the number of people they’re covering. **7×1** means seven sessions cover one person. **0×2** means none cover a pair. SlotIt uses the smallest package that fits, starting with the oldest purchase when two fit equally well.
+The count beside the payer shows the sessions that fit the visit length and the number of people they’re covering. **7×1** means seven sessions cover one person. **0×2** means none cover a pair. iSlotIt uses the smallest package that fits, starting with the oldest purchase when two fit equally well.
 
-If no session fits, you can still save who came. **$!** beside the visit name means there’s a payment to settle. If SlotIt offers to use a smaller session and record overage, check which session it will use before choosing that option. [Review the payment](follow-up.md#apply-a-session-to-an-unpaid-visit) when you’re ready.
+If no session fits, you can still save who came. **$!** beside the visit name means there’s a payment to settle. If iSlotIt offers to use a smaller session and record overage, check which session it will use before choosing that option. [Review the payment](follow-up.md#apply-a-session-to-an-unpaid-visit) when you’re ready.
 
 ## Correct attendance
 
-Tap the saved check or no-show circle on a Day card to reopen the visit. Update the checkboxes, review the payer and counts, then use the circle to save. A different roster changes only this date. SlotIt returns a session that no longer applies and uses one that fits the revised visit.
+Tap the saved check or no-show circle on a Day card to reopen the visit. Update the checkboxes, review the payer and counts, then use the circle to save. A different roster changes only this date. iSlotIt returns a session that no longer applies and uses one that fits the revised visit.
 
 To clear the outcome, choose **… → Attendees** on the visit in Day or History. Turn off **Attendance recorded** and tap **Save**. The time stays booked and any session used for that outcome goes back to the balance it came from. Look in **Needs Attention** to record a finished visit again.
 
@@ -54,7 +54,7 @@ From the visit’s actions in Day or History, tap **Add Note…** or **Edit Note
 
 As soon as you save a note, it’s available from the next eligible visit. In Day, tap the clock icon on the card to open **Previous Visit Note**. For an older note, open the original visit in History and tap its note icon. A note travels with its visit. To remove it, edit the note, clear the text and save.
 
-If SlotIt reopens an unfinished note, check the date and time before you save. If you moved the booking, the draft follows it to the new time. For a repeat, **Book & Save Note** is available if the visit still matches the one you started writing about.
+If iSlotIt reopens an unfinished note, check the date and time before you save. If you moved the booking, the draft follows it to the new time. For a repeat, **Book & Save Note** is available if the visit still matches the one you started writing about.
 
 If the visit was cancelled or another note was saved in the meantime, tap **Copy Draft** to keep your words. Paste them somewhere private before you tap **Discard Draft** and confirm. To decide later, tap **Done**. **Review Draft** brings you back. Finish or discard the draft before saving another note or profile.
 
@@ -114,7 +114,7 @@ If a cancellation competes with a move, open **Review Cancellation Outcome…** 
 
 For **Review Billing Conflict…**, compare the rates or charging policies before recording attendance.
 
-![After a visit rate is saved, Review Billing Conflict shows two guest prices that still need a decision.](images/ios-billing-policy-conflict.png "Choose which value to keep. If another setting needs review, SlotIt opens it after you save.")
+![After a visit rate is saved, Review Billing Conflict shows two guest prices that still need a decision.](images/ios-billing-policy-conflict.png "Choose which value to keep. If another setting needs review, iSlotIt opens it after you save.")
 
 Open **Review Payment…** in Day. For a balance due, [apply a session or record a purchase](follow-up.md#apply-a-session-to-an-unpaid-visit).
 
