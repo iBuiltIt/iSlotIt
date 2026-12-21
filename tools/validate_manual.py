@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate offline links and prepare the blocks displayed by SlotIt Help."""
+"""Validate offline links and prepare the blocks displayed by iSlotIt Help."""
 
 import argparse
 import json
@@ -129,4 +129,4 @@ if __name__ == "__main__":
         raise SystemExit("\n".join(errors))
     if args.bundle_resources:
         write_bundle(args.bundle_resources, manual, topics)
-    print(f"SlotIt {args.platform} Help is valid.")
+    print(f"iSlotIt {args.platform} Help is valid.")

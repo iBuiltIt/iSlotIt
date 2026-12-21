@@ -1,6 +1,6 @@
-# SlotIt
+# iSlotIt
 
-SlotIt is an offline-capable scheduler for an independent professional with
+iSlotIt is an offline-capable scheduler for an independent professional with
 standing appointments and prepaid sessions. It is Apple-only. The Mac is the
 complete workspace and the iPhone is the companion. They use the owner's iCloud
 account to sync and each works from a local copy.
@@ -30,9 +30,9 @@ changing.
   software in front of the owner early, use it, and iterate. Routine app
   work needs a focused check of the result. Use a targeted design or review
   when a concrete risk warrants it or the owner asks for one.
-- Keep existing SlotIt bundle identifiers fixed. Always use
+- Keep existing iSlotIt bundle identifiers fixed. Always use
   `dev.slotit.KeyboardVerification` for Mac verification builds. Before
-  replacing or relaunching SlotIt, terminate any running instance with
+  replacing or relaunching iSlotIt, terminate any running instance with
   the same bundle identifier without warning or confirmation.
 - Settle product decisions when they affect the slice. Run checks before
   relying on the behavior they cover. An unresolved release check can coexist
@@ -77,7 +77,7 @@ changing.
   records and containers separate from production. Use fake clients in tests,
   logs, and screenshots.
 - Reset incompatible local development databases until the owner declares
-  SlotIt released. Add upgrade migrations for existing databases after that.
+  iSlotIt released. Add upgrade migrations for existing databases after that.
 - Check the affected failure paths, especially interrupted saves, retries,
   concurrent edits, account switches, and recovery when the change touches
   them. Use signed hardware evidence for sync claims. Get separate approval
@@ -105,7 +105,7 @@ changing.
 ## Where information belongs
 
 - Use relative links in repository docs.
-- `SlotIt.xcodeproj` builds `Apps/SlotItMac/` and `Apps/SlotItiOS/`.
+- `iSlotIt.xcodeproj` builds `Apps/iSlotItMac/` and `Apps/iSlotItiOS/`.
   `Packages/` holds the shared Swift domain, store, sync, and tests.
 - `manual/mac/` and `manual/ios/` contain the Help sources. Each app bundles
   its own edition at build time.

@@ -3,7 +3,7 @@ set -e
 
 usage() {
   printf '%s\n' 'Usage: ./iphone-test.sh [--test-workspace UUID]' \
-    'Build, install, and open SlotIt Test on the iPhone saved in private/iphone-test-device.' \
+    'Build, install, and open iSlotIt Test on the iPhone saved in private/iphone-test-device.' \
     '  --test-workspace UUID  Open a disposable workspace in a separate iCloud zone.'
 }
 
@@ -29,12 +29,12 @@ if [ ! -s private/iphone-test-device ]; then
 fi
 device_id=$(cat private/iphone-test-device)
 
-development_team=${SLOTIT_DEVELOPMENT_TEAM:-}
+development_team=${ISLOTIT_DEVELOPMENT_TEAM:-}
 if [ -z "$development_team" ] && [ -r private/apple-development-team ]; then
   development_team=$(cat private/apple-development-team)
 fi
 if [ -z "$development_team" ]; then
-  printf '%s\n' 'Set your Apple Developer Team ID in private/apple-development-team or SLOTIT_DEVELOPMENT_TEAM.' >&2
+  printf '%s\n' 'Set your Apple Developer Team ID in private/apple-development-team or ISLOTIT_DEVELOPMENT_TEAM.' >&2
   exit 1
 fi
 
@@ -52,21 +52,20 @@ find_installed_app() {
 }
 find_installed_app
 
-build_app="$scratch_dir/SlotIt.app"
+build_app="$scratch_dir/iSlotIt.app"
 python3 tools/build-cache.py xcode --stage-test-app "$build_app" iphone-test -- \
-  -project SlotIt.xcodeproj -scheme 'SlotIt iPhone' -configuration Debug -destination "platform=iOS,id=$device_id" \
-  -xcconfig Apps/SlotItDevelopment/OwnerPractice.xcconfig \
+  -project iSlotIt.xcodeproj -scheme 'iSlotIt iPhone' -configuration Debug -destination "platform=iOS,id=$device_id" \
+  -xcconfig Apps/iSlotItDevelopment/OwnerPractice.xcconfig \
   "DEVELOPMENT_TEAM=$development_team" -allowProvisioningUpdates build
 
 built_id=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$build_app/Info.plist")
 if [ "$built_id" != "$bundle_id" ]; then
-  printf '%s\n' 'The build did not produce SlotIt Test.' >&2
+  printf '%s\n' 'The build did not produce iSlotIt Test.' >&2
   exit 1
 fi
 codesign --verify --strict "$build_app"
 
-# SlotIt Test and TestFlight both run an executable named SlotIt. Match the
-# exact executable URL from the installed test bundle before signaling a PID.
+# Match only the installed test bundle. TestFlight can have the same executable name.
 test_app_processes() {
   xcrun devicectl device info processes --device "$device_id" --search "$test_app_executable" \
     --timeout 15 --quiet --json-output "$scratch_dir/processes.json" || return 1
@@ -86,7 +85,10 @@ find_installed_app
 installed_count=$(/usr/bin/plutil -extract result.apps raw -expect array "$scratch_dir/apps.json")
 if [ "$installed_count" -ne 0 ]; then
   installed_url=$(/usr/bin/plutil -extract result.apps.0.url raw -expect string "$scratch_dir/apps.json")
-  test_app_executable="${installed_url%/}/SlotIt"
+  # The installed app can still have the previous product name on the first update.
+  installed_path=${installed_url%/}
+  installed_product=${installed_path##*/}
+  test_app_executable="$installed_path/${installed_product%.app}"
   process_ids=$(test_app_processes)
   if [ -n "$process_ids" ]; then
     for pid in $process_ids; do
@@ -98,7 +100,7 @@ if [ "$installed_count" -ne 0 ]; then
       sleep 1
     done
     if [ -n "$process_ids" ]; then
-      printf '%s\n' 'SlotIt Test did not stop on the iPhone.' >&2
+      printf '%s\n' 'iSlotIt Test did not stop on the iPhone.' >&2
       exit 1
     fi
   fi
@@ -106,6 +108,6 @@ fi
 
 xcrun devicectl device install app --device "$device_id" --timeout 60 "$build_app"
 if ! xcrun devicectl device process launch --device "$device_id" --timeout 15 --terminate-existing -- "$bundle_id" "$@"; then
-  printf '%s\n' 'SlotIt Test was installed. Unlock the iPhone and rerun the script to open it.' >&2
+  printf '%s\n' 'iSlotIt Test was installed. Unlock the iPhone and rerun the script to open it.' >&2
   exit 1
 fi

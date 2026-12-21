@@ -25,27 +25,27 @@ fi
 
 cd "$(dirname "$0")"
 
-development_team=${SLOTIT_DEVELOPMENT_TEAM:-}
+development_team=${ISLOTIT_DEVELOPMENT_TEAM:-}
 if [ -z "$development_team" ] && [ -r private/apple-development-team ]; then
   development_team=$(cat private/apple-development-team)
 fi
 if [ -z "$development_team" ]; then
-  printf '%s\n' 'Set your Apple Developer Team ID in private/apple-development-team or SLOTIT_DEVELOPMENT_TEAM.' >&2
+  printf '%s\n' 'Set your Apple Developer Team ID in private/apple-development-team or ISLOTIT_DEVELOPMENT_TEAM.' >&2
   exit 1
 fi
 
 bundle_id=dev.slotit.KeyboardVerification
 verification_dir=/private/tmp/slotit-keyboard-verification
 mkdir -p "$verification_dir"
-app_bundle="$verification_dir/SlotIt.app"
+app_bundle="$verification_dir/iSlotIt.app"
 staging_dir=$(mktemp -d "$verification_dir/.staging.XXXXXX")
 trap 'rm -rf "$staging_dir"' EXIT
 trap 'exit 1' HUP INT TERM
-staged_app="$staging_dir/SlotIt.app"
+staged_app="$staging_dir/iSlotIt.app"
 
 python3 tools/build-cache.py xcode --stage-test-app "$staged_app" mac-test -- \
-  -project SlotIt.xcodeproj -scheme SlotIt -configuration Debug -destination 'platform=macOS' \
-  -xcconfig Apps/SlotItDevelopment/OwnerPractice.xcconfig "DEVELOPMENT_TEAM=$development_team" build
+  -project iSlotIt.xcodeproj -scheme iSlotIt -configuration Debug -destination 'platform=macOS' \
+  -xcconfig Apps/iSlotItDevelopment/OwnerPractice.xcconfig "DEVELOPMENT_TEAM=$development_team" build
 built_id=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$staged_app/Contents/Info.plist")
 if [ "$built_id" != "$bundle_id" ]; then
   printf '%s\n' 'The build did not produce the signed verification app.' >&2
@@ -64,7 +64,7 @@ let stagedApp = CommandLine.arguments[2]
 let installedApp = CommandLine.arguments[3]
 for app in NSRunningApplication.runningApplications(withBundleIdentifier: bundleID) {
     if kill(app.processIdentifier, SIGKILL) != 0 && errno != ESRCH {
-        perror("Could not stop SlotIt")
+        perror("Could not stop iSlotIt")
         exit(1)
     }
 }
@@ -73,7 +73,7 @@ for _ in 0..<100 {
     usleep(50_000)
 }
 guard NSRunningApplication.runningApplications(withBundleIdentifier: bundleID).isEmpty else {
-    FileHandle.standardError.write(Data("SlotIt did not stop.\n".utf8))
+    FileHandle.standardError.write(Data("iSlotIt did not stop.\n".utf8))
     exit(1)
 }
 
@@ -81,7 +81,7 @@ guard NSRunningApplication.runningApplications(withBundleIdentifier: bundleID).i
 // install only if the destination is still absent.
 if renamex_np(stagedApp, installedApp, UInt32(RENAME_SWAP)) == 0 { exit(0) }
 if errno == ENOENT && renamex_np(stagedApp, installedApp, UInt32(RENAME_EXCL)) == 0 { exit(0) }
-perror("Could not replace the staged SlotIt app")
+perror("Could not replace the staged iSlotIt app")
 exit(1)
 ' "$bundle_id" "$staged_app" "$app_bundle"
 

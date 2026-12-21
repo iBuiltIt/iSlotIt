@@ -1,0 +1,993 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		DD0000000000000000000260 /* SessionNoteConflictComparison.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000260 /* SessionNoteConflictComparison.swift */; };
+		DD0000000000000000000261 /* SessionNoteConflictComparison.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000260 /* SessionNoteConflictComparison.swift */; };
+		DD0000000000000000000262 /* RecurringAttendeeStopConflictReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000262 /* RecurringAttendeeStopConflictReview.swift */; };
+		DD0000000000000000000263 /* RecurringAttendeeStopConflictReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000262 /* RecurringAttendeeStopConflictReview.swift */; };
+		DD0000000000000000000253 /* RefundConflictReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000252 /* RefundConflictReview.swift */; };
+		DD0000000000000000000252 /* RefundConflictReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000252 /* RefundConflictReview.swift */; };
+		DD0000000000000000000251 /* PhoneSkippedVisitsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000251 /* PhoneSkippedVisitsView.swift */; };
+		DD0000000000000000000219 /* MacDevelopmentPracticeAdoption.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000219 /* MacDevelopmentPracticeAdoption.swift */; };
+		DD0000000000000000000254 /* MacPracticeReplacementPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000254 /* MacPracticeReplacementPreview.swift */; };
+		DD0000000000000000000218 /* PhoneDevelopmentFirstConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000218 /* PhoneDevelopmentFirstConnection.swift */; };
+		DD000000000000000000024E /* PhoneRecurringAttendeesEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000024E /* PhoneRecurringAttendeesEditor.swift */; };
+		DD000000000000000000024D /* PhonePurchaseTransferEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000024D /* PhonePurchaseTransferEditor.swift */; };
+		DD000000000000000000024C /* PhonePurchaseHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000024C /* PhonePurchaseHistory.swift */; };
+		DD000000000000000000024B /* PhonePurchaseEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000024B /* PhonePurchaseEditor.swift */; };
+		DD000000000000000000024A /* PhonePlannedAttendeesEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000024A /* PhonePlannedAttendeesEditor.swift */; };
+		DD0000000000000000000249 /* PhonePaymentReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000249 /* PhonePaymentReview.swift */; };
+		DD000000000000000002B8 /* PhonePrepaidSessionReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000002B8 /* PhonePrepaidSessionReview.swift */; };
+		DD0000000000000000000248 /* PhonePaymentPurchaseEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000248 /* PhonePaymentPurchaseEditor.swift */; };
+		DD0000000000000000000247 /* PhonePaymentChoices.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000247 /* PhonePaymentChoices.swift */; };
+		DD0000000000000000B9A219 /* PhoneClientFiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000B9A219 /* PhoneClientFiles.swift */; };
+		DD0000000000000000A9B218 /* PhoneGroupOverages.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000A9B218 /* PhoneGroupOverages.swift */; };
+		DD0000000000000000000246 /* PhoneGroupSections.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000246 /* PhoneGroupSections.swift */; };
+		DD0000000000000000000245 /* PhoneGroupEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000245 /* PhoneGroupEditor.swift */; };
+		DD0000000000000000000244 /* PhoneGroupDisbandReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000244 /* PhoneGroupDisbandReview.swift */; };
+		DD0000000000000000000243 /* PhoneGroupAttendanceEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000243 /* PhoneGroupAttendanceEditor.swift */; };
+		DD0000000000000000000242 /* GroupAttendanceDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000242 /* GroupAttendanceDraft.swift */; };
+		DD0000000000000000000241 /* PhoneGroupAttendanceChargePreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000241 /* PhoneGroupAttendanceChargePreview.swift */; };
+		DD0000000000000000000240 /* PhoneAttendeeRosterState.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000240 /* PhoneAttendeeRosterState.swift */; };
+		DD0000000000000000000220 /* BookingConflictReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000220 /* BookingConflictReview.swift */; };
+		DD0000000000000000000230 /* BookingConflictReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000220 /* BookingConflictReview.swift */; };
+		DD0000000000000000000221 /* BookingOverlapActionReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000221 /* BookingOverlapActionReview.swift */; };
+		DD0000000000000000000231 /* BookingOverlapActionReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000221 /* BookingOverlapActionReview.swift */; };
+		DD0000000000000000000222 /* ClientProfileConflictReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000222 /* ClientProfileConflictReview.swift */; };
+		DD0000000000000000000399 /* ScheduleConflictReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000399 /* ScheduleConflictReview.swift */; };
+		DD0000000000000000000B10 /* PracticeHoursSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000B10 /* PracticeHoursSettings.swift */; };
+		DD0000000000000000000B90 /* PaymentTrackingSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000B90 /* PaymentTrackingSettings.swift */; };
+		DD0000000000000000000B11 /* PracticeHoursSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000B10 /* PracticeHoursSettings.swift */; };
+		DD0000000000000000000BF0 /* ClientFilterControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000BF0 /* ClientFilterControls.swift */; };
+		DD0000000000000000000BF1 /* ClientFilterControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000BF0 /* ClientFilterControls.swift */; };
+		DD0000000000000000000B91 /* PaymentTrackingSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000B90 /* PaymentTrackingSettings.swift */; };
+		DD0000000000000000000BD2 /* DayAttendance.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000BD2 /* DayAttendance.swift */; };
+		DD0000000000000000000BE8 /* AttendanceRosterEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000BE8 /* AttendanceRosterEditor.swift */; };
+		DD0000000000000000000BE9 /* AttendanceRosterEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000BE8 /* AttendanceRosterEditor.swift */; };
+		DD0000000000000000000BD3 /* DayAttendance.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000BD2 /* DayAttendance.swift */; };
+		DD0000000000000000000BD4 /* GroupAttendanceDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000242 /* GroupAttendanceDraft.swift */; };
+		DD0000000000000000000BD0 /* VisitStatusIndicators.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000BD0 /* VisitStatusIndicators.swift */; };
+		DD0000000000000000000BD1 /* VisitStatusIndicators.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000BD0 /* VisitStatusIndicators.swift */; };
+		DD0000000000000000000232 /* ClientProfileConflictReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000222 /* ClientProfileConflictReview.swift */; };
+		DD0000000000000000000400 /* ScheduleConflictReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000399 /* ScheduleConflictReview.swift */; };
+		DD0000000000000000000401 /* GroupMetadataConflictReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000401 /* GroupMetadataConflictReview.swift */; };
+		DD0000000000000000000402 /* GroupMetadataConflictReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000401 /* GroupMetadataConflictReview.swift */; };
+		DD0000000000000000000941 /* PackagePurchaseConflictSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000940 /* PackagePurchaseConflictSheet.swift */; };
+		DD0000000000000000000942 /* PackagePurchaseConflictSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000940 /* PackagePurchaseConflictSheet.swift */; };
+		DD00000000000000000009A1 /* GroupPaymentChoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000009A0 /* GroupPaymentChoice.swift */; };
+		DD00000000000000000009A4 /* VisitReviewText.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000009A3 /* VisitReviewText.swift */; };
+		DD00000000000000000009A7 /* PricingDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000009A6 /* PricingDraft.swift */; };
+		DD00000000000000000009A2 /* GroupPaymentChoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000009A0 /* GroupPaymentChoice.swift */; };
+		DD00000000000000000009A5 /* VisitReviewText.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000009A3 /* VisitReviewText.swift */; };
+		DD00000000000000000009A8 /* PricingDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000009A6 /* PricingDraft.swift */; };
+		DD0000000000000000000223 /* PlannedAttendeeConflictReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000223 /* PlannedAttendeeConflictReview.swift */; };
+		DD0000000000000000000233 /* PlannedAttendeeConflictReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000223 /* PlannedAttendeeConflictReview.swift */; };
+		DD0000000000000000000224 /* SoloAttendanceConflictReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000224 /* SoloAttendanceConflictReview.swift */; };
+		DD0000000000000000000296 /* AttendanceMoveConflictReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000296 /* AttendanceMoveConflictReview.swift */; };
+		DD0000000000000000000234 /* SoloAttendanceConflictReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000224 /* SoloAttendanceConflictReview.swift */; };
+		DD0000000000000000000380 /* SessionPricingConflictComparison.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000380 /* SessionPricingConflictComparison.swift */; };
+		DD0000000000000000000381 /* SessionPricingConflictComparison.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000380 /* SessionPricingConflictComparison.swift */; };
+		DD0000000000000000000930 /* BillingPolicyConflictReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000930 /* BillingPolicyConflictReview.swift */; };
+		DD0000000000000000000931 /* BillingPolicyConflictReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000930 /* BillingPolicyConflictReview.swift */; };
+		DD0000000000000000000932 /* GroupCreditAssignmentReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000932 /* GroupCreditAssignmentReview.swift */; };
+		DD0000000000000000000933 /* GroupCreditAssignmentReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000932 /* GroupCreditAssignmentReview.swift */; };
+		DD0000000000000000000297 /* AttendanceMoveConflictReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000296 /* AttendanceMoveConflictReview.swift */; };
+		DD0000000000000000000217 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000217 /* Assets.xcassets */; };
+		DD0000000000000000000216 /* PhonePracticeWorkspaceSelection.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000216 /* PhonePracticeWorkspaceSelection.swift */; };
+		DD0000000000000000000215 /* PhonePracticeSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000215 /* PhonePracticeSetupView.swift */; };
+		DD0000000000000000000214 /* PhonePracticeSetupDecision.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000214 /* PhonePracticeSetupDecision.swift */; };
+		DD0000000000000000000200 /* PhoneOverviewRows.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000200 /* PhoneOverviewRows.swift */; };
+		DD0000000000000000000201 /* PhoneOverviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000201 /* PhoneOverviewView.swift */; };
+		DD0000000000000000000202 /* PhonePracticeSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000202 /* PhonePracticeSettings.swift */; };
+		DD0000000000000000000204 /* PhonePricingPlanEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000204 /* PhonePricingPlanEditor.swift */; };
+		DD0000000000000000000205 /* PhonePricingSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000205 /* PhonePricingSettingsView.swift */; };
+		DD0000000000000000000206 /* PhoneBackupSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000206 /* PhoneBackupSummaryView.swift */; };
+		DD0000000000000000000207 /* PhoneBackupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000207 /* PhoneBackupView.swift */; };
+		DD0000000000000000000208 /* PhoneAboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000208 /* PhoneAboutView.swift */; };
+		DD0000000000000000000209 /* PhoneHelpPictureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000209 /* PhoneHelpPictureView.swift */; };
+		DD000000000000000000020A /* PhoneHelpTopics.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000020A /* PhoneHelpTopics.swift */; };
+		DD000000000000000000020B /* PhoneHelpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000020B /* PhoneHelpView.swift */; };
+		DD0000000000000000000211 /* GRDB-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000022 /* GRDB-LICENSE.txt */; };
+		DD0000000000000000000212 /* iSlotIt-Terms.txt in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000024 /* iSlotIt-Terms.txt */; };
+		DD0000000000000000000213 /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000025 /* LICENSE */; };
+		DD00000000000000000001C0 /* DevelopmentSyncHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000001C0 /* DevelopmentSyncHost.swift */; };
+		DD000000000000000000E9F0 /* PracticeRecoveryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000E9F0 /* PracticeRecoveryView.swift */; };
+		DD000000000000000000E9F2 /* PreservedWorkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000255 /* PreservedWorkView.swift */; };
+		DD00000000000000000001C1 /* DevelopmentSyncHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000001C0 /* DevelopmentSyncHost.swift */; };
+		DD000000000000000000E9F1 /* PracticeRecoveryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000E9F0 /* PracticeRecoveryView.swift */; };
+		DD00000000000000000001C2 /* MacDevelopmentTrial.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000001C2 /* MacDevelopmentTrial.swift */; };
+		DD0000000000000000000317 /* MacPrepaidSessionReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000317 /* MacPrepaidSessionReview.swift */; };
+		DD00000000000000000001C3 /* iSlotItSync in Frameworks */ = {isa = PBXBuildFile; productRef = FF00000000000000000001C3 /* iSlotItSync */; };
+		DD00000000000000000001C4 /* iSlotItSync in Frameworks */ = {isa = PBXBuildFile; productRef = FF00000000000000000001C4 /* iSlotItSync */; };
+		DD00000000000000000001B5 /* PhoneDevelopmentTrial.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000001B5 /* PhoneDevelopmentTrial.swift */; };
+		DD0000000000000000000255 /* PreservedWorkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000255 /* PreservedWorkView.swift */; };
+		DD00000000000000000001B4 /* PhoneScheduleHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000001B4 /* PhoneScheduleHistory.swift */; };
+		DD00000000000000000001B3 /* PhoneBlackoutEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000001B3 /* PhoneBlackoutEditor.swift */; };
+		DD00000000000000000001B2 /* PhoneStandingReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000001B2 /* PhoneStandingReview.swift */; };
+		DD00000000000000000001B1 /* PhoneStandingTimeEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000001B1 /* PhoneStandingTimeEditor.swift */; };
+		DD00000000000000000001B0 /* PhoneStandingControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000001B0 /* PhoneStandingControls.swift */; };
+		DD000000000000000000010E /* PhoneCalendarProjection.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000010E /* PhoneCalendarProjection.swift */; };
+		DD000000000000000000010D /* PhoneCalendarPeriodViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000010D /* PhoneCalendarPeriodViews.swift */; };
+		DD000000000000000000010C /* PhoneCalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000010C /* PhoneCalendarView.swift */; };
+		DD0000000000000000000101 /* iSlotItiOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000101 /* iSlotItiOSApp.swift */; };
+		DD0000000000000000000102 /* PhonePractice.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000102 /* PhonePractice.swift */; };
+		DD0000000000000000000103 /* DayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000103 /* DayView.swift */; };
+		DD000000000000000000010F /* PhoneDayMove.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000010F /* PhoneDayMove.swift */; };
+		DD0000000000000000000104 /* BookingEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000104 /* BookingEditor.swift */; };
+		DD0000000000000000000105 /* iSlotItStore in Frameworks */ = {isa = PBXBuildFile; productRef = FF0000000000000000000101 /* iSlotItStore */; };
+		DD0000000000000000000106 /* PhoneDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000106 /* PhoneDay.swift */; };
+		DD0000000000000000000107 /* PhoneClientsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000107 /* PhoneClientsView.swift */; };
+		DD0000000000000000000108 /* PhoneClientProfileEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000108 /* PhoneClientProfileEditor.swift */; };
+		DD0000000000000000000109 /* PhoneClientHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000109 /* PhoneClientHistoryView.swift */; };
+		DD000000000000000000010A /* PhoneSessionNoteEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000010A /* PhoneSessionNoteEditor.swift */; };
+		DD000000000000000000010B /* PhoneSoloAttendanceEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000010B /* PhoneSoloAttendanceEditor.swift */; };
+		DD0000000000000000000120 /* PhoneBookingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000121 /* PhoneBookingTests.swift */; };
+		DD0000000000000000000011 /* iSlotItApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000001 /* iSlotItApp.swift */; };
+		DD0000000000000000000012 /* iSlotItStore in Frameworks */ = {isa = PBXBuildFile; productRef = FF0000000000000000000001 /* iSlotItStore */; };
+		DD0000000000000000000013 /* CalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000003 /* CalendarView.swift */; };
+		DD00000000000000000000B1 /* PracticeBackupCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000B1 /* PracticeBackupCommands.swift */; };
+		DD0000000000000000000014 /* HelpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000004 /* HelpView.swift */; };
+		DD0000000000000000000016 /* ClientsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000006 /* ClientsView.swift */; };
+		DD0000000000000000000017 /* ProfileUndoMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000007 /* ProfileUndoMenu.swift */; };
+		DD0000000000000000000018 /* ProfileDraftGuard.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000008 /* ProfileDraftGuard.swift */; };
+		DD0000000000000000000019 /* PricingSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000009 /* PricingSettingsView.swift */; };
+		DD0000000000000000000020 /* ClientGroupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000010 /* ClientGroupView.swift */; };
+		DD0000000000000000000021 /* GroupPackagesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000011 /* GroupPackagesView.swift */; };
+		DD0000000000000000000022 /* GroupAttendanceEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000012 /* GroupAttendanceEditor.swift */; };
+		DD0000000000000000000023 /* ScheduledDropInEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000013 /* ScheduledDropInEditor.swift */; };
+		DD0000000000000000000024 /* VisitPaymentReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000014 /* VisitPaymentReview.swift */; };
+		DD0000000000000000000025 /* SessionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000015 /* SessionsView.swift */; };
+		DD0000000000000000000030 /* SessionNotesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000020 /* SessionNotesView.swift */; };
+		DD0000000000000000000031 /* PracticeOverviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000021 /* PracticeOverviewView.swift */; };
+		DD0000000000000000000026 /* BlackoutEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000016 /* BlackoutEditor.swift */; };
+		DD0000000000000000000027 /* CalendarOverview.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000017 /* CalendarOverview.swift */; };
+		DD0000000000000000000028 /* YearCalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000018 /* YearCalendarView.swift */; };
+		DD0000000000000000000029 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000019 /* AppIcon.icon */; };
+		DD0000000000000000000032 /* GRDB-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000022 /* GRDB-LICENSE.txt */; };
+		DD0000000000000000000033 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000023 /* AboutView.swift */; };
+		DD0000000000000000000034 /* iSlotIt-Terms.txt in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000024 /* iSlotIt-Terms.txt */; };
+		DD0000000000000000000035 /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000025 /* LICENSE */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		DD0000000000000000000123 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = GG0000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CC0000000000000000000101;
+			remoteInfo = "iSlotIt iPhone";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		AA0000000000000000000260 /* SessionNoteConflictComparison.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SessionNoteConflictComparison.swift; path = Apps/iSlotItShared/SessionNoteConflictComparison.swift; sourceTree = SOURCE_ROOT; };
+		AA0000000000000000000262 /* RecurringAttendeeStopConflictReview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RecurringAttendeeStopConflictReview.swift; path = Apps/iSlotItShared/RecurringAttendeeStopConflictReview.swift; sourceTree = SOURCE_ROOT; };
+		AA0000000000000000000252 /* RefundConflictReview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RefundConflictReview.swift; path = Apps/iSlotItShared/RefundConflictReview.swift; sourceTree = SOURCE_ROOT; };
+		AA0000000000000000000251 /* PhoneSkippedVisitsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneSkippedVisitsView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000219 /* MacDevelopmentPracticeAdoption.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacDevelopmentPracticeAdoption.swift; sourceTree = "<group>"; };
+		AA0000000000000000000254 /* MacPracticeReplacementPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacPracticeReplacementPreview.swift; sourceTree = "<group>"; };
+		AA0000000000000000000218 /* PhoneDevelopmentFirstConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneDevelopmentFirstConnection.swift; sourceTree = "<group>"; };
+		AA000000000000000000024E /* PhoneRecurringAttendeesEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneRecurringAttendeesEditor.swift; sourceTree = "<group>"; };
+		AA000000000000000000024D /* PhonePurchaseTransferEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhonePurchaseTransferEditor.swift; sourceTree = "<group>"; };
+		AA000000000000000000024C /* PhonePurchaseHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhonePurchaseHistory.swift; sourceTree = "<group>"; };
+		AA000000000000000000024B /* PhonePurchaseEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhonePurchaseEditor.swift; sourceTree = "<group>"; };
+		AA000000000000000000024A /* PhonePlannedAttendeesEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhonePlannedAttendeesEditor.swift; sourceTree = "<group>"; };
+		AA0000000000000000000249 /* PhonePaymentReview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhonePaymentReview.swift; sourceTree = "<group>"; };
+		AA000000000000000002B8 /* PhonePrepaidSessionReview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhonePrepaidSessionReview.swift; sourceTree = "<group>"; };
+		AA0000000000000000000248 /* PhonePaymentPurchaseEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhonePaymentPurchaseEditor.swift; sourceTree = "<group>"; };
+		AA0000000000000000000247 /* PhonePaymentChoices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhonePaymentChoices.swift; sourceTree = "<group>"; };
+		AA0000000000000000B9A219 /* PhoneClientFiles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneClientFiles.swift; sourceTree = "<group>"; };
+		AA0000000000000000A9B218 /* PhoneGroupOverages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneGroupOverages.swift; sourceTree = "<group>"; };
+		AA0000000000000000000246 /* PhoneGroupSections.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneGroupSections.swift; sourceTree = "<group>"; };
+		AA0000000000000000000245 /* PhoneGroupEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneGroupEditor.swift; sourceTree = "<group>"; };
+		AA0000000000000000000244 /* PhoneGroupDisbandReview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneGroupDisbandReview.swift; sourceTree = "<group>"; };
+		AA0000000000000000000243 /* PhoneGroupAttendanceEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneGroupAttendanceEditor.swift; sourceTree = "<group>"; };
+		AA0000000000000000000242 /* GroupAttendanceDraft.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = GroupAttendanceDraft.swift; path = Apps/iSlotItShared/GroupAttendanceDraft.swift; sourceTree = SOURCE_ROOT; };
+		AA0000000000000000000241 /* PhoneGroupAttendanceChargePreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneGroupAttendanceChargePreview.swift; sourceTree = "<group>"; };
+		AA0000000000000000000240 /* PhoneAttendeeRosterState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneAttendeeRosterState.swift; sourceTree = "<group>"; };
+		AA0000000000000000000220 /* BookingConflictReview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = BookingConflictReview.swift; path = Apps/iSlotItShared/BookingConflictReview.swift; sourceTree = SOURCE_ROOT; };
+		AA0000000000000000000221 /* BookingOverlapActionReview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = BookingOverlapActionReview.swift; path = Apps/iSlotItShared/BookingOverlapActionReview.swift; sourceTree = SOURCE_ROOT; };
+		AA0000000000000000000222 /* ClientProfileConflictReview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ClientProfileConflictReview.swift; path = Apps/iSlotItShared/ClientProfileConflictReview.swift; sourceTree = SOURCE_ROOT; };
+		AA0000000000000000000399 /* ScheduleConflictReview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ScheduleConflictReview.swift; path = Apps/iSlotItShared/ScheduleConflictReview.swift; sourceTree = SOURCE_ROOT; };
+		AA0000000000000000000B10 /* PracticeHoursSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PracticeHoursSettings.swift; path = Apps/iSlotItShared/PracticeHoursSettings.swift; sourceTree = SOURCE_ROOT; };
+		AA0000000000000000000BF0 /* ClientFilterControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ClientFilterControls.swift; path = Apps/iSlotItShared/ClientFilterControls.swift; sourceTree = SOURCE_ROOT; };
+		AA0000000000000000000B90 /* PaymentTrackingSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PaymentTrackingSettings.swift; path = Apps/iSlotItShared/PaymentTrackingSettings.swift; sourceTree = SOURCE_ROOT; };
+		AA0000000000000000000BD2 /* DayAttendance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DayAttendance.swift; path = Apps/iSlotItShared/DayAttendance.swift; sourceTree = SOURCE_ROOT; };
+		AA0000000000000000000BE8 /* AttendanceRosterEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AttendanceRosterEditor.swift; path = Apps/iSlotItShared/AttendanceRosterEditor.swift; sourceTree = SOURCE_ROOT; };
+		AA0000000000000000000BD0 /* VisitStatusIndicators.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = VisitStatusIndicators.swift; path = Apps/iSlotItShared/VisitStatusIndicators.swift; sourceTree = SOURCE_ROOT; };
+		AA0000000000000000000401 /* GroupMetadataConflictReview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = GroupMetadataConflictReview.swift; path = Apps/iSlotItShared/GroupMetadataConflictReview.swift; sourceTree = SOURCE_ROOT; };
+		AA0000000000000000000940 /* PackagePurchaseConflictSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PackagePurchaseConflictSheet.swift; path = Apps/iSlotItShared/PackagePurchaseConflictSheet.swift; sourceTree = SOURCE_ROOT; };
+		AA00000000000000000009A0 /* GroupPaymentChoice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = GroupPaymentChoice.swift; path = Apps/iSlotItShared/GroupPaymentChoice.swift; sourceTree = SOURCE_ROOT; };
+		AA00000000000000000009A3 /* VisitReviewText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = VisitReviewText.swift; path = Apps/iSlotItShared/Presentation/VisitReviewText.swift; sourceTree = SOURCE_ROOT; };
+		AA00000000000000000009A6 /* PricingDraft.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PricingDraft.swift; path = Apps/iSlotItShared/Presentation/PricingDraft.swift; sourceTree = SOURCE_ROOT; };
+		AA0000000000000000000223 /* PlannedAttendeeConflictReview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PlannedAttendeeConflictReview.swift; path = Apps/iSlotItShared/PlannedAttendeeConflictReview.swift; sourceTree = SOURCE_ROOT; };
+		AA0000000000000000000224 /* SoloAttendanceConflictReview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SoloAttendanceConflictReview.swift; path = Apps/iSlotItShared/SoloAttendanceConflictReview.swift; sourceTree = SOURCE_ROOT; };
+		AA0000000000000000000380 /* SessionPricingConflictComparison.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SessionPricingConflictComparison.swift; path = Apps/iSlotItShared/SessionPricingConflictComparison.swift; sourceTree = SOURCE_ROOT; };
+		AA0000000000000000000930 /* BillingPolicyConflictReview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = BillingPolicyConflictReview.swift; path = Apps/iSlotItShared/BillingPolicyConflictReview.swift; sourceTree = SOURCE_ROOT; };
+		AA0000000000000000000932 /* GroupCreditAssignmentReview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = GroupCreditAssignmentReview.swift; path = Apps/iSlotItShared/GroupCreditAssignmentReview.swift; sourceTree = SOURCE_ROOT; };
+		AA0000000000000000000296 /* AttendanceMoveConflictReview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AttendanceMoveConflictReview.swift; path = Apps/iSlotItShared/AttendanceMoveConflictReview.swift; sourceTree = SOURCE_ROOT; };
+		AA0000000000000000000217 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		AA0000000000000000000216 /* PhonePracticeWorkspaceSelection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhonePracticeWorkspaceSelection.swift; sourceTree = "<group>"; };
+		AA0000000000000000000215 /* PhonePracticeSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhonePracticeSetupView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000214 /* PhonePracticeSetupDecision.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhonePracticeSetupDecision.swift; sourceTree = "<group>"; };
+		AA0000000000000000000200 /* PhoneOverviewRows.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneOverviewRows.swift; sourceTree = "<group>"; };
+		AA0000000000000000000201 /* PhoneOverviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneOverviewView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000202 /* PhonePracticeSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhonePracticeSettings.swift; sourceTree = "<group>"; };
+		AA0000000000000000000204 /* PhonePricingPlanEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhonePricingPlanEditor.swift; sourceTree = "<group>"; };
+		AA0000000000000000000205 /* PhonePricingSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhonePricingSettingsView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000206 /* PhoneBackupSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneBackupSummaryView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000207 /* PhoneBackupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneBackupView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000208 /* PhoneAboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneAboutView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000209 /* PhoneHelpPictureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneHelpPictureView.swift; sourceTree = "<group>"; };
+		AA000000000000000000020A /* PhoneHelpTopics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneHelpTopics.swift; sourceTree = "<group>"; };
+		AA000000000000000000020B /* PhoneHelpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneHelpView.swift; sourceTree = "<group>"; };
+		AA00000000000000000001C0 /* DevelopmentSyncHost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DevelopmentSyncHost.swift; path = Apps/iSlotItDevelopment/DevelopmentSyncHost.swift; sourceTree = SOURCE_ROOT; };
+		AA000000000000000000E9F0 /* PracticeRecoveryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PracticeRecoveryView.swift; path = Apps/iSlotItDevelopment/PracticeRecoveryView.swift; sourceTree = SOURCE_ROOT; };
+		AA00000000000000000001C2 /* MacDevelopmentTrial.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacDevelopmentTrial.swift; sourceTree = "<group>"; };
+		AA0000000000000000000317 /* MacPrepaidSessionReview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacPrepaidSessionReview.swift; sourceTree = "<group>"; };
+		AA00000000000000000001B5 /* PhoneDevelopmentTrial.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneDevelopmentTrial.swift; sourceTree = "<group>"; };
+		AA0000000000000000000255 /* PreservedWorkView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PreservedWorkView.swift; path = Apps/iSlotItDevelopment/PreservedWorkView.swift; sourceTree = SOURCE_ROOT; };
+		AA00000000000000000001B4 /* PhoneScheduleHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneScheduleHistory.swift; sourceTree = "<group>"; };
+		AA00000000000000000001B3 /* PhoneBlackoutEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneBlackoutEditor.swift; sourceTree = "<group>"; };
+		AA00000000000000000001B2 /* PhoneStandingReview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneStandingReview.swift; sourceTree = "<group>"; };
+		AA00000000000000000001B1 /* PhoneStandingTimeEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneStandingTimeEditor.swift; sourceTree = "<group>"; };
+		AA00000000000000000001B0 /* PhoneStandingControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneStandingControls.swift; sourceTree = "<group>"; };
+		AA000000000000000000010E /* PhoneCalendarProjection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneCalendarProjection.swift; sourceTree = "<group>"; };
+		AA000000000000000000010D /* PhoneCalendarPeriodViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneCalendarPeriodViews.swift; sourceTree = "<group>"; };
+		AA000000000000000000010C /* PhoneCalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneCalendarView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000100 /* iSlotIt.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = iSlotIt.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0000000000000000000101 /* iSlotItiOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iSlotItiOSApp.swift; sourceTree = "<group>"; };
+		AA0000000000000000000102 /* PhonePractice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhonePractice.swift; sourceTree = "<group>"; };
+		AA0000000000000000000103 /* DayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayView.swift; sourceTree = "<group>"; };
+		AA000000000000000000010F /* PhoneDayMove.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneDayMove.swift; sourceTree = "<group>"; };
+		AA0000000000000000000104 /* BookingEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookingEditor.swift; sourceTree = "<group>"; };
+		AA0000000000000000000105 /* iSlotItiOS.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = iSlotItiOS.xcconfig; sourceTree = "<group>"; };
+		AA0000000000000000000106 /* PhoneDay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneDay.swift; sourceTree = "<group>"; };
+		AA0000000000000000000107 /* PhoneClientsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneClientsView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000108 /* PhoneClientProfileEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneClientProfileEditor.swift; sourceTree = "<group>"; };
+		AA0000000000000000000109 /* PhoneClientHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneClientHistoryView.swift; sourceTree = "<group>"; };
+		AA000000000000000000010A /* PhoneSessionNoteEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneSessionNoteEditor.swift; sourceTree = "<group>"; };
+		AA000000000000000000010B /* PhoneSoloAttendanceEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneSoloAttendanceEditor.swift; sourceTree = "<group>"; };
+		AA0000000000000000000120 /* iSlotItiOSUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = iSlotItiOSUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0000000000000000000121 /* PhoneBookingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneBookingTests.swift; sourceTree = "<group>"; };
+		AA0000000000000000000001 /* iSlotItApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iSlotItApp.swift; sourceTree = "<group>"; };
+		AA0000000000000000000002 /* iSlotIt.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = iSlotIt.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0000000000000000000003 /* CalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarView.swift; sourceTree = "<group>"; };
+		AA00000000000000000000B1 /* PracticeBackupCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeBackupCommands.swift; sourceTree = "<group>"; };
+		AA0000000000000000000004 /* HelpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000005 /* manual */ = {isa = PBXFileReference; lastKnownFileType = folder; path = manual; sourceTree = "<group>"; };
+		AA0000000000000000000006 /* ClientsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClientsView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000007 /* ProfileUndoMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileUndoMenu.swift; sourceTree = "<group>"; };
+		AA0000000000000000000008 /* ProfileDraftGuard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileDraftGuard.swift; sourceTree = "<group>"; };
+		AA0000000000000000000009 /* PricingSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PricingSettingsView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000010 /* ClientGroupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClientGroupView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000011 /* GroupPackagesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroupPackagesView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000012 /* GroupAttendanceEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroupAttendanceEditor.swift; sourceTree = "<group>"; };
+		AA0000000000000000000013 /* ScheduledDropInEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduledDropInEditor.swift; sourceTree = "<group>"; };
+		AA0000000000000000000014 /* VisitPaymentReview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisitPaymentReview.swift; sourceTree = "<group>"; };
+		AA0000000000000000000015 /* SessionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionsView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000020 /* SessionNotesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionNotesView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000021 /* PracticeOverviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeOverviewView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000016 /* BlackoutEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlackoutEditor.swift; sourceTree = "<group>"; };
+		AA0000000000000000000017 /* CalendarOverview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarOverview.swift; sourceTree = "<group>"; };
+		AA0000000000000000000018 /* YearCalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YearCalendarView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000019 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		AA0000000000000000000022 /* GRDB-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "GRDB-LICENSE.txt"; sourceTree = "<group>"; };
+		AA0000000000000000000023 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000024 /* iSlotIt-Terms.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "iSlotIt-Terms.txt"; sourceTree = "<group>"; };
+		AA0000000000000000000025 /* LICENSE */ = {isa = PBXFileReference; lastKnownFileType = text; path = LICENSE; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		DD0000000000000000000111 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DD0000000000000000000105 /* iSlotItStore in Frameworks */,
+				DD00000000000000000001C4 /* iSlotItSync in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DD0000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DD0000000000000000000012 /* iSlotItStore in Frameworks */,
+				DD00000000000000000001C3 /* iSlotItSync in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		BB0000000000000000000120 /* iPhone UI Tests */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000121 /* PhoneBookingTests.swift */,
+			);
+			name = "iPhone UI Tests";
+			path = Apps/iSlotItiOSUITests;
+			sourceTree = "<group>";
+		};
+		BB0000000000000000000101 /* iSlotIt for iPhone */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000101 /* iSlotItiOSApp.swift */,
+				AA0000000000000000000251 /* PhoneSkippedVisitsView.swift */,
+				AA0000000000000000000218 /* PhoneDevelopmentFirstConnection.swift */,
+				AA000000000000000000024E /* PhoneRecurringAttendeesEditor.swift */,
+				AA000000000000000000024D /* PhonePurchaseTransferEditor.swift */,
+				AA000000000000000000024C /* PhonePurchaseHistory.swift */,
+				AA000000000000000000024B /* PhonePurchaseEditor.swift */,
+				AA000000000000000000024A /* PhonePlannedAttendeesEditor.swift */,
+				AA0000000000000000000249 /* PhonePaymentReview.swift */,
+				AA000000000000000002B8 /* PhonePrepaidSessionReview.swift */,
+				AA0000000000000000000248 /* PhonePaymentPurchaseEditor.swift */,
+				AA0000000000000000000247 /* PhonePaymentChoices.swift */,
+				AA0000000000000000B9A219 /* PhoneClientFiles.swift */,
+				AA0000000000000000A9B218 /* PhoneGroupOverages.swift */,
+				AA0000000000000000000246 /* PhoneGroupSections.swift */,
+				AA0000000000000000000245 /* PhoneGroupEditor.swift */,
+				AA0000000000000000000244 /* PhoneGroupDisbandReview.swift */,
+				AA0000000000000000000243 /* PhoneGroupAttendanceEditor.swift */,
+				AA0000000000000000000241 /* PhoneGroupAttendanceChargePreview.swift */,
+				AA0000000000000000000240 /* PhoneAttendeeRosterState.swift */,
+				AA0000000000000000000217 /* Assets.xcassets */,
+				AA0000000000000000000216 /* PhonePracticeWorkspaceSelection.swift */,
+				AA0000000000000000000215 /* PhonePracticeSetupView.swift */,
+				AA0000000000000000000214 /* PhonePracticeSetupDecision.swift */,
+				AA0000000000000000000200 /* PhoneOverviewRows.swift */,
+				AA0000000000000000000201 /* PhoneOverviewView.swift */,
+				AA0000000000000000000202 /* PhonePracticeSettings.swift */,
+				AA0000000000000000000204 /* PhonePricingPlanEditor.swift */,
+				AA0000000000000000000205 /* PhonePricingSettingsView.swift */,
+				AA0000000000000000000206 /* PhoneBackupSummaryView.swift */,
+				AA0000000000000000000207 /* PhoneBackupView.swift */,
+				AA0000000000000000000208 /* PhoneAboutView.swift */,
+				AA0000000000000000000209 /* PhoneHelpPictureView.swift */,
+				AA000000000000000000020A /* PhoneHelpTopics.swift */,
+				AA000000000000000000020B /* PhoneHelpView.swift */,
+				AA0000000000000000000102 /* PhonePractice.swift */,
+				AA0000000000000000000103 /* DayView.swift */,
+				AA000000000000000000010F /* PhoneDayMove.swift */,
+				AA0000000000000000000106 /* PhoneDay.swift */,
+				AA0000000000000000000107 /* PhoneClientsView.swift */,
+				AA0000000000000000000108 /* PhoneClientProfileEditor.swift */,
+				AA0000000000000000000109 /* PhoneClientHistoryView.swift */,
+				AA000000000000000000010A /* PhoneSessionNoteEditor.swift */,
+				AA000000000000000000010B /* PhoneSoloAttendanceEditor.swift */,
+				AA00000000000000000001B5 /* PhoneDevelopmentTrial.swift */,
+				AA00000000000000000001B4 /* PhoneScheduleHistory.swift */,
+				AA00000000000000000001B3 /* PhoneBlackoutEditor.swift */,
+				AA00000000000000000001B2 /* PhoneStandingReview.swift */,
+				AA00000000000000000001B1 /* PhoneStandingTimeEditor.swift */,
+				AA00000000000000000001B0 /* PhoneStandingControls.swift */,
+				AA000000000000000000010E /* PhoneCalendarProjection.swift */,
+				AA000000000000000000010D /* PhoneCalendarPeriodViews.swift */,
+				AA000000000000000000010C /* PhoneCalendarView.swift */,
+				AA0000000000000000000104 /* BookingEditor.swift */,
+				AA0000000000000000000105 /* iSlotItiOS.xcconfig */,
+			);
+			name = "iSlotIt for iPhone";
+			path = Apps/iSlotItiOS;
+			sourceTree = "<group>";
+		};
+		BB0000000000000000000001 /* iSlotIt */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000019 /* AppIcon.icon */,
+				AA0000000000000000000022 /* GRDB-LICENSE.txt */,
+				AA0000000000000000000024 /* iSlotIt-Terms.txt */,
+				AA0000000000000000000001 /* iSlotItApp.swift */,
+				AA0000000000000000000219 /* MacDevelopmentPracticeAdoption.swift */,
+				AA0000000000000000000254 /* MacPracticeReplacementPreview.swift */,
+				AA0000000000000000000023 /* AboutView.swift */,
+				AA00000000000000000001C2 /* MacDevelopmentTrial.swift */,
+				AA0000000000000000000317 /* MacPrepaidSessionReview.swift */,
+				AA0000000000000000000003 /* CalendarView.swift */,
+				AA00000000000000000000B1 /* PracticeBackupCommands.swift */,
+				AA0000000000000000000021 /* PracticeOverviewView.swift */,
+				AA0000000000000000000017 /* CalendarOverview.swift */,
+				AA0000000000000000000018 /* YearCalendarView.swift */,
+				AA0000000000000000000004 /* HelpView.swift */,
+				AA0000000000000000000006 /* ClientsView.swift */,
+				AA0000000000000000000007 /* ProfileUndoMenu.swift */,
+				AA0000000000000000000008 /* ProfileDraftGuard.swift */,
+				AA0000000000000000000009 /* PricingSettingsView.swift */,
+				AA0000000000000000000010 /* ClientGroupView.swift */,
+				AA0000000000000000000011 /* GroupPackagesView.swift */,
+				AA0000000000000000000012 /* GroupAttendanceEditor.swift */,
+				AA0000000000000000000013 /* ScheduledDropInEditor.swift */,
+				AA0000000000000000000014 /* VisitPaymentReview.swift */,
+				AA0000000000000000000015 /* SessionsView.swift */,
+				AA0000000000000000000020 /* SessionNotesView.swift */,
+				AA0000000000000000000016 /* BlackoutEditor.swift */,
+			);
+			path = Apps/iSlotItMac;
+			sourceTree = "<group>";
+		};
+		BB0000000000000000000002 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000002 /* iSlotIt.app */,
+				AA0000000000000000000100 /* iSlotIt.app */,
+				AA0000000000000000000120 /* iSlotItiOSUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		BB0000000000000000000003 = {
+			isa = PBXGroup;
+			children = (
+				BB0000000000000000000001 /* iSlotIt */,
+				BB0000000000000000000101 /* iSlotIt for iPhone */,
+				BB0000000000000000000120 /* iPhone UI Tests */,
+				AA0000000000000000000005 /* manual */,
+				AA0000000000000000000025 /* LICENSE */,
+				AA00000000000000000001C0 /* DevelopmentSyncHost.swift */,
+				AA000000000000000000E9F0 /* PracticeRecoveryView.swift */,
+				AA0000000000000000000255 /* PreservedWorkView.swift */,
+				AA0000000000000000000260 /* SessionNoteConflictComparison.swift */,
+				AA0000000000000000000262 /* RecurringAttendeeStopConflictReview.swift */,
+				AA0000000000000000000252 /* RefundConflictReview.swift */,
+				AA0000000000000000000224 /* SoloAttendanceConflictReview.swift */,
+				AA0000000000000000000380 /* SessionPricingConflictComparison.swift */,
+				AA0000000000000000000930 /* BillingPolicyConflictReview.swift */,
+				AA0000000000000000000932 /* GroupCreditAssignmentReview.swift */,
+				AA0000000000000000000296 /* AttendanceMoveConflictReview.swift */,
+				AA0000000000000000000223 /* PlannedAttendeeConflictReview.swift */,
+				AA0000000000000000000222 /* ClientProfileConflictReview.swift */,
+				AA0000000000000000000399 /* ScheduleConflictReview.swift */,
+				AA0000000000000000000B10 /* PracticeHoursSettings.swift */,
+				AA0000000000000000000BF0 /* ClientFilterControls.swift */,
+				AA0000000000000000000B90 /* PaymentTrackingSettings.swift */,
+				AA0000000000000000000BD0 /* VisitStatusIndicators.swift */,
+				AA0000000000000000000242 /* GroupAttendanceDraft.swift */,
+				AA0000000000000000000BD2 /* DayAttendance.swift */,
+				AA0000000000000000000BE8 /* AttendanceRosterEditor.swift */,
+				AA0000000000000000000401 /* GroupMetadataConflictReview.swift */,
+				AA0000000000000000000940 /* PackagePurchaseConflictSheet.swift */,
+				AA00000000000000000009A0 /* GroupPaymentChoice.swift */,
+				AA00000000000000000009A3 /* VisitReviewText.swift */,
+				AA00000000000000000009A6 /* PricingDraft.swift */,
+				AA0000000000000000000221 /* BookingOverlapActionReview.swift */,
+				AA0000000000000000000220 /* BookingConflictReview.swift */,
+				BB0000000000000000000002 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		CC0000000000000000000120 /* iSlotItiOSUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = II0000000000000000000120 /* Build configuration list for PBXNativeTarget "iSlotItiOSUITests" */;
+			buildPhases = (
+				DD0000000000000000000121 /* Sources */,
+			);
+			buildRules = ();
+			dependencies = (
+				DD0000000000000000000122 /* PBXTargetDependency */,
+			);
+			name = iSlotItiOSUITests;
+			productName = iSlotItiOSUITests;
+			productReference = AA0000000000000000000120 /* iSlotItiOSUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		CC0000000000000000000101 /* iSlotIt iPhone */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = II0000000000000000000101 /* Build configuration list for PBXNativeTarget "iSlotIt iPhone" */;
+			buildPhases = (
+				DD0000000000000000000110 /* Sources */,
+				DD0000000000000000000111 /* Frameworks */,
+				DD0000000000000000000113 /* Validate Help */,
+				DD0000000000000000000112 /* Resources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = "iSlotIt iPhone";
+			packageProductDependencies = (
+				FF0000000000000000000101 /* iSlotItStore */,
+				FF00000000000000000001C4 /* iSlotItSync */,
+			);
+			productName = iSlotIt;
+			productReference = AA0000000000000000000100 /* iSlotIt.app */;
+			productType = "com.apple.product-type.application";
+		};
+		CC0000000000000000000001 /* iSlotIt */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = II0000000000000000000001 /* Build configuration list for PBXNativeTarget "iSlotIt" */;
+			buildPhases = (
+				DD0000000000000000000001 /* Sources */,
+				DD0000000000000000000002 /* Frameworks */,
+				DD0000000000000000000003 /* Validate Help */,
+				DD0000000000000000000004 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = iSlotIt;
+			packageProductDependencies = (
+				FF0000000000000000000001 /* iSlotItStore */,
+				FF00000000000000000001C3 /* iSlotItSync */,
+			);
+			productName = iSlotIt;
+			productReference = AA0000000000000000000002 /* iSlotIt.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		GG0000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					CC0000000000000000000001 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					CC0000000000000000000120 = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = CC0000000000000000000101;
+					};
+				};
+			};
+			buildConfigurationList = II0000000000000000000002 /* Build configuration list for PBXProject "iSlotIt" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = BB0000000000000000000003;
+			packageReferences = (
+				HH0000000000000000000001 /* XCLocalSwiftPackageReference "." */,
+			);
+			productRefGroup = BB0000000000000000000002 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				CC0000000000000000000001 /* iSlotIt */,
+				CC0000000000000000000101 /* iSlotIt iPhone */,
+				CC0000000000000000000120 /* iSlotItiOSUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		DD0000000000000000000112 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DD0000000000000000000217 /* Assets.xcassets in Resources */,
+				DD0000000000000000000211 /* GRDB-LICENSE.txt in Resources */,
+				DD0000000000000000000212 /* iSlotIt-Terms.txt in Resources */,
+				DD0000000000000000000213 /* LICENSE in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DD0000000000000000000004 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DD0000000000000000000032 /* GRDB-LICENSE.txt in Resources */,
+				DD0000000000000000000034 /* iSlotIt-Terms.txt in Resources */,
+				DD0000000000000000000035 /* LICENSE in Resources */,
+				DD0000000000000000000029 /* AppIcon.icon in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		DD0000000000000000000003 /* Validate Help */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = ();
+			inputPaths = ("$(SRCROOT)/tools/validate_manual.py", "$(SRCROOT)/manual/mac");
+			name = "Build Mac Help";
+			outputPaths = ("$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/HelpTopics.json", "$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/manual");
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "/usr/bin/python3 \"$SRCROOT/tools/validate_manual.py\" --platform mac --bundle-resources \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH\"";
+		};
+		DD0000000000000000000113 /* Validate Help */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = ();
+			inputPaths = ("$(SRCROOT)/tools/validate_manual.py", "$(SRCROOT)/manual/ios");
+			name = "Build iPhone Help";
+			outputPaths = ("$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/HelpTopics.json", "$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/manual");
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "/usr/bin/python3 \"$SRCROOT/tools/validate_manual.py\" --platform ios --bundle-resources \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH\"";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		DD0000000000000000000121 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DD0000000000000000000120 /* PhoneBookingTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DD0000000000000000000110 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DD0000000000000000000101 /* iSlotItiOSApp.swift in Sources */,
+				DD0000000000000000000260 /* SessionNoteConflictComparison.swift in Sources */,
+				DD0000000000000000000262 /* RecurringAttendeeStopConflictReview.swift in Sources */,
+				DD0000000000000000000252 /* RefundConflictReview.swift in Sources */,
+				DD0000000000000000000251 /* PhoneSkippedVisitsView.swift in Sources */,
+				DD0000000000000000000218 /* PhoneDevelopmentFirstConnection.swift in Sources */,
+				DD000000000000000000024E /* PhoneRecurringAttendeesEditor.swift in Sources */,
+				DD000000000000000000024D /* PhonePurchaseTransferEditor.swift in Sources */,
+				DD000000000000000000024C /* PhonePurchaseHistory.swift in Sources */,
+				DD000000000000000000024B /* PhonePurchaseEditor.swift in Sources */,
+				DD000000000000000000024A /* PhonePlannedAttendeesEditor.swift in Sources */,
+				DD0000000000000000000249 /* PhonePaymentReview.swift in Sources */,
+				DD000000000000000002B8 /* PhonePrepaidSessionReview.swift in Sources */,
+				DD0000000000000000000248 /* PhonePaymentPurchaseEditor.swift in Sources */,
+				DD0000000000000000000247 /* PhonePaymentChoices.swift in Sources */,
+				DD0000000000000000B9A219 /* PhoneClientFiles.swift in Sources */,
+				DD0000000000000000A9B218 /* PhoneGroupOverages.swift in Sources */,
+				DD0000000000000000000246 /* PhoneGroupSections.swift in Sources */,
+				DD0000000000000000000245 /* PhoneGroupEditor.swift in Sources */,
+				DD0000000000000000000244 /* PhoneGroupDisbandReview.swift in Sources */,
+				DD0000000000000000000243 /* PhoneGroupAttendanceEditor.swift in Sources */,
+				DD0000000000000000000242 /* GroupAttendanceDraft.swift in Sources */,
+				DD0000000000000000000241 /* PhoneGroupAttendanceChargePreview.swift in Sources */,
+				DD0000000000000000000240 /* PhoneAttendeeRosterState.swift in Sources */,
+				DD0000000000000000000224 /* SoloAttendanceConflictReview.swift in Sources */,
+				DD0000000000000000000380 /* SessionPricingConflictComparison.swift in Sources */,
+				DD0000000000000000000930 /* BillingPolicyConflictReview.swift in Sources */,
+				DD0000000000000000000932 /* GroupCreditAssignmentReview.swift in Sources */,
+				DD0000000000000000000296 /* AttendanceMoveConflictReview.swift in Sources */,
+				DD0000000000000000000223 /* PlannedAttendeeConflictReview.swift in Sources */,
+				DD0000000000000000000222 /* ClientProfileConflictReview.swift in Sources */,
+				DD0000000000000000000399 /* ScheduleConflictReview.swift in Sources */,
+				DD0000000000000000000B10 /* PracticeHoursSettings.swift in Sources */,
+				DD0000000000000000000BF0 /* ClientFilterControls.swift in Sources */,
+				DD0000000000000000000B90 /* PaymentTrackingSettings.swift in Sources */,
+				DD0000000000000000000BD0 /* VisitStatusIndicators.swift in Sources */,
+				DD0000000000000000000BD2 /* DayAttendance.swift in Sources */,
+				DD0000000000000000000BE8 /* AttendanceRosterEditor.swift in Sources */,
+				DD0000000000000000000401 /* GroupMetadataConflictReview.swift in Sources */,
+				DD0000000000000000000941 /* PackagePurchaseConflictSheet.swift in Sources */,
+				DD00000000000000000009A1 /* GroupPaymentChoice.swift in Sources */,
+				DD00000000000000000009A4 /* VisitReviewText.swift in Sources */,
+				DD00000000000000000009A7 /* PricingDraft.swift in Sources */,
+				DD0000000000000000000221 /* BookingOverlapActionReview.swift in Sources */,
+				DD0000000000000000000220 /* BookingConflictReview.swift in Sources */,
+				DD0000000000000000000216 /* PhonePracticeWorkspaceSelection.swift in Sources */,
+				DD0000000000000000000215 /* PhonePracticeSetupView.swift in Sources */,
+				DD0000000000000000000214 /* PhonePracticeSetupDecision.swift in Sources */,
+				DD0000000000000000000200 /* PhoneOverviewRows.swift in Sources */,
+				DD0000000000000000000201 /* PhoneOverviewView.swift in Sources */,
+				DD0000000000000000000202 /* PhonePracticeSettings.swift in Sources */,
+				DD0000000000000000000204 /* PhonePricingPlanEditor.swift in Sources */,
+				DD0000000000000000000205 /* PhonePricingSettingsView.swift in Sources */,
+				DD0000000000000000000206 /* PhoneBackupSummaryView.swift in Sources */,
+				DD0000000000000000000207 /* PhoneBackupView.swift in Sources */,
+				DD0000000000000000000208 /* PhoneAboutView.swift in Sources */,
+				DD0000000000000000000209 /* PhoneHelpPictureView.swift in Sources */,
+				DD000000000000000000020A /* PhoneHelpTopics.swift in Sources */,
+				DD000000000000000000020B /* PhoneHelpView.swift in Sources */,
+				DD00000000000000000001C1 /* DevelopmentSyncHost.swift in Sources */,
+				DD000000000000000000E9F1 /* PracticeRecoveryView.swift in Sources */,
+				DD0000000000000000000102 /* PhonePractice.swift in Sources */,
+				DD0000000000000000000103 /* DayView.swift in Sources */,
+				DD000000000000000000010F /* PhoneDayMove.swift in Sources */,
+				DD0000000000000000000106 /* PhoneDay.swift in Sources */,
+				DD0000000000000000000107 /* PhoneClientsView.swift in Sources */,
+				DD0000000000000000000108 /* PhoneClientProfileEditor.swift in Sources */,
+				DD0000000000000000000109 /* PhoneClientHistoryView.swift in Sources */,
+				DD000000000000000000010A /* PhoneSessionNoteEditor.swift in Sources */,
+				DD000000000000000000010B /* PhoneSoloAttendanceEditor.swift in Sources */,
+				DD00000000000000000001B5 /* PhoneDevelopmentTrial.swift */,
+				DD0000000000000000000255 /* PreservedWorkView.swift in Sources */,
+				DD00000000000000000001B4 /* PhoneScheduleHistory.swift */,
+				DD00000000000000000001B3 /* PhoneBlackoutEditor.swift */,
+				DD00000000000000000001B2 /* PhoneStandingReview.swift */,
+				DD00000000000000000001B1 /* PhoneStandingTimeEditor.swift */,
+				DD00000000000000000001B0 /* PhoneStandingControls.swift */,
+				DD000000000000000000010E /* PhoneCalendarProjection.swift in Sources */,
+				DD000000000000000000010D /* PhoneCalendarPeriodViews.swift in Sources */,
+				DD000000000000000000010C /* PhoneCalendarView.swift in Sources */,
+				DD0000000000000000000104 /* BookingEditor.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DD0000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DD0000000000000000000011 /* iSlotItApp.swift in Sources */,
+				DD0000000000000000000261 /* SessionNoteConflictComparison.swift in Sources */,
+				DD0000000000000000000263 /* RecurringAttendeeStopConflictReview.swift in Sources */,
+				DD0000000000000000000253 /* RefundConflictReview.swift in Sources */,
+				DD0000000000000000000219 /* MacDevelopmentPracticeAdoption.swift in Sources */,
+				DD0000000000000000000254 /* MacPracticeReplacementPreview.swift in Sources */,
+				DD0000000000000000000234 /* SoloAttendanceConflictReview.swift in Sources */,
+				DD0000000000000000000381 /* SessionPricingConflictComparison.swift in Sources */,
+				DD0000000000000000000931 /* BillingPolicyConflictReview.swift in Sources */,
+				DD0000000000000000000933 /* GroupCreditAssignmentReview.swift in Sources */,
+				DD0000000000000000000297 /* AttendanceMoveConflictReview.swift in Sources */,
+				DD0000000000000000000233 /* PlannedAttendeeConflictReview.swift in Sources */,
+				DD0000000000000000000232 /* ClientProfileConflictReview.swift in Sources */,
+				DD0000000000000000000400 /* ScheduleConflictReview.swift in Sources */,
+				DD0000000000000000000B11 /* PracticeHoursSettings.swift in Sources */,
+				DD0000000000000000000BF1 /* ClientFilterControls.swift in Sources */,
+				DD0000000000000000000B91 /* PaymentTrackingSettings.swift in Sources */,
+				DD0000000000000000000BD1 /* VisitStatusIndicators.swift in Sources */,
+				DD0000000000000000000BD3 /* DayAttendance.swift in Sources */,
+				DD0000000000000000000BE9 /* AttendanceRosterEditor.swift in Sources */,
+				DD0000000000000000000BD4 /* GroupAttendanceDraft.swift in Sources */,
+				DD0000000000000000000402 /* GroupMetadataConflictReview.swift in Sources */,
+				DD0000000000000000000942 /* PackagePurchaseConflictSheet.swift in Sources */,
+				DD00000000000000000009A2 /* GroupPaymentChoice.swift in Sources */,
+				DD00000000000000000009A5 /* VisitReviewText.swift in Sources */,
+				DD00000000000000000009A8 /* PricingDraft.swift in Sources */,
+				DD0000000000000000000231 /* BookingOverlapActionReview.swift in Sources */,
+				DD0000000000000000000230 /* BookingConflictReview.swift in Sources */,
+				DD00000000000000000001C0 /* DevelopmentSyncHost.swift in Sources */,
+				DD000000000000000000E9F0 /* PracticeRecoveryView.swift in Sources */,
+				DD000000000000000000E9F2 /* PreservedWorkView.swift in Sources */,
+				DD00000000000000000001C2 /* MacDevelopmentTrial.swift in Sources */,
+				DD0000000000000000000317 /* MacPrepaidSessionReview.swift in Sources */,
+				DD0000000000000000000033 /* AboutView.swift in Sources */,
+				DD0000000000000000000013 /* CalendarView.swift in Sources */,
+				DD00000000000000000000B1 /* PracticeBackupCommands.swift in Sources */,
+				DD0000000000000000000031 /* PracticeOverviewView.swift in Sources */,
+				DD0000000000000000000027 /* CalendarOverview.swift in Sources */,
+				DD0000000000000000000028 /* YearCalendarView.swift in Sources */,
+				DD0000000000000000000014 /* HelpView.swift in Sources */,
+				DD0000000000000000000016 /* ClientsView.swift in Sources */,
+				DD0000000000000000000017 /* ProfileUndoMenu.swift in Sources */,
+				DD0000000000000000000018 /* ProfileDraftGuard.swift in Sources */,
+				DD0000000000000000000019 /* PricingSettingsView.swift in Sources */,
+				DD0000000000000000000020 /* ClientGroupView.swift in Sources */,
+				DD0000000000000000000021 /* GroupPackagesView.swift in Sources */,
+				DD0000000000000000000022 /* GroupAttendanceEditor.swift in Sources */,
+				DD0000000000000000000023 /* ScheduledDropInEditor.swift in Sources */,
+				DD0000000000000000000024 /* VisitPaymentReview.swift in Sources */,
+				DD0000000000000000000025 /* SessionsView.swift in Sources */,
+				DD0000000000000000000030 /* SessionNotesView.swift in Sources */,
+				DD0000000000000000000026 /* BlackoutEditor.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DD0000000000000000000122 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CC0000000000000000000101 /* iSlotIt iPhone */;
+			targetProxy = DD0000000000000000000123 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		EE0000000000000000000120 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.slotit.SlotIt.iOS.UITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = "iSlotIt iPhone";
+			};
+			name = Debug;
+		};
+		EE0000000000000000000121 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.slotit.SlotIt.iOS.UITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = "iSlotIt iPhone";
+			};
+			name = Release;
+		};
+		EE0000000000000000000101 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = AA0000000000000000000105 /* iSlotItiOS.xcconfig */;
+			buildSettings = {};
+			name = Debug;
+		};
+		EE0000000000000000000102 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = AA0000000000000000000105 /* iSlotItiOS.xcconfig */;
+			buildSettings = {};
+			name = Release;
+		};
+		EE0000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		EE0000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 6.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		EE0000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "$(ISLOTIT_MAC_ENTITLEMENTS)";
+				CODE_SIGN_IDENTITY = "$(ISLOTIT_MAC_SIGN_IDENTITY)";
+				CODE_SIGN_STYLE = "$(ISLOTIT_MAC_SIGN_STYLE)";
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = iSlotIt;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				OTHER_SWIFT_FLAGS = "$(inherited) -parse-as-library";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(ISLOTIT_MAC_BUNDLE_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				ISLOTIT_MAC_BUNDLE_ID = dev.slotit.SlotIt;
+				ISLOTIT_MAC_ENTITLEMENTS = Apps/iSlotItMac.entitlements;
+				ISLOTIT_MAC_SIGN_IDENTITY = "-";
+				ISLOTIT_MAC_SIGN_STYLE = Manual;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) $(ISLOTIT_DEVELOPMENT_CONDITION)";
+			};
+			name = Debug;
+		};
+		EE0000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "$(ISLOTIT_MAC_ENTITLEMENTS)";
+				CODE_SIGN_IDENTITY = "$(ISLOTIT_MAC_SIGN_IDENTITY)";
+				CODE_SIGN_STYLE = "$(ISLOTIT_MAC_SIGN_STYLE)";
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "$(ISLOTIT_MAC_INFO_PLIST)";
+				INFOPLIST_KEY_CFBundleDisplayName = iSlotIt;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				OTHER_SWIFT_FLAGS = "$(inherited) -parse-as-library";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(ISLOTIT_MAC_BUNDLE_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				ISLOTIT_MAC_BUNDLE_ID = dev.slotit.SlotIt;
+				ISLOTIT_MAC_ENTITLEMENTS = Apps/iSlotItMac.entitlements;
+				ISLOTIT_MAC_SIGN_IDENTITY = "-";
+				ISLOTIT_MAC_SIGN_STYLE = Manual;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) $(ISLOTIT_DEVELOPMENT_CONDITION)";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		II0000000000000000000120 /* Build configuration list for PBXNativeTarget "iSlotItiOSUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EE0000000000000000000120 /* Debug */,
+				EE0000000000000000000121 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		II0000000000000000000101 /* Build configuration list for PBXNativeTarget "iSlotIt iPhone" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EE0000000000000000000101 /* Debug */,
+				EE0000000000000000000102 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		II0000000000000000000001 /* Build configuration list for PBXNativeTarget "iSlotIt" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EE0000000000000000000003 /* Debug */,
+				EE0000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		II0000000000000000000002 /* Build configuration list for PBXProject "iSlotIt" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EE0000000000000000000001 /* Debug */,
+				EE0000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		HH0000000000000000000001 /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		FF00000000000000000001C3 /* iSlotItSync */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = HH0000000000000000000001 /* XCLocalSwiftPackageReference "." */;
+			productName = iSlotItSync;
+		};
+		FF00000000000000000001C4 /* iSlotItSync */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = HH0000000000000000000001 /* XCLocalSwiftPackageReference "." */;
+			productName = iSlotItSync;
+		};
+		FF0000000000000000000101 /* iSlotItStore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = HH0000000000000000000001 /* XCLocalSwiftPackageReference "." */;
+			productName = iSlotItStore;
+		};
+		FF0000000000000000000001 /* iSlotItStore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = HH0000000000000000000001 /* XCLocalSwiftPackageReference "." */;
+			productName = iSlotItStore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = GG0000000000000000000001 /* Project object */;
+}

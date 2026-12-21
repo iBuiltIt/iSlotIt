@@ -1,0 +1,8 @@
+// Use this configuration for customer Release builds and archives.
+ISLOTIT_MAC_SIGN_STYLE = Automatic
+ISLOTIT_MAC_SIGN_IDENTITY = Apple Development
+ISLOTIT_MAC_ENTITLEMENTS = Apps/iSlotItCustomer/Mac.entitlements
+ISLOTIT_MAC_INFO_PLIST = Apps/iSlotItCustomer/MacInfo.plist
+ISLOTIT_PHONE_ENTITLEMENTS[sdk=iphoneos*] = Apps/iSlotItCustomer/iPhone.entitlements
+ISLOTIT_PHONE_INFO_PLIST = Apps/iSlotItDevelopment/iPhoneInfo.plist
+ISLOTIT_DEVELOPMENT_CONDITION = ISLOTIT_CUSTOMER_SYNC

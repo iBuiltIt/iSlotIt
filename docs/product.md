@@ -1,6 +1,6 @@
 # Product and workflow contracts
 
-SlotIt is a free scheduler for one independent professional with standing
+iSlotIt is a free scheduler for one independent professional with standing
 visits and optional prepaid sessions. The code uses the [Unlicense](../LICENSE).
 The Mac is the complete workspace. The iPhone uses native touch workflows
 and shares the Mac's results and safeguards for Calendar, clients, groups,
@@ -10,7 +10,7 @@ screen details. Check [status](status.md) before taking on product work.
 
 The owner runs the workspace and talks to clients directly. Keep the
 standing schedule stable and make exceptions explicit. Client accounts,
-self-service booking, hosted SlotIt accounts, payment processing, multi-staff
+self-service booking, hosted iSlotIt accounts, payment processing, multi-staff
 scheduling, and document storage are outside the approved scope. Email
 templates are deferred. A report builder, formal invoices, reminders, and
 new editors for store-only features such as client availability, absences,
@@ -20,14 +20,14 @@ data, backend paths, and native conflict reviews for those records.
 
 ## Apple Account and iCloud
 
-- SlotIt requires iCloud, including when the owner uses only one device.
-  Each device uses one Apple Account for SlotIt. Use the same Apple Account
+- iSlotIt requires iCloud, including when the owner uses only one device.
+  Each device uses one Apple Account for iSlotIt. Use the same Apple Account
   on Mac and iPhone to open the same practice.
 - Either device can set up or recover the practice online. Check iCloud
   for an existing practice before creating one. Customer builds offer no
   separate local setup or later connection to iCloud.
 - Each device keeps a local copy. Once verified, it can reopen and save
-  edits offline while SlotIt can confirm the same Apple Account. Sync
+  edits offline while iSlotIt can confirm the same Apple Account. Sync
   resumes when the connection returns.
 - On sign-out or a change of Apple Account, lock the practice and preserve
   saved data, unsent edits and drafts. Require the original account before
@@ -150,7 +150,7 @@ data, backend paths, and native conflict reviews for those records.
   reference to a file the owner chooses on that device. Cancelling or
   failing to open a file preserves the existing link. Renaming the link
   preserves both permissions. Removing the link leaves the document intact.
-  SlotIt neither syncs nor backs up the document. Keep a separate backup.
+  iSlotIt neither syncs nor backs up the document. Keep a separate backup.
 - Sync web links. On iPhone, open HTTPS links through the system browser
   and show the address for saved HTTP links.
 - In Mac and iPhone Day, **Open Client** opens the solo client’s profile
@@ -382,8 +382,8 @@ data, backend paths, and native conflict reviews for those records.
 Use the normal app entry point and related shared tests. Check the failure
 paths that can change the result, including a stale preview, interruption,
 retry, and a concurrent edit. Useful starting points are the
-[standing appointment](../Packages/SlotItStoreTests/StandingAppointmentsTests.swift),
-[attendance and ledger](../Packages/SlotItStoreTests/AttendanceLedgerTests.swift),
-[group](../Packages/SlotItStoreTests/ClientGroupTests.swift),
-and [iPhone booking](../Apps/SlotItiOSUITests/PhoneBookingTests.swift) tests.
+[standing appointment](../Packages/iSlotItStoreTests/StandingAppointmentsTests.swift),
+[attendance and ledger](../Packages/iSlotItStoreTests/AttendanceLedgerTests.swift),
+[group](../Packages/iSlotItStoreTests/ClientGroupTests.swift),
+and [iPhone booking](../Apps/iSlotItiOSUITests/PhoneBookingTests.swift) tests.
 For two-device behavior, use the [sync acceptance contract](sync.md#acceptance).

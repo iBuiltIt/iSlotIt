@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run SlotIt builds in reusable, budgeted caches."""
+"""Run iSlotIt builds in reusable, budgeted caches."""
 
 import argparse
 from contextlib import contextmanager, suppress
@@ -108,7 +108,7 @@ def cache_lock(root, wait):
             if not wait:
                 yield None
                 return
-            print("Waiting for the current SlotIt build to finish.", file=sys.stderr, flush=True)
+            print("Waiting for the current iSlotIt build to finish.", file=sys.stderr, flush=True)
             fcntl.flock(lock, fcntl.LOCK_EX)
         yield lock.fileno()
 
@@ -158,16 +158,16 @@ def main():
                        help="Copy the signed test app before releasing its build lock.")
     xcode.add_argument("cache", choices=XCODE_CACHES)
     commands.add_parser("swift", help="Run SwiftPM tests with reusable scratch storage.")
-    commands.add_parser("scratch", help="Run a command with a disposable SLOTIT_BUILD_SCRATCH directory.")
+    commands.add_parser("scratch", help="Run a command with a disposable ISLOTIT_BUILD_SCRATCH directory.")
     cleanup = commands.add_parser("prune", help="Trim inactive managed caches and report their size.")
     cleanup.add_argument("--limit-gib", type=int, default=BUDGET // GIB)
     for name in ("xcode", "swift", "scratch"):
         commands.choices[name].add_argument("arguments", nargs=argparse.REMAINDER)
     options = parser.parse_args()
     root = REPO / ".build" / "cache"
-    if os.environ.get("SLOTIT_BUILD_CACHE_LOCK") == str(root):
+    if os.environ.get("ISLOTIT_BUILD_CACHE_LOCK") == str(root):
         parser.error("Run xcodebuild or swift directly inside a managed scratch command.")
-    env = {**os.environ, "SLOTIT_BUILD_CACHE_LOCK": str(root)}
+    env = {**os.environ, "ISLOTIT_BUILD_CACHE_LOCK": str(root)}
 
     if options.kind == "prune":
         if options.limit_gib < 0:
@@ -191,7 +191,7 @@ def main():
 
     with cache_lock(root, wait=options.kind != "prune") as lock:
         if lock is None:
-            print("A SlotIt build is using the cache. Try again when it finishes.", file=sys.stderr)
+            print("A iSlotIt build is using the cache. Try again when it finishes.", file=sys.stderr)
             return 0
         if options.kind == "prune":
             return maintain(root, options.limit_gib * GIB, report=True)
@@ -200,7 +200,7 @@ def main():
             scratch_root = cache_directory(root / "scratch")
             scratch = Path(tempfile.mkdtemp(prefix="run-", dir=scratch_root))
             try:
-                return run(arguments, lock, {**env, "SLOTIT_BUILD_SCRATCH": str(scratch)})
+                return run(arguments, lock, {**env, "ISLOTIT_BUILD_SCRATCH": str(scratch)})
             finally:
                 try:
                     remove_paths(cache_contents(scratch, root.stat().st_dev)[1])
@@ -224,7 +224,7 @@ def main():
         result = run(command, lock, env)
         if result == 0 and destination is not None:
             products = "Debug-iphoneos" if options.cache == "iphone-test" else "Debug"
-            result = run(["ditto", str(derived / "Build/Products" / products / "SlotIt.app"), str(destination)], lock, env)
+            result = run(["ditto", str(derived / "Build/Products" / products / "iSlotIt.app"), str(destination)], lock, env)
         for path in keep:
             path.touch()
         maintain(root, BUDGET, keep)

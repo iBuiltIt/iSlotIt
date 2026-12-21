@@ -2,41 +2,41 @@
 import PackageDescription
 
 let package = Package(
-    name: "SlotIt",
+    name: "iSlotIt",
     platforms: [
         .macOS(.v14),
         .iOS(.v17),
     ],
     products: [
-        .library(name: "SlotItStore", targets: ["SlotItStore", "SlotItDomain"]),
-        .library(name: "SlotItSync", targets: ["SlotItSync"]),
+        .library(name: "iSlotItStore", targets: ["iSlotItStore", "iSlotItDomain"]),
+        .library(name: "iSlotItSync", targets: ["iSlotItSync"]),
     ],
     dependencies: [
         .package(url: "https://github.com/groue/GRDB.swift.git", from: "7.0.0"),
     ],
     targets: [
-        .target(name: "SlotItDomain", path: "Packages/SlotItDomain"),
+        .target(name: "iSlotItDomain", path: "Packages/iSlotItDomain"),
         .target(
-            name: "SlotItStore",
-            dependencies: ["SlotItDomain", .product(name: "GRDB", package: "GRDB.swift")],
-            path: "Packages/SlotItStore"
+            name: "iSlotItStore",
+            dependencies: ["iSlotItDomain", .product(name: "GRDB", package: "GRDB.swift")],
+            path: "Packages/iSlotItStore"
         ),
-        .target(name: "SlotItSync", dependencies: ["SlotItStore"], path: "Packages/SlotItSync"),
+        .target(name: "iSlotItSync", dependencies: ["iSlotItStore"], path: "Packages/iSlotItSync"),
         .target(
-            name: "SlotItPresentation",
-            dependencies: ["SlotItStore", "SlotItDomain"],
-            path: "Apps/SlotItShared/Presentation"
+            name: "iSlotItPresentation",
+            dependencies: ["iSlotItStore", "iSlotItDomain"],
+            path: "Apps/iSlotItShared/Presentation"
         ),
         .testTarget(
-            name: "SlotItPresentationTests",
-            dependencies: ["SlotItPresentation", "SlotItStore", "SlotItDomain"],
-            path: "Packages/SlotItPresentationTests"
+            name: "iSlotItPresentationTests",
+            dependencies: ["iSlotItPresentation", "iSlotItStore", "iSlotItDomain"],
+            path: "Packages/iSlotItPresentationTests"
         ),
         .testTarget(
-            name: "SlotItStoreTests",
-            dependencies: ["SlotItStore", "SlotItDomain", .product(name: "GRDB", package: "GRDB.swift")],
-            path: "Packages/SlotItStoreTests"
+            name: "iSlotItStoreTests",
+            dependencies: ["iSlotItStore", "iSlotItDomain", .product(name: "GRDB", package: "GRDB.swift")],
+            path: "Packages/iSlotItStoreTests"
         ),
-        .testTarget(name: "SlotItSyncTests", dependencies: ["SlotItSync", "SlotItStore"], path: "Packages/SlotItSyncTests"),
+        .testTarget(name: "iSlotItSyncTests", dependencies: ["iSlotItSync", "iSlotItStore"], path: "Packages/iSlotItSyncTests"),
     ]
 )

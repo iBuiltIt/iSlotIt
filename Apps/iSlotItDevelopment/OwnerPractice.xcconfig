@@ -1,0 +1,11 @@
+// Build iSlotIt Test for signed checks with fake data.
+ISLOTIT_MAC_SIGN_STYLE = Automatic
+ISLOTIT_MAC_SIGN_IDENTITY = Apple Development
+ISLOTIT_MAC_ENTITLEMENTS = Apps/iSlotItDevelopment/Mac.entitlements
+ISLOTIT_MAC_BUNDLE_ID = dev.slotit.KeyboardVerification
+ISLOTIT_PHONE_ENTITLEMENTS[sdk=iphoneos*] = Apps/iSlotItDevelopment/iPhone.entitlements
+ISLOTIT_PHONE_INFO_PLIST = Apps/iSlotItDevelopment/iPhoneInfo.plist
+ISLOTIT_DEVELOPMENT_CONDITION = ISLOTIT_DEVELOPMENT_SYNC
+ISLOTIT_PHONE_BUNDLE_ID = dev.slotit.SlotIt.iOS.Test
+ISLOTIT_PHONE_DISPLAY_NAME = iSlotIt Test
+ISLOTIT_PHONE_APP_ICON = AppIconTest

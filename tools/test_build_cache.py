@@ -40,7 +40,7 @@ class BuildCacheTests(unittest.TestCase):
                               env=env, capture_output=True, text=True, check=True)
 
     def test_prune_preserves_artifacts_and_never_follows_symlinks(self):
-        archive = self.write(".build/testflight/SlotIt.xcarchive/Products/SlotIt.app/binary")
+        archive = self.write(".build/testflight/iSlotIt.xcarchive/Products/iSlotIt.app/binary")
         existing_backup = self.write(".build/testflight/local-backup/Before TestFlight.json", "{}")
         nested_archive = self.write(".build/cache/mac-test/Archive.xcarchive/Info.plist")
         symbols = self.write(".build/cache/mac-test/Build/App.dSYM/Contents/DWARF/App")
@@ -88,7 +88,7 @@ class BuildCacheTests(unittest.TestCase):
             fcntl.flock(active, fcntl.LOCK_EX)
             result = self.invoke("prune", "--limit-gib", "0")
 
-        self.assertIn("A SlotIt build is using the cache", result.stderr)
+        self.assertIn("A iSlotIt build is using the cache", result.stderr)
         self.assertTrue(generated.is_file())
         self.invoke("prune", "--limit-gib", "0")
         self.assertFalse(generated.exists())
@@ -97,7 +97,7 @@ class BuildCacheTests(unittest.TestCase):
         result = self.invoke("scratch", "--", sys.executable, "-c", """
 from pathlib import Path
 import os
-p = Path(os.environ['SLOTIT_BUILD_SCRATCH'])
+p = Path(os.environ['ISLOTIT_BUILD_SCRATCH'])
 (p / 'output.o').write_text('temporary')
 print(p)
 """)
@@ -106,7 +106,7 @@ print(p)
             self.invoke("scratch", "--", sys.executable, "-c", """
 from pathlib import Path
 import os
-p = Path(os.environ['SLOTIT_BUILD_SCRATCH'])
+p = Path(os.environ['ISLOTIT_BUILD_SCRATCH'])
 (p / 'output.o').write_text('temporary')
 (p / 'App.dSYM').mkdir()
 (p / 'App.dSYM' / 'symbol').write_text('debug symbol')
@@ -123,7 +123,7 @@ raise SystemExit(7)
 from pathlib import Path
 import os
 import time
-p = Path(os.environ['SLOTIT_BUILD_SCRATCH'])
+p = Path(os.environ['ISLOTIT_BUILD_SCRATCH'])
 (p / 'output.o').write_text('temporary')
 print(p, flush=True)
 time.sleep(30)
@@ -146,10 +146,10 @@ time.sleep(30)
         env = {**os.environ, "PATH": f"{self.repo / 'bin'}:{os.environ['PATH']}"}
 
         for lane in ("mac-verification", "iphone-simulator"):
-            result = self.invoke("xcode", lane, "--", "-scheme", "SlotIt", "build", env=env)
+            result = self.invoke("xcode", lane, "--", "-scheme", "iSlotIt", "build", env=env)
             self.assertEqual(result.stdout.splitlines(), [
                 "-derivedDataPath", str(self.root / lane), "-clonedSourcePackagesDirPath",
-                str(self.root / "xcode-packages"), "-scheme", "SlotIt", "build",
+                str(self.root / "xcode-packages"), "-scheme", "iSlotIt", "build",
             ])
         result = self.invoke("swift", "--", "--filter", "Example", env=env)
         self.assertEqual(result.stdout.splitlines(), [
@@ -160,10 +160,10 @@ time.sleep(30)
     def test_launcher_stages_the_app_before_other_caches_are_pruned(self):
         stale = self.write(".build/cache/swift/build.o")
         archive = self.write(".build/testflight/App.xcarchive/Products/App")
-        destination = self.repo / "staged" / "SlotIt.app"
+        destination = self.repo / "staged" / "iSlotIt.app"
         self.write("bin/xcodebuild", """#!/bin/sh
 set -e
-app="$2/Build/Products/Debug/SlotIt.app"
+app="$2/Build/Products/Debug/iSlotIt.app"
 mkdir -p "$app"
 printf 'verified build' > "$app/binary"
 """).chmod(0o755)

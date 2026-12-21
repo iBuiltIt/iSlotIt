@@ -2,10 +2,10 @@
 
 ## Local data and CloudKit
 
-- [SlotItDomain](../Packages/SlotItDomain) defines shared rules independently
-  of SwiftUI, SQLite, and CloudKit. [SlotItStore](../Packages/SlotItStore)
+- [iSlotItDomain](../Packages/iSlotItDomain) defines shared rules independently
+  of SwiftUI, SQLite, and CloudKit. [iSlotItStore](../Packages/iSlotItStore)
   owns GRDB transactions, projections, outboxes, and snapshots.
-  [SlotItSync](../Packages/SlotItSync) handles CloudKit transport, account
+  [iSlotItSync](../Packages/iSlotItSync) handles CloudKit transport, account
   verification, and recovery. Both apps work from their own local SQLite
   copy. Keep the database and sidecars outside iCloud Drive.
 - Commit a local edit and its pending sync intent in one transaction.
@@ -22,7 +22,7 @@
   attendance, notes, attention, and all ledger facts and decisions.
   Proposals, balances, and summaries are projections. Drafts, native undo
   controls, presentation state, and device file grants stay local. Compare
-  [backup streams](../Packages/SlotItStore/PracticeStore+Backup.swift) and
+  [backup streams](../Packages/iSlotItStore/PracticeStore+Backup.swift) and
   normal app saves when adding or changing an operation.
 - Stage dependent operations until their exact prerequisites are available.
   Preserve unknown optional fields through replay and export. An unsupported
@@ -47,7 +47,7 @@
   choice against every current alternative it settles and keep unrelated
   changes and disputes. New evidence can reopen a choice.
 - Keep standing occurrence IDs stable through series edits and moves.
-  [StandingVisit](../Packages/SlotItDomain/Schedule.swift) derives a UUID v5
+  [StandingVisit](../Packages/iSlotItDomain/Schedule.swift) derives a UUID v5
   from the series and occurrence key. Weekly-rooted series keep their
   original civil-date key and other cadences use cycle index. Validate
   received identities. Two equivalent bookings for one occurrence project
@@ -110,7 +110,7 @@
 
 ## Account isolation and offline work
 
-SlotIt uses one Apple Account per device and one practice per account.
+iSlotIt uses one Apple Account per device and one practice per account.
 Initial setup requires online iCloud verification. On both devices, save
 the first verified Apple Account before offering setup or opening a practice.
 If setup stops before a practice is selected, require that same account
@@ -158,7 +158,7 @@ and outbox entries across relaunch.
 
 Sensitive CloudKit values use `CKRecord.encryptedValues` in the private
 database. Device protection is FileVault on Mac and iOS Data Protection
-through first unlock for the store, sidecars, and journals. SlotIt has no
+through first unlock for the store, sidecars, and journals. iSlotIt has no
 application passphrase. Device protection covers data at rest, and
 CloudKit under standard protection must not be described as end-to-end
 encrypted. Protect exported copies separately. Use fake records for
@@ -168,8 +168,8 @@ record payloads.
 ## Verified backups
 
 Use the versioned `slotit-snapshot` export for point-in-time recovery.
-See [export](../Packages/SlotItStore/PracticeBackupExport.swift) and the
-[store stream inventory](../Packages/SlotItStore/PracticeStore+Backup.swift)
+See [export](../Packages/iSlotItStore/PracticeBackupExport.swift) and the
+[store stream inventory](../Packages/iSlotItStore/PracticeStore+Backup.swift)
 for format and digest definitions. Preserve identities, dependency
 history, pending operation IDs, and any open reviews. Include reference
 inventory while leaving file contents and bookmarks on their source
@@ -180,7 +180,7 @@ destination is empty at commit, including pricing and hours. Cancellation,
 damage, and interruption must leave the existing data available.
 
 Use explicit Replace for occupied connected workspaces. Connected
-restore currently requires a matching SlotIt data ID. Keep synced edits
+restore currently requires a matching iSlotIt data ID. Keep synced edits
 made after the backup out of the restored projection and keep obsolete
 unsent work separate for review. Discard of old work leaves new work
 alone. A backup includes only the exporting device's saved copy and
@@ -230,7 +230,7 @@ After an ambiguous acknowledgement, reread the head before retrying.
 
 The immutable `PracticeGeneration` manifest verifies the distinct
 original operation IDs and SHA-256 of the
-[canonical baseline envelopes](../Packages/SlotItStore/Sync/PracticeSyncBaseline.swift),
+[canonical baseline envelopes](../Packages/iSlotItStore/Sync/PracticeSyncBaseline.swift),
 ordered by lowercase operation UUID. Hash the original wire payload as a
 string, with RFC 8785 envelope ordering and escaping. Keep unknown optional
 payload fields in the digest and exclude transport metadata. Only
@@ -267,7 +267,7 @@ An empty baseline needs an explicit valid zero-count manifest.
    new zone or replay quarantined work automatically.
 
 On a fresh Mac or iPhone with no local selection or source, show
-**Recover Your SlotIt Data** for an interrupted replacement. A first
+**Recover Your iSlotIt Data** for an interrupted replacement. A first
 publication has no prior generation and stays in setup. Offer **Keep
 Current Data…** only during Staging with a verified prior copy. Offer
 **Finish Replacement…** only with a complete verified target. After
@@ -293,12 +293,12 @@ acknowledged result. Check interrupted save, repeated or shuffled delivery,
 stale review, both peers making a choice, open and pending backup/restore,
 and another edit after recovery. For operation coverage, use the
 [compatible and conflict batches](building.md#shared-tests),
-[store tests](../Packages/SlotItStoreTests), and
-[sync tests](../Packages/SlotItSyncTests).
+[store tests](../Packages/iSlotItStoreTests), and
+[sync tests](../Packages/iSlotItSyncTests).
 
 ### Signed release checks
 
-Use matching signed [SlotIt Test builds](building.md#try-the-shared-test-workspace)
+Use matching signed [iSlotIt Test builds](building.md#try-the-shared-test-workspace)
 and fake records. Record app builds, environment, network and process state,
 outbox acknowledgement, receiving fetch/apply, and resulting IDs. For real
 offline cases, verify both Wi-Fi and cellular are off or blocked and the edit

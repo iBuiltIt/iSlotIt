@@ -1,0 +1,28 @@
+{
+  "fill-specializations" : [
+    { "value" : { "solid" : "extended-srgb:0.23137,0.14510,0.40784,1.00000" } },
+    { "appearance" : "dark", "value" : { "solid" : "extended-srgb:0.15294,0.10980,0.21961,1.00000" } }
+  ],
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "glass" : false,
+          "image-name-specializations" : [
+            { "value" : "Light.png" },
+            { "appearance" : "dark", "value" : "Dark.png" }
+          ],
+          "name" : "iSlotIt artwork",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [ 0, 0 ]
+          }
+        }
+      ],
+      "specular" : false
+    }
+  ],
+  "supported-platforms" : {
+    "squares" : [ "macOS" ]
+  }
+}

@@ -1,8 +1,32 @@
 # Project status
 
-Updated 2026-12-18.
+Updated 2026-12-21.
 
 ## Current focus
+
+- The owner chose **iSlotIt** and approved the artwork and app rename on
+  Mac and iPhone. The signed development builds launched on Mac and
+  iPhone 13 with the original bundle IDs and development iCloud. The
+  iPhone test build keeps the checkmark icon. Mac About showed the new
+  icon, wordmark and terms. The owner’s walkthrough is next.
+- Both unsigned Release builds passed, including Intel and Apple silicon
+  on Mac with the verification ID. Two iPhone simulator tests passed for
+  booking a repeat, Help, About, notices and backup controls. All seven
+  build-tool tests and 52 focused Swift tests passed after using a fixed
+  clock for the backup reader test. The full Swift run was stopped to
+  let the builds proceed. No new two-device sync check was performed.
+- Both builds still bundle the SlotIt manuals. A separate
+  [Help pass](help.md#open-help-work) awaits approval. Use ™ on the
+  About wordmarks, README heading and Help covers. Omit it from the
+  icons, menus, titles and filenames.
+- Keep both App Store Connect records, all bundle IDs, iCloud containers,
+  zone names, saved paths and the backup format unchanged. No migration
+  or reset is needed. The current TestFlight builds still use SlotIt.
+  Check availability of **iSlotIt** and **iSlotIt for Mac** in App Store
+  Connect before distribution. No upload has been approved.
+- GitHub and `origin` now use `iBuiltIt/iSlotIt`. The owner plans to
+  rename the local checkout and reopen it in Codex between sessions.
+  The project and schemes already use iSlotIt.
 
 - The owner wants to run the whole practice from either device and approved
   the changes to attendance, payments, notes, recovery, calendar visits,
@@ -14,7 +38,7 @@ Updated 2026-12-18.
   Use the same account on both devices. Setup and recovery require an
   online connection. A verified practice should reopen offline. Sign-out
   or an account change must preserve the practice and lock access until
-  the original account returns. The [shared sign-in path](../Apps/SlotItDevelopment/DevelopmentSyncHost.swift)
+  the original account returns. The [shared sign-in path](../Apps/iSlotItDevelopment/DevelopmentSyncHost.swift)
   saves the first verified account before offering setup on either device.
   A single build 6 selection keeps its location without a Drive token.
   Multiple saved iPhone account selections block opening and setup.
@@ -106,7 +130,7 @@ Updated 2026-12-18.
   the hold in **Review Payment** without offering a purchase or application.
   Supporting payment here
   requires replay and backup support for a successor to the exact
-  [typed choice](../Packages/SlotItStore/Sync/PracticeDirectPrepaidChoiceWireEvidence.swift).
+  [typed choice](../Packages/iSlotItStore/Sync/PracticeDirectPrepaidChoiceWireEvidence.swift).
   Check Purchase History for any earlier receipt before buying again.
 - Mac and iPhone show progress while preparing a backup, verifying the
   saved copy and checking a file for restore. In a Mac release benchmark
@@ -389,7 +413,7 @@ Updated 2026-12-18.
 - The Mac title bar keeps **Create client**, **New Appointment**, and **Block Time**
   on every workspace screen. They stay visible on Calendar. On Clients,
   Overview, and the other screens they stay invisible, so the traffic lights,
-  **SlotIt**, and **Back** and **Forward** do not move. **Skipped Blackouts**
+  **iSlotIt**, and **Back** and **Forward** do not move. **Skipped Blackouts**
   still appears only on a Day that has one. The verification build walked
   Overview, Clients, and Calendar with repeated clicks on the same **Back**
   spot, and Calendar, Clients, and Overview with repeated clicks on the same
@@ -444,21 +468,22 @@ Updated 2026-12-18.
 - The Mac meets the owner's daily-use needs. Continue approved iPhone
   parity work within the [product scope](product.md). Release 1 still
   requires owner declaration. Development data is disposable.
-- TestFlight 0.1 (7) is in testing on Mac and iPhone with **Owner
-  Verification** as the only group. Both builds are internal only,
-  signed for production iCloud and push. The Mac build includes
-  Apple silicon and Intel. **External Testers** remain on build 6.
+- TestFlight 0.1 (8) is in testing for the two **External Testers**
+  on both Mac and iPhone, with automatic notifications enabled.
+  **Owner Verification** remains on internal build 7. Build 8 uses
+  the same source and Help as build 7. Both platforms use production
+  iCloud and push. The Mac build includes Apple silicon and Intel.
   Before updating, verify a portable backup. Update both devices and
   check the existing practice, a saved visit and note, balances and
   delivery in both directions. Use fake records in this private trial.
   Public release and further production schema promotion each need
   separate approval.
   [TestFlight procedure](building.md#testflight-updates)
-- Use [SlotIt Test](building.md#try-the-shared-test-workspace) for signed
+- Use [iSlotIt Test](building.md#try-the-shared-test-workspace) for signed
   checks with fake records. The existing signing team, Apple Account,
   and connected iPhone 13 are approved for routine verification. Ask
   before using a different account or device. `./iphone-test.sh` installs
-  and opens SlotIt Test on the locally configured iPhone 13. Signed
+  and opens iSlotIt Test on the locally configured iPhone 13. Signed
   launches were checked with the usual and a disposable workspace.
 - The owner tried **Web Links**, **Open Client**, and the **Menu → Clients**
   list shortcut in **SlotIt Test** on iPhone 13 and confirmed they look
@@ -466,7 +491,7 @@ Updated 2026-12-18.
 - The owner confirmed same-day press-and-drag works well in **SlotIt Test**
   on iPhone 13. The gesture moves one occurrence at a time for unlocked
   visits without recorded attendance.
-- The owner decided SlotIt does not name a time zone. Mac and iPhone no
+- The owner decided iSlotIt does not name a time zone. Mac and iPhone no
   longer show **Times in …**. A visit stays at the clock time it was booked
   when the device zone changes, including while traveling.
 
@@ -520,7 +545,7 @@ Updated 2026-12-18.
 
 ## Open decisions
 
-- Connected restore currently requires the same SlotIt data ID. Decide
+- Connected restore currently requires the same iSlotIt data ID. Decide
   whether to allow an explicit replacement from a verified backup with a
   different ID. Decide which earlier backup versions to support.
 - Agree on acceptable sync delay and the supported iPhone hardware range
