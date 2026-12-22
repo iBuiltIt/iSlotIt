@@ -31,11 +31,11 @@ Updated 2026-12-21.
   silicon on Mac with the verification ID.
 - All eight build-tool tests, the full Swift suite and the separate
   576-visit Release check passed with GRDB 7.12.1.
-- Keep both App Store Connect records, all bundle IDs, iCloud containers,
-  zone names, saved paths and the backup format unchanged. No migration
-  or reset is needed. The current TestFlight builds still use SlotIt.
-  Check availability of **iSlotIt** and **iSlotIt for Mac** in App Store
-  Connect before distribution. No upload has been approved.
+- App Store Connect accepted **iSlotIt** and **iSlotIt for Mac** on the
+  existing records. Both TestFlight descriptions and review instructions
+  use the new name. Keep all bundle IDs, iCloud containers, zone names,
+  saved paths and the backup format unchanged. No migration or reset
+  is needed.
 - GitHub and `origin` use `iBuiltIt/iSlotIt`. The local checkout,
   project and schemes use iSlotIt.
 - The owner wants to run the whole practice from either device and approved
@@ -472,11 +472,11 @@ Updated 2026-12-21.
 - The Mac meets the owner's daily-use needs. Continue approved iPhone
   parity work within the [product scope](product.md). Release 1 still
   requires owner declaration. Development data is disposable.
-- TestFlight 0.1 (8) is in testing for the two **External Testers**
-  on both Mac and iPhone, with automatic notifications enabled.
-  **Owner Verification** remains on internal build 7. Build 8 uses
-  the same source and Help as build 7. Both platforms use production
-  iCloud and push. The Mac build includes Apple silicon and Intel.
+- Apple approved TestFlight 0.1 (9) from `b8310c0` on Mac and iPhone.
+  Both builds are available to **Owner Verification** and the same two
+  **External Testers**, with automatic notifications enabled. Distribution
+  signing confirmed production iCloud and push. Both archives match their
+  Help sources. The Mac build supports Apple silicon and Intel.
   Before updating, verify a portable backup. Update both devices and
   check the existing practice, a saved visit and note, balances and
   delivery in both directions. Use fake records in this private trial.
