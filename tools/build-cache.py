@@ -213,12 +213,14 @@ def main():
             packages = cache_directory(root / "xcode-packages")
             keep = (derived, packages)
             command = ["xcodebuild", "-derivedDataPath", str(derived),
-                       "-clonedSourcePackagesDirPath", str(packages), *arguments]
+                       "-clonedSourcePackagesDirPath", str(packages),
+                       "-disableAutomaticPackageResolution", *arguments]
             destination = options.stage_test_app
         else:
             swift = cache_directory(root / "swift")
             keep = (swift,)
-            command = ["swift", "test", "--package-path", str(REPO), "--scratch-path", str(swift), *arguments]
+            command = ["swift", "test", "--package-path", str(REPO), "--scratch-path", str(swift),
+                       "--force-resolved-versions", *arguments]
             destination = None
 
         result = run(command, lock, env)

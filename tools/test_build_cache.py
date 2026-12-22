@@ -139,7 +139,7 @@ time.sleep(30)
                     process.terminate()
         self.assertFalse(scratch.exists())
 
-    def test_build_commands_reuse_fixed_paths_and_share_xcode_packages(self):
+    def test_build_commands_reuse_caches_and_enforce_resolved_versions(self):
         stub = "#!/bin/sh\nprintf '%s\\n' \"$@\"\n"
         for tool in ("xcodebuild", "swift"):
             self.write(f"bin/{tool}", stub).chmod(0o755)
@@ -149,13 +149,23 @@ time.sleep(30)
             result = self.invoke("xcode", lane, "--", "-scheme", "iSlotIt", "build", env=env)
             self.assertEqual(result.stdout.splitlines(), [
                 "-derivedDataPath", str(self.root / lane), "-clonedSourcePackagesDirPath",
-                str(self.root / "xcode-packages"), "-scheme", "iSlotIt", "build",
+                str(self.root / "xcode-packages"), "-disableAutomaticPackageResolution",
+                "-scheme", "iSlotIt", "build",
             ])
         result = self.invoke("swift", "--", "--filter", "Example", env=env)
         self.assertEqual(result.stdout.splitlines(), [
             "test", "--package-path", str(self.repo), "--scratch-path",
-            str(self.root / "swift"), "--filter", "Example",
+            str(self.root / "swift"), "--force-resolved-versions", "--filter", "Example",
         ])
+
+    def test_swift_tests_and_apps_resolve_the_same_grdb_revision(self):
+        def grdb_pin(lockfile):
+            pins = json.loads(lockfile.read_text())["pins"]
+            return next(pin for pin in pins if pin["identity"] == "grdb.swift")
+
+        workspace = cache.REPO / "iSlotIt.xcodeproj/project.xcworkspace"
+        self.assertEqual(grdb_pin(cache.REPO / "Package.resolved"),
+                         grdb_pin(workspace / "xcshareddata/swiftpm/Package.resolved"))
 
     def test_launcher_stages_the_app_before_other_caches_are_pruned(self):
         stale = self.write(".build/cache/swift/build.o")

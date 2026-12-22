@@ -24,6 +24,14 @@ commands below reuse a directory under `.build/cache` for each build
 configuration, with a shared Xcode dependency checkout. SwiftPM tests also
 reuse their scratch directory.
 
+Managed Xcode builds use `-disableAutomaticPackageResolution` with the
+[workspace lockfile](../iSlotIt.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved).
+Managed Swift tests use `--force-resolved-versions` with the
+[package lockfile](../Package.resolved). For a GRDB upgrade, update both
+files together. Check that the GRDB version and revision agree. The
+`originHash` values can differ because Xcode includes the local package
+path. Opening the project directly in Xcode can still change its lockfile.
+
 After each managed build, the tool trims the oldest inactive caches toward
 a 20 GiB budget. It keeps the latest build's output available for testing.
 Archives, debug symbols, and backup exports are excluded from the budget.

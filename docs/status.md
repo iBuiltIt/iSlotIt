@@ -18,13 +18,17 @@ Updated 2026-12-21.
   [Help editions](help.md). Mac Help opened on the iSlotIt™ cover.
   Use ™ on the About wordmarks, README heading and Help covers.
   Omit it from the icons, menus, titles and filenames.
-- Both review builds and both `Package.resolved` files still use GRDB 7.12.0.
-- Both unsigned Release builds passed, including Intel and Apple silicon
-  on Mac with the verification ID. Two iPhone simulator tests passed for
-  booking a repeat, Help, About, notices and backup controls. All seven
-  build-tool tests and 52 focused Swift tests passed after using a fixed
-  clock for the backup reader test. The full Swift run was stopped to
-  let the builds proceed. No new two-device sync check was performed.
+- Both lockfiles select GRDB 7.12.1. [Managed builds and tests](building.md#build-storage)
+  reject incompatible requirements without rewriting the lockfiles.
+  Both unsigned Release builds passed twice with unchanged pins, including
+  Intel and Apple silicon on Mac with the verification ID. The installed
+  review builds still use 7.12.0. No new two-device sync check was performed.
+- All eight build-tool tests, the full Swift suite and the separate
+  576-visit Release check passed with GRDB 7.12.1.
+- In a separate iPhone Duo simulator run, the practice-hours test could
+  not find `day.add` in the toolbar when **More** was visible. Check
+  **Add visit** through **More** before retrying the booking step in
+  `testPracticeHoursChangeTheDayViewAndAllowBookingOutsideIt`.
 - Keep both App Store Connect records, all bundle IDs, iCloud containers,
   zone names, saved paths and the backup format unchanged. No migration
   or reset is needed. The current TestFlight builds still use SlotIt.
@@ -53,9 +57,7 @@ Updated 2026-12-21.
   All 18 focused settings, identity and connectivity tests passed.
   Actual sign-out and switching Apple Accounts still need separate
   owner approval.
-- The full Swift suite passed after the reconnection and iPhone account
-  changes, before the Mac account fix.
-  The separate 576-visit check and both peer acceptance batches
+- Both peer acceptance batches
   (107 compatible and 176 conflict tests) passed before reconnection work.
   Use fake records and development iCloud for device checks.
 - Both apps allow **Sync Now** after an offline launch and retry while
