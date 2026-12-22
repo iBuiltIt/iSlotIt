@@ -158,6 +158,9 @@ data, backend paths, and native conflict reviews for those records.
   iSlotIt neither syncs nor backs up the document. Keep a separate backup.
 - Sync web links. On iPhone, open HTTPS links through the system browser
   and show the address for saved HTTP links.
+- On iPhone, show the client’s full name when opening a profile and the
+  group’s name when opening group details, even when the toolbar has
+  only enough room for **Menu** and the edit action.
 - In Mac and iPhone Day, **Open Client** opens the solo client’s profile
   or the group owner’s profile when the group has an owner. This applies
   to booked visits and unbooked repeats, even with drop-ins or no sessions

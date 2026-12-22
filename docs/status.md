@@ -4,6 +4,11 @@ Updated 2026-12-21.
 
 ## Current focus
 
+- The owner accepted the iPhone client and group name fix. Compact layouts
+  on iOS 18 and later show a wrapping heading below the toolbar. The name
+  and practice-hours UI tests passed on the Duo simulator both folded
+  (**More → Add**) and unfolded (**Add**). Client navigation passed folded.
+  The names stayed visible through folding and unfolding.
 - The owner accepted the client filter fix after **iSlotIt Test** launched
   on the iPhone 13. On the folded iPhone Duo simulator, three UI tests
   passed, including changing and clearing the filter in Week with nothing
@@ -25,10 +30,6 @@ Updated 2026-12-21.
   review builds still use 7.12.0. No new two-device sync check was performed.
 - All eight build-tool tests, the full Swift suite and the separate
   576-visit Release check passed with GRDB 7.12.1.
-- In a separate iPhone Duo simulator run, the practice-hours test could
-  not find `day.add` in the toolbar when **More** was visible. Check
-  **Add visit** through **More** before retrying the booking step in
-  `testPracticeHoursChangeTheDayViewAndAllowBookingOutsideIt`.
 - Keep both App Store Connect records, all bundle IDs, iCloud containers,
   zone names, saved paths and the backup format unchanged. No migration
   or reset is needed. The current TestFlight builds still use SlotIt.

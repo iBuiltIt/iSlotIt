@@ -298,6 +298,39 @@ struct PhoneClientsView: View {
     }
 }
 
+struct PhoneDetailList<Content: View>: View {
+    let name: String
+    @ViewBuilder let content: Content
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
+    // On compact screens the workspace menu and edit action can crowd out the entire title.
+    private var replacedTitle: ToolbarDefaultItemKind? {
+        if #available(iOS 18, *), sizeClass == .compact { return .title }
+        return nil
+    }
+
+    var body: some View {
+        List {
+            if replacedTitle != nil {
+                Section {
+                    Text(name)
+                        .font(.title2.bold())
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityAddTraits(.isHeader)
+                        .listRowBackground(Color.clear)
+                }
+                .listSectionSpacing(0)
+            }
+            content
+        }
+        .contentMargins(.top, replacedTitle == nil ? nil : 0, for: .scrollContent)
+        .navigationTitle(name)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar(removing: replacedTitle)
+        .phoneWorkspaceMenu()
+    }
+}
+
 private struct PhoneClientDetailView: View {
     @Environment(\.tracksPayments) private var tracksPayments
     let practice: PhonePractice
@@ -359,7 +392,7 @@ private struct PhoneClientDetailView: View {
     }
 
     var body: some View {
-        List {
+        PhoneDetailList(name: profile.client.name) {
             if loadFailed {
                 Section {
                     Text("Couldn’t refresh this profile.").foregroundStyle(.secondary)
@@ -413,9 +446,6 @@ private struct PhoneClientDetailView: View {
             }
             .disabled(profile.client.hasProfileConflict)
         }
-        .navigationTitle(profile.client.name)
-        .phoneWorkspaceMenu()
-        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 if !archived && !profile.client.hasProfileConflict {

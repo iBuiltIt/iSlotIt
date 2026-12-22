@@ -910,11 +910,37 @@ final class PhoneBookingTests: XCTestCase {
     }
 
     @MainActor
+    func testClientAndGroupNamesAreVisibleAlongsideEditActions() {
+        let app = launchSamplePractice(priced: true)
+        openExampleProfile(in: app)
+        XCTAssertTrue(app.buttons["Edit Profile"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Avery Example"].wait(for: \.isHittable, toEqual: true, timeout: 5), app.debugDescription)
+        keepScreenshot(app, named: "Client name and Edit Profile")
+
+        let groupName = "Avery and Robin on Thursday Afternoons"
+        createPairFromProfile(named: groupName, in: app)
+        labelled(groupName, in: app).tap()
+        XCTAssertTrue(app.buttons["edit-group"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts[groupName].wait(for: \.isHittable, toEqual: true, timeout: 5), app.debugDescription)
+        keepScreenshot(app, named: "Group name and Edit Group")
+    }
+
+    @MainActor
     private func createExamplePair(in app: XCUIApplication) {
+        openExampleProfile(in: app)
+        createPairFromProfile(named: "Example Pair", in: app)
+    }
+
+    @MainActor
+    private func openExampleProfile(in app: XCUIApplication) {
         openWorkspacePage("Clients", in: app)
         let owner = labelled("Avery Example", in: app)
         XCTAssertTrue(owner.waitForExistence(timeout: 10))
         owner.tap()
+    }
+
+    @MainActor
+    private func createPairFromProfile(named groupName: String, in app: XCUIApplication) {
         let create = element("create-group", in: app)
         XCTAssertTrue(create.waitForExistence(timeout: 5))
         create.tap()
@@ -927,9 +953,9 @@ final class PhoneBookingTests: XCTestCase {
         let name = app.textFields["Group name (optional)"]
         XCTAssertTrue(name.waitForExistence(timeout: 5))
         name.tap()
-        name.typeText("Example Pair")
+        name.typeText(groupName)
         app.buttons["save-group"].tap()
-        XCTAssertTrue(labelled("Example Pair", in: app).waitForExistence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(labelled(groupName, in: app).waitForExistence(timeout: 10), app.debugDescription)
     }
 
     @MainActor
@@ -2638,7 +2664,7 @@ final class PhoneBookingTests: XCTestCase {
         XCTAssertTrue(done.waitForNonExistence(timeout: 5), app.debugDescription)
         openWorkspacePage("Calendar", in: app)
         XCTAssertTrue(app.staticTexts["No visits scheduled."].waitForExistence(timeout: 8), app.debugDescription)
-        app.buttons["day.add"].tap()
+        tapToolbarItem("day.add", label: "Add", in: app)
         chooseClient("Avery Example", in: app)
         app.buttons["booking.save"].tap()
         let saved = visits(in: app).firstMatch

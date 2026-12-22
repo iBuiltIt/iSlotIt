@@ -128,7 +128,7 @@ struct PhoneGroupDetails: View {
     }
 
     var body: some View {
-        List {
+        PhoneDetailList(name: group.roster.name) {
             if loadFailed {
                 Section {
                     Text("Couldn’t refresh this group.").foregroundStyle(.secondary)
@@ -197,9 +197,6 @@ struct PhoneGroupDetails: View {
                 }
             }
         }
-        .navigationTitle(group.roster.name)
-        .phoneWorkspaceMenu()
-        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 if snapshot.metadataReview != nil {

@@ -92,3 +92,7 @@ entry after the revised material is in the generated edition.
 - iPhone [Overview](../manual/ios/overview.md) should mention **More** (…)
   when **Filter by client** or **Clear client filter** is tucked away,
   as [Day and Calendar](../manual/ios/day-calendar.md) does.
+- In iPhone [Client History](../manual/ios/client-history.md), replace
+  `ios-client-profile-navigation.png` with a folded Duo profile showing
+  the client’s full name below **Menu** and **Edit Profile**, with
+  **Back** and **Forward** at the bottom.
