@@ -23,11 +23,12 @@ Updated 2026-12-21.
   [Help editions](help.md). Mac Help opened on the iSlotIt™ cover.
   Use ™ on the About wordmarks, README heading and Help covers.
   Omit it from the icons, menus, titles and filenames.
-- Both lockfiles select GRDB 7.12.1. [Managed builds and tests](building.md#build-storage)
-  reject incompatible requirements without rewriting the lockfiles.
-  Both unsigned Release builds passed twice with unchanged pins, including
-  Intel and Apple silicon on Mac with the verification ID. The installed
-  review builds still use 7.12.0. No new two-device sync check was performed.
+- Both signed review builds launched with GRDB 7.12.1 on Mac and iPhone 13.
+  No new two-device sync check was performed.
+- [Managed builds and tests](building.md#build-storage) reject incompatible
+  requirements without rewriting the lockfiles. Both unsigned Release
+  builds passed twice with unchanged pins, including Intel and Apple
+  silicon on Mac with the verification ID.
 - All eight build-tool tests, the full Swift suite and the separate
   576-visit Release check passed with GRDB 7.12.1.
 - Keep both App Store Connect records, all bundle IDs, iCloud containers,
