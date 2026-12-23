@@ -560,8 +560,10 @@ struct PhoneWorkspaceMenu: View {
     @Environment(\.phoneWorkspaceHasSyncIssues) private var hasSyncIssues
     @Environment(\.phoneWorkspaceShowsMenu) private var showsMenu
     @Environment(\.phoneAttentionClientIDs) private var attentionClientIDs
-    @Environment(\.scenePhase) private var scenePhase
-    @State private var showingMenu = false
+    // A presentation can be interrupted while the previous sheet is closing.
+    // Give every tap a new identity even if the previous request never cleared.
+    private struct MenuRequest: Identifiable { let id = UUID() }
+    @State private var menuRequest: MenuRequest?
 
     private var clientsNeedAttention: Bool { !attentionClientIDs.isEmpty }
 
@@ -569,7 +571,7 @@ struct PhoneWorkspaceMenu: View {
         if let navigation, showsMenu {
             let needsAttention = clientsNeedAttention || hasSyncIssues
             Button {
-                showingMenu = true
+                menuRequest = MenuRequest()
             } label: {
                 Image(systemName: "line.3.horizontal")
                     .frame(width: 28, height: 32)
@@ -580,7 +582,7 @@ struct PhoneWorkspaceMenu: View {
             .accessibilityLabel("Menu")
             .accessibilityValue(needsAttention ? "Needs Attention" : "")
             .accessibilityIdentifier("workspace-menu")
-            .popover(isPresented: $showingMenu, attachmentAnchor: .rect(.bounds), arrowEdge: .top) {
+            .popover(item: $menuRequest, attachmentAnchor: .rect(.bounds), arrowEdge: .top) { _ in
                 ViewThatFits(in: .vertical) {
                     menuItems(navigation)
                     ScrollView { menuItems(navigation) }
@@ -588,9 +590,11 @@ struct PhoneWorkspaceMenu: View {
                 .frame(idealWidth: 280)
                 .presentationCompactAdaptation(.popover)
             }
-            .onChange(of: scenePhase) {
-                if scenePhase != .active { showingMenu = false }
+            // The toolbar can miss the inactive phase while its popover is open.
+            .onReceive(NotificationCenter.default.publisher(for: UIScene.willDeactivateNotification)) { _ in
+                menuRequest = nil
             }
+            .onDisappear { menuRequest = nil }
         }
     }
 
@@ -621,7 +625,7 @@ struct PhoneWorkspaceMenu: View {
     private func item(_ title: String, icon: String, selected: Bool = false,
                       needsAttention: Bool, action: @escaping () -> Void) -> some View {
         Button {
-            showingMenu = false
+            menuRequest = nil
             action()
         } label: {
             HStack {
@@ -692,6 +696,14 @@ private struct PhonePracticeTabs: View {
             dataRevision += 1
             navigation.open(.clients)
         })
+        #if DEBUG
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
+            // Exercise the same revision change as an incoming edit, without iCloud.
+            if practice.isFake && ProcessInfo.processInfo.arguments.contains("--verification-refresh-on-activate") {
+                dataRevision += 1
+            }
+        }
+        #endif
     }
 
     private var calendar: some View {
@@ -705,6 +717,16 @@ private struct PhonePracticeTabs: View {
                     })
         }
     }
+}
+
+// Profiles and visit notes share one local draft. Resolve a previous edit
+// before asking the user to type anything that cannot be saved.
+struct PhoneDraftGate {
+    let canBegin: @MainActor (_ resuming: UUID?) -> Bool
+}
+
+extension EnvironmentValues {
+    @Entry var phoneDraftGate: PhoneDraftGate?
 }
 
 struct PhoneDraftRecovery: ViewModifier {
@@ -722,11 +744,19 @@ struct PhoneDraftRecovery: ViewModifier {
     @State private var record: Presentation?
     @State private var checked = false
     @State private var needsReview = false
+    @State private var pendingProfile: LocalPracticeDraft?
+    @State private var showingChoice = false
+    @State private var confirmingDiscard = false
+    @State private var discardFailed = false
 
     func body(content: Content) -> some View {
         content
+            .environment(\.phoneDraftGate, checked && pendingProfile == nil && !needsReview
+                         ? nil : PhoneDraftGate(canBegin: canBegin))
             .safeAreaInset(edge: .bottom) {
-                if needsReview && canEdit {
+                if let pendingProfile, canEdit {
+                    profileActions(pendingProfile)
+                } else if needsReview && canEdit {
                     Button("Review Draft", systemImage: "square.and.pencil") { checked = false }
                         .buttonStyle(.bordered)
                 }
@@ -736,10 +766,14 @@ struct PhoneDraftRecovery: ViewModifier {
                 do {
                     let draft = try await practice.reader.read { try $0.localDraft() }
                     try Task.checkCancellation()
-                    guard noteAccess?.isAvailable() != false else { return }
+                    guard !checked, noteAccess?.isAvailable() != false else { return }
                     checked = true
                     needsReview = false
-                    record = draft.map { Presentation(draft: $0, access: noteAccess) }
+                    if draft?.kind == .clientProfile {
+                        pendingProfile = draft
+                    } else {
+                        record = draft.map { Presentation(draft: $0, access: noteAccess) }
+                    }
                 } catch {
                     if !Task.isCancelled {
                         checked = true
@@ -749,15 +783,79 @@ struct PhoneDraftRecovery: ViewModifier {
             }
             .sheet(item: $record, onDismiss: {
                 // Closing an unavailable draft must leave a route back to its text.
-                guard canEdit else { needsReview = true; return }
-                do { needsReview = try practice.store.localDraft() != nil }
-                catch { needsReview = true }
+                guard canEdit else { checked = false; return }
+                do {
+                    let remaining = try practice.store.localDraft()
+                    pendingProfile = remaining?.kind == .clientProfile ? remaining : nil
+                    needsReview = remaining?.kind == .sessionNote
+                } catch { needsReview = true }
             }) { presentation in
                 recoveredContent(presentation.draft, access: presentation.access)
                     .disabled(!canEdit)
                     .opacity(canEdit ? 1 : 0)
                     .accessibilityHidden(!canEdit)
             }
+    }
+
+    private func canBegin(resuming id: UUID?) -> Bool {
+        guard canEdit else { return false }
+        do {
+            let draft = try practice.store.localDraft()
+            checked = true
+            needsReview = false
+            pendingProfile = draft?.kind == .clientProfile ? draft : nil
+            guard let draft, draft.id != id else { return true }
+            if draft.kind == .clientProfile { showingChoice = true }
+            else { record = Presentation(draft: draft, access: noteAccess) }
+        } catch {
+            needsReview = true
+        }
+        return false
+    }
+
+    private func profileActions(_ draft: LocalPracticeDraft) -> some View {
+        let name = (try? JSONDecoder().decode(PhoneClientProfileRecovery.self, from: draft.payload))?.draft.name ?? ""
+        let title = name.isEmpty ? "Unfinished client profile" : "Unfinished profile for \(name)"
+        return VStack(spacing: 8) {
+            Text(title).font(.headline).lineLimit(2)
+            HStack {
+                Button("Resume") { resume(draft) }.buttonStyle(.borderedProminent)
+                Button("Discard", role: .destructive) { confirmingDiscard = true }.buttonStyle(.bordered)
+            }
+            if discardFailed { Text("Couldn’t discard the draft. Try again.") }
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity)
+        .background(.regularMaterial)
+        .alert(title, isPresented: $showingChoice) {
+            Button("Resume") { resume(draft) }
+            Button("Discard Draft", role: .destructive) { discard(draft) }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Finish or discard this profile before starting another profile or note.")
+        }
+        .alert("Discard this profile draft?", isPresented: $confirmingDiscard) {
+            Button("Keep Draft", role: .cancel) {}
+            Button("Discard Draft", role: .destructive) { discard(draft) }
+        } message: {
+            Text("Your unsaved changes will be lost.")
+        }
+    }
+
+    private func resume(_ draft: LocalPracticeDraft) {
+        guard canEdit, pendingProfile == draft else { return }
+        discardFailed = false
+        record = Presentation(draft: draft, access: noteAccess)
+        pendingProfile = nil
+    }
+
+    private func discard(_ draft: LocalPracticeDraft) {
+        guard canEdit, pendingProfile == draft else { return }
+        do {
+            try practice.store.discardLocalDraft(id: draft.id)
+            pendingProfile = nil
+            discardFailed = false
+        } catch { discardFailed = true }
     }
 
     @ViewBuilder

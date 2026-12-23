@@ -13,7 +13,9 @@ struct PhoneClientProfileEditor: View {
     let practice: PhonePractice
     let pricing: SessionPricing?
     let didSave: (ClientProfile, PhoneProfileEditReceipt?) -> Void
-    private let draftID: UUID
+    // A workspace refresh can rebuild the sheet while the same edit is in progress.
+    @State private var draftID: UUID
+    @State private var finished = false
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.tracksPayments) private var tracksPayments
@@ -39,7 +41,7 @@ struct PhoneClientProfileEditor: View {
     init(practice: PhonePractice, draftID: UUID, recovery: PhoneClientProfileRecovery, pricing: SessionPricing?,
          didSave: @escaping (ClientProfile, PhoneProfileEditReceipt?) -> Void) {
         self.practice = practice
-        self.draftID = draftID
+        _draftID = State(initialValue: draftID)
         self.pricing = pricing
         self.didSave = didSave
         _draft = State(initialValue: recovery.draft)
@@ -284,6 +286,7 @@ struct PhoneClientProfileEditor: View {
     }
 
     private func keepDraft() {
+        guard !finished else { return }
         do {
             if hasChanges { try practice.store.saveLocalDraft(draftRecord()) }
             else { try practice.store.discardLocalDraft(id: draftID) }
@@ -296,6 +299,7 @@ struct PhoneClientProfileEditor: View {
     private func discardDraft() {
         do {
             try practice.store.discardLocalDraft(id: draftID)
+            finished = true
             dismiss()
         } catch {
             saveFailure = "Couldn’t discard the draft. Try again."
@@ -323,6 +327,7 @@ struct PhoneClientProfileEditor: View {
                     fileLocations: draft.fileLocations, completingDraft: draftID)
                 receipt = nil
             }
+            finished = true
             baseline = draft
             didSave(saved, receipt)
             dismiss()
@@ -503,7 +508,7 @@ struct PhoneClientProfileDraft: Codable, Equatable {
 func phoneProfileSaveMessage(_ error: Error) -> String {
     if let conflict = error as? PracticeRevisionConflict { return conflict.localizedDescription }
     if (error as? LocalPracticeDraftError) == .changed {
-        return "iSlotIt has another unfinished edit. Reopen iSlotIt to finish or discard that draft, then try again."
+        return "Finish or discard the other draft before saving this profile."
     }
     if (error as? ClientGroupError) == .transferGroupOwnershipFirst {
         return "Transfer the groups this client owns before archiving them."

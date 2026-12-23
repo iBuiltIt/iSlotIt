@@ -1404,7 +1404,9 @@ final class PhoneBookingTests: XCTestCase {
 
         let first = app.textFields["First name"]
         let name: String
-        if first.waitForExistence(timeout: 12) {
+        if app.buttons["Resume"].waitForExistence(timeout: 12) {
+            app.buttons["Resume"].tap()
+            XCTAssertTrue(first.waitForExistence(timeout: 8))
             let existing = first.value as? String ?? ""
             XCTAssertTrue(existing == "Aaa" || existing.hasPrefix("Aaa Draft Check "), app.debugDescription)
             name = existing
@@ -1421,6 +1423,8 @@ final class PhoneBookingTests: XCTestCase {
         app.terminate()
         app.launch()
 
+        XCTAssertTrue(app.buttons["Resume"].waitForExistence(timeout: 30))
+        app.buttons["Resume"].tap()
         XCTAssertTrue(first.waitForExistence(timeout: 30), app.debugDescription)
         XCTAssertEqual(first.value as? String, name)
         let save = app.buttons["save-client-profile"]
@@ -2349,6 +2353,115 @@ final class PhoneBookingTests: XCTestCase {
     }
 
     @MainActor
+    private func switchAwayAndReturn(to app: XCUIApplication) {
+        // Home can leave the app in front on the Duo simulator.
+        let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
+        settings.activate()
+        XCTAssertTrue(settings.wait(for: .runningForeground, timeout: 8))
+        XCTAssertTrue(app.wait(for: .runningBackground, timeout: 8) || app.state == .runningBackgroundSuspended,
+                      "iSlotIt state after switching to Settings: \(app.state)")
+        app.activate()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 8))
+    }
+
+    @MainActor
+    func testProfileDiscardAndSaveSurviveWorkspaceRefresh() {
+        let app = launchSamplePractice(refreshOnActivate: true)
+        openWorkspacePage("Clients", in: app)
+        let save = app.buttons["save-client-profile"]
+        for discard in [true, false] {
+            let add = element("new-client", in: app)
+            XCTAssertTrue(add.wait(for: \.isEnabled, toEqual: true, timeout: 8))
+            add.tap()
+            let first = app.textFields["First name"]
+            let last = app.textFields["Last name"]
+            XCTAssertTrue(first.waitForExistence(timeout: 5))
+            first.tap()
+            first.typeText("Taylor")
+            last.tap()
+            last.typeText("Example")
+            switchAwayAndReturn(to: app)
+            XCTAssertTrue(last.waitForExistence(timeout: 8))
+            XCTAssertEqual(last.value as? String, "Example")
+            if discard {
+                app.buttons["Cancel"].tap()
+                app.alerts.buttons["Discard Changes"].tap()
+                XCTAssertTrue(save.waitForNonExistence(timeout: 8))
+                openWorkspacePage("Settings", in: app)
+                openWorkspacePage("Clients", in: app)
+            } else {
+                save.tap()
+                XCTAssertTrue(save.waitForNonExistence(timeout: 8), app.debugDescription)
+            }
+        }
+        XCTAssertTrue(labelled("Taylor Example", in: app).waitForExistence(timeout: 8))
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.buttons["workspace-menu"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["Resume"].exists)
+        openWorkspacePage("Clients", in: app)
+        XCTAssertEqual(app.buttons.matching(NSPredicate(format: "label == %@", "Taylor Example")).count, 1)
+    }
+
+    @MainActor
+    func testDiscardInterruptedProfileWithoutBlockingMenu() {
+        let app = launchSamplePractice()
+        openWorkspacePage("Clients", in: app)
+        element("new-client", in: app).tap()
+        let first = app.textFields["First name"]
+        XCTAssertTrue(first.waitForExistence(timeout: 8))
+        first.tap()
+        first.typeText("Taylor")
+        XCTAssertEqual(first.value as? String, "Taylor")
+        app.terminate()
+        app.launch()
+        let resume = app.buttons["Resume"]
+        XCTAssertTrue(resume.waitForExistence(timeout: 12))
+        openWorkspacePage("Clients", in: app)
+        element("new-client", in: app).tap()
+        XCTAssertTrue(app.alerts.buttons["Resume"].waitForExistence(timeout: 5))
+        app.alerts.buttons["Cancel"].tap()
+        app.buttons["Discard"].tap()
+        app.alerts.buttons["Keep Draft"].tap()
+        XCTAssertTrue(resume.exists)
+        app.buttons["Discard"].tap()
+        app.alerts.buttons["Discard Draft"].tap()
+        XCTAssertTrue(resume.waitForNonExistence(timeout: 8))
+        element("new-client", in: app).tap()
+        XCTAssertTrue(first.waitForExistence(timeout: 5))
+        first.tap()
+        first.typeText("Taylor")
+        app.buttons["save-client-profile"].tap()
+        XCTAssertTrue(labelled("Taylor", in: app).waitForExistence(timeout: 8))
+    }
+
+    @MainActor
+    func testMenuReopensAfterWeeklySaveWithAttention() {
+        let app = launchSamplePractice(priced: true)
+        let menu = app.buttons["workspace-menu"]
+        let opening = element("day.open.540", in: app)
+        XCTAssertTrue(opening.waitForExistence(timeout: 12))
+        for name in ["Avery Example", "Robin Example"] {
+            opening.tap()
+            chooseClient(name, in: app)
+            element("standing.repeat", in: app).tap()
+            labelled("Weekly", in: app).tap()
+            app.buttons["booking.save"].tap()
+            openWorkspacePage("Clients", in: app)
+            XCTAssertEqual(menu.value as? String, "Needs Attention")
+            openWorkspacePage("Calendar", in: app)
+            XCTAssertTrue(visits(in: app).firstMatch.waitForExistence(timeout: 8))
+            element("day.next", in: app).tap()
+        }
+        menu.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        XCTAssertTrue(app.buttons["Overview"].waitForExistence(timeout: 5))
+        switchAwayAndReturn(to: app)
+        XCTAssertTrue(app.buttons["Overview"].waitForNonExistence(timeout: 8))
+        openWorkspacePage("Overview", in: app)
+        XCTAssertTrue(app.navigationBars["Overview"].waitForExistence(timeout: 8))
+    }
+
+    @MainActor
     func testProfileDraftReturnsOnRelaunchAndSavesOnce() {
         let app = launchSamplePractice()
         XCTAssertTrue(element("day.open.540", in: app).waitForExistence(timeout: 10))
@@ -2371,6 +2484,8 @@ final class PhoneBookingTests: XCTestCase {
         app.terminate()
         app.launch()
 
+        XCTAssertTrue(app.buttons["Resume"].waitForExistence(timeout: 12))
+        app.buttons["Resume"].tap()
         XCTAssertTrue(first.waitForExistence(timeout: 10))
         XCTAssertEqual(first.value as? String, "Avery")
         XCTAssertEqual(last.value as? String, "Example")
@@ -3149,7 +3264,7 @@ final class PhoneBookingTests: XCTestCase {
 
     @MainActor
     private func launchSamplePractice(priced: Bool = false, groupFinances: Bool = false, clientFiles: Bool = false,
-                                      atLargestText: Bool = false,
+                                      atLargestText: Bool = false, refreshOnActivate: Bool = false,
                                       minute: Int? = nil, deviceTimeZoneID: String? = nil, boundaryDate: String? = nil) -> XCUIApplication {
         continueAfterFailure = false
         let app = XCUIApplication()
@@ -3160,6 +3275,7 @@ final class PhoneBookingTests: XCTestCase {
         ]
         if boundaryDate != nil { app.launchArguments.append("--verification-calendar-boundaries") }
         if priced { app.launchArguments.append("--verification-pricing") }
+        if refreshOnActivate { app.launchArguments.append("--verification-refresh-on-activate") }
         if groupFinances { app.launchArguments.append("--verification-group-finances") }
         if clientFiles { app.launchArguments.append("--verification-client-files") }
         if atLargestText {

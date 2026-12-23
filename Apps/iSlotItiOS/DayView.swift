@@ -38,6 +38,7 @@ struct DayView: View {
     @State private var moveBounds = CGRect.zero
     @State private var webLinkAddress: URL?
     @Environment(\.phoneWorkspaceShowsMenu) private var showsWorkspaceMenu
+    @Environment(\.phoneDraftGate) private var draftGate
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.sessionNoteComparisonAccess) private var noteComparisonAccess
     @Environment(\.attendanceMoveTrialAccess) private var attendanceMoveTrialAccess
@@ -1286,7 +1287,7 @@ struct DayView: View {
             guard showsPracticeActions, !hasSyncBinding || access != nil else { return }
         } else if developmentSync && access == nil { return }
         let recovered = try? request.recoveringDraft(in: practice.store)
-        guard access?.isAvailable() != false else { return }
+        guard access?.isAvailable() != false, draftGate?.canBegin(recovered?.request.id) != false else { return }
         note = NoteSheet(request: recovered?.request ?? request, access: access, recoveredText: recovered?.text)
     }
 

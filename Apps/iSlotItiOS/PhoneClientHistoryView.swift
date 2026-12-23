@@ -29,6 +29,7 @@ struct PhoneClientHistoryView: View {
     @Environment(\.dynamicTypeSize) private var textSize
     @Environment(\.phoneClientSyncNow) private var syncNow
     @Environment(\.phoneWorkspaceRevision) private var workspaceRevision
+    @Environment(\.phoneDraftGate) private var draftGate
     @Environment(\.phoneWorkspaceNavigation) private var navigation
     @Environment(\.phoneConnectedHistoryCanWrite) private var connectedCanWrite
     @Environment(\.sessionNoteComparisonAccess) private var noteAccess
@@ -654,6 +655,7 @@ struct PhoneClientHistoryView: View {
             case .note(let note):
                 guard canEditNotes else { return }
                 let recovered = try note.recoveringDraft(in: practice.store)
+                guard draftGate?.canBegin(recovered.request.id) != false else { return }
                 noteEdit = NoteEdit(request: recovered.request, recoveredText: recovered.text, developmentAccess: noteAccess)
             case .delete(let request): deletion = request
             }

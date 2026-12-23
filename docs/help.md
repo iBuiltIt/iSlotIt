@@ -89,6 +89,10 @@ Track pending chapters, wording, and pictures here. For a picture, record
 the edition, chapter, image filename, and state it should show. Remove the
 entry after the revised material is in the generated edition.
 
+- In iPhone [Client History](../manual/ios/client-history.md), explain
+  **Resume** and **Discard → Discard Draft** for an interrupted profile.
+  **Menu** stays available. In [Add a Client and Book a Visit](../manual/ios/add-client-book-visit.md),
+  explain that **Cancel → Discard Changes** lets you start over immediately.
 - iPhone [Overview](../manual/ios/overview.md) should mention **More** (…)
   when **Filter by client** or **Clear client filter** is tucked away,
   as [Day and Calendar](../manual/ios/day-calendar.md) does.

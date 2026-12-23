@@ -1,9 +1,19 @@
 # Project status
 
-Updated 2026-12-21.
+Updated 2026-12-22.
 
 ## Current focus
 
+- The owner accepted the profile draft and **Menu** fixes in
+  **iSlotIt Test** on iPhone 13. TestFlight still has the earlier build.
+  - On the Duo simulator, **Discard Changes** cleared the right draft
+    across a simulated pricing refresh. The same name saved once. Interrupted
+    profiles offer **Resume** and **Discard** while **Menu** stays available.
+    Profile and note recovery and all three shared draft tests passed.
+  - The simulator opened **Menu** after weekly saves with the attention
+    dot and after returning from Settings. A separate diagnostic suppressed
+    the first presentation and the next tap opened **Menu**. The original
+    iPhone 13 failure after saving a Monday noon repeat was not reproduced.
 - The owner accepted the iPhone client and group name fix. Compact layouts
   on iOS 18 and later show a wrapping heading below the toolbar. The name
   and practice-hours UI tests passed on the Duo simulator both folded

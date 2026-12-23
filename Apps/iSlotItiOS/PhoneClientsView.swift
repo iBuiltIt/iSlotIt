@@ -38,6 +38,7 @@ struct PhoneClientsView: View {
 
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.phoneClientSyncNow) private var syncNow
+    @Environment(\.phoneDraftGate) private var draftGate
     @Environment(\.phoneWorkspaceNavigation) private var navigation
     @State private var list = ClientList.active
     @State private var search = ""
@@ -103,7 +104,9 @@ struct PhoneClientsView: View {
             .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search clients")
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
-                    Button("New Client", systemImage: "plus") { showingNewClient = true }
+                    Button("New Client", systemImage: "plus") {
+                        if draftGate?.canBegin(nil) != false { showingNewClient = true }
+                    }
                         .accessibilityIdentifier("new-client")
                         .disabled(profiles == nil)
                 }
@@ -333,6 +336,7 @@ struct PhoneDetailList<Content: View>: View {
 
 private struct PhoneClientDetailView: View {
     @Environment(\.tracksPayments) private var tracksPayments
+    @Environment(\.phoneDraftGate) private var draftGate
     let practice: PhonePractice
     let identity: String?
     let pricing: SessionPricing?
@@ -449,7 +453,9 @@ private struct PhoneClientDetailView: View {
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 if !archived && !profile.client.hasProfileConflict {
-                    Button("Edit Profile") { sheet = .profile }
+                    Button("Edit Profile") {
+                        if draftGate?.canBegin(nil) != false { sheet = .profile }
+                    }
                 }
             }
         }

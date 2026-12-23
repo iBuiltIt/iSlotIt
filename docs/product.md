@@ -169,7 +169,9 @@ data, backend paths, and native conflict reviews for those records.
   A jump from History scrolls to the visit without highlighting the card.
   **Web Links** in a solo visit’s actions uses the client’s saved links.
   **Menu → Clients** always opens the client list. Back and Forward still
-  revisit profiles and History.
+  revisit profiles and History. Each tap on **Menu** can open it, even if
+  a previous request was interrupted while a sheet closed. Check after
+  saving a repeating visit with the red attention dot showing.
 - People keep separate profiles, histories, and personal credit when joining
   or leaving groups. Booked dates keep their roster and display name.
   Group ownership sets the default payer for a new group charge. A saved
@@ -369,8 +371,14 @@ data, backend paths, and native conflict reviews for those records.
   In a connected workspace, check the original account and workspace again
   when opening and saving. Losing access hides the editor and prevents the
   pending edit from being applied under another account or after a restore.
-- On iPhone, resume interrupted profile and visit note drafts in their
-  source workspace after any required Apple Account verification. A note
+- On iPhone, keep one profile draft identity through workspace refreshes.
+  **Cancel → Discard Changes** releases the draft immediately, even when
+  the next client has the same name. After an interruption, offer **Resume**
+  and **Discard** without blocking **Menu**. Confirm before discarding.
+  Resolve an unfinished profile before starting another profile or note,
+  without asking the owner to restart the app.
+- Recover iPhone profile and visit note drafts in their source workspace
+  after any required Apple Account verification. A note
   draft follows the same editable booking to a new time. For an unbooked
   repeat, check the occurrence, time and duration again. Only **Book & Save
   Note** creates the booking and saves the note together. Keep the original
