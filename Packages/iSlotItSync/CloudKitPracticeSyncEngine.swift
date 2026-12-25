@@ -27,6 +27,8 @@ public actor CloudKitPracticeSyncEngine: CKSyncEngineDelegate {
     private var submitted: [CKRecord.ID: PracticeSyncStoredOperation] = [:]
     private var fetch: Fetch?
     private var lastFetch: Date?
+    private var serialization: CKSyncEngine.State.Serialization?
+    private var zoneToken: Data?
     private(set) var status = PracticeSyncEngineStatus.idle
 
     private struct Fetch {
@@ -74,7 +76,9 @@ public actor CloudKitPracticeSyncEngine: CKSyncEngineDelegate {
         guard !closed else { return }
         requiresCompatibleFetch = blocked != nil
         if let blocked { showReplayBlock(blocked) }
-        let serialization = stored.flatMap { PracticeSyncEngineCheckpoint.decode($0, for: binding) }
+        let saved = stored.flatMap { PracticeSyncEngineCheckpoint.decode($0, for: binding) }
+        serialization = saved?.serialization
+        zoneToken = saved?.zoneToken
         let configuration = CKSyncEngine.Configuration(database: database, stateSerialization: serialization, delegate: self)
         let current = CKSyncEngine(configuration)
         engine = current
@@ -89,14 +93,12 @@ public actor CloudKitPracticeSyncEngine: CKSyncEngineDelegate {
         if let engine { try await enqueuePending(on: engine) }
     }
 
-    /// Ask CloudKit for deltas only. A quiet database normally returns no
-    /// zone callbacks, so don't run Sync Now's full replay or send path.
+    /// A scoped SDK fetch can finish without visiting the practice zone.
+    /// Poll it directly without moving the SDK cursor or starting a send.
     func checkForRemoteChanges() async {
         guard let engine, canCheckForRemoteChanges else { return }
         do {
-            try await requireAccount(on: engine)
-            guard canCheckForRemoteChanges else { return }
-            try await fetchBoundChanges(on: engine)
+            try await applyVerifiedTail(on: engine, incremental: true)
         } catch {
             guard self.engine === engine else { return }
             report(error, step: "foreground-fetch")
@@ -136,7 +138,7 @@ public actor CloudKitPracticeSyncEngine: CKSyncEngineDelegate {
             try await fetchBoundChanges(on: engine)
             guard replay.canPersistCheckpoint else { return }
             step = "fetch-tail"
-            if lastFetch == previousFetch { try await applyVerifiedTail(on: engine) }
+            if lastFetch == previousFetch { try await applyVerifiedTail(on: engine, incremental: false) }
             guard replay.canSend, !requiresCompatibleFetch else { return }
             step = "read-outbox"
             try await enqueuePending(on: engine)
@@ -158,20 +160,35 @@ public actor CloudKitPracticeSyncEngine: CKSyncEngineDelegate {
         await cancelCurrentEngine()
     }
 
-    /// A scoped SDK fetch can finish without visiting the data zone. Recover
-    /// through the verified active zone without moving the SDK checkpoint.
-    private func applyVerifiedTail(on engine: CKSyncEngine) async throws {
-        let download = try await PracticeSyncDownloader(transport: transport).download(
-            account: binding.account, expectedPracticeID: binding.practiceID)
-        try await requireActiveHead(on: engine)
-        guard download.binding == binding else { throw PracticeSyncError.headChanged }
-        try await applyOrdinaryOperations(download.laterOperations, on: engine)
+    private func applyVerifiedTail(on engine: CKSyncEngine, incremental: Bool) async throws {
+        let head = try await requireActiveHead(on: engine)
+        if incremental && !canCheckForRemoteChanges { return }
+        let tail = try await PracticeZoneRead.tail(for: binding, since: incremental ? zoneToken : nil) {
+            try await transport.readZone(for: binding, since: $0)
+        }
+        guard try await requireActiveHead(on: engine) == head else { throw PracticeSyncError.headChanged }
+        guard let tail else { throw PracticeSyncError.missingZone }
+        var operations = tail.operations
+        if incremental {
+            try Task.checkCancellation()
+            guard canCheckForRemoteChanges else { return }
+            if !operations.isEmpty, try await store.hasReceivedAll(operations, for: binding) { operations = [] }
+            try requireCurrent(engine)
+            guard canCheckForRemoteChanges else { return }
+        }
+        try await applyOrdinaryOperations(operations, on: engine)
         let blocked = try await store.replayBlockReason(for: binding)
         try requireCurrent(engine)
         if let blocked {
             showReplayBlock(blocked)
-        } else if replay.canPersistCheckpoint {
+        } else if replay.canPersistCheckpoint, cloudLoss == nil {
+            if incremental && requiresCompatibleFetch { return }
             requiresCompatibleFetch = false
+            if zoneToken != tail.token {
+                zoneToken = tail.token
+                try await saveCheckpoint(on: engine)
+            }
+            if incremental && operations.isEmpty { return }
             lastFetch = Date()
             try await showPendingOrCaughtUp(on: engine)
         }
@@ -543,7 +560,8 @@ public actor CloudKitPracticeSyncEngine: CKSyncEngineDelegate {
         else { show(.idle) }
     }
 
-    private func requireActiveHead(on engine: CKSyncEngine, atStep: (String) -> Void = { _ in }) async throws {
+    @discardableResult
+    private func requireActiveHead(on engine: CKSyncEngine, atStep: (String) -> Void = { _ in }) async throws -> PracticeSyncHeadRevision {
         try requireCurrent(engine)
         if let cloudLoss { throw cloudLoss }
         atStep("read-cloud-head")
@@ -553,6 +571,7 @@ public actor CloudKitPracticeSyncEngine: CKSyncEngineDelegate {
         let observation = try await store.observeHead(head, for: binding, verifiedAccount: binding.account)
         try requireCurrent(engine)
         guard observation == .active else { throw SessionError.restoring }
+        guard let head else { throw PracticeSyncError.missingHead }
         atStep("verify-cloud-zone-and-account")
         if mustVerifyZone {
             let zone = try await database.recordZone(for: dataZone)
@@ -561,6 +580,7 @@ public actor CloudKitPracticeSyncEngine: CKSyncEngineDelegate {
         }
         try await requireAccount(on: engine)
         mustVerifyZone = false
+        return head
     }
 
     private func requireAccount(on engine: CKSyncEngine) async throws {
@@ -571,7 +591,13 @@ public actor CloudKitPracticeSyncEngine: CKSyncEngineDelegate {
     private func persist(_ serialization: CKSyncEngine.State.Serialization, on engine: CKSyncEngine) async throws {
         guard replay.canPersistCheckpoint, !requiresCompatibleFetch, cloudLoss == nil else { return }
         try requireCurrent(engine)
-        let checkpoint = try PracticeSyncEngineCheckpoint.encode(serialization, for: binding)
+        self.serialization = serialization
+        try await saveCheckpoint(on: engine)
+    }
+
+    private func saveCheckpoint(on engine: CKSyncEngine) async throws {
+        let checkpoint = try JSONEncoder().encode(PracticeSyncEngineCheckpoint(binding: binding, serialization: serialization,
+                                                                             zoneToken: zoneToken))
         try await store.saveEngineCheckpoint(checkpoint, for: binding)
         try requireCurrent(engine)
     }
@@ -821,18 +847,15 @@ enum PracticeSyncEngineScope {
     }
 }
 
-private struct PracticeSyncEngineCheckpoint: Codable {
-    let format: Int
+struct PracticeSyncEngineCheckpoint: Codable {
+    private(set) var format = 1
     let binding: PracticeSyncBinding
-    let serialization: CKSyncEngine.State.Serialization
+    let serialization: CKSyncEngine.State.Serialization?
+    let zoneToken: Data?
 
-    static func encode(_ serialization: CKSyncEngine.State.Serialization, for binding: PracticeSyncBinding) throws -> Data {
-        try JSONEncoder().encode(Self(format: 1, binding: binding, serialization: serialization))
-    }
-
-    static func decode(_ data: Data, for binding: PracticeSyncBinding) -> CKSyncEngine.State.Serialization? {
+    static func decode(_ data: Data, for binding: PracticeSyncBinding) -> Self? {
         guard let saved = try? JSONDecoder().decode(Self.self, from: data), saved.format == 1, saved.binding == binding
         else { return nil }
-        return saved.serialization
+        return saved
     }
 }

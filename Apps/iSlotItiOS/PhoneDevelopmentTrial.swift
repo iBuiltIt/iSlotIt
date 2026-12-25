@@ -117,12 +117,7 @@ struct PhoneDevelopmentTrial: View {
             if scenePhase == .active, foregroundRequest == nil { await sync.retryWhileNeeded() }
         }
         .task(id: foregroundFetchBinding) {
-            guard let binding = foregroundFetchBinding else { return }
-            while !Task.isCancelled {
-                do { try await Task.sleep(for: .seconds(60), tolerance: .seconds(3)) } catch { return }
-                guard !Task.isCancelled, foregroundFetchBinding == binding else { return }
-                await sync.session.checkForRemoteChanges(for: binding)
-            }
+            await sync.checkWhileActive { foregroundFetchBinding }
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { resumeForeground() }

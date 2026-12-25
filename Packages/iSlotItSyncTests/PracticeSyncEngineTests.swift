@@ -10,6 +10,59 @@ import Testing
                                               userRecordName: "FakeOwner")
     private let practiceID = UUID()
 
+    @Test func directZoneReadVerifiesBootstrapAndContinuesFromTheLastToken() async throws {
+        let local = try binding(number: 1, account: account)
+        let change = entry(.init(id: UUID(), recordType: "visit-v1", payloadJSON: "{}"), for: local)
+        let first = try await PracticeZoneRead.tail(for: local, since: nil) { token in
+            #expect(token == nil)
+            return .init(contents: .init(manifest: .init(binding: local), operations: [change]), token: Data([1]), fullRead: true)
+        }
+        #expect(first?.operations == [change])
+        let next = try await PracticeZoneRead.tail(for: local, since: first?.token) { token in
+            #expect(token == Data([1]))
+            return .init(contents: .init(manifest: nil, operations: []), token: Data([2]), fullRead: false)
+        }
+        #expect(next?.operations == [])
+        #expect(next?.token == Data([2]))
+        let missing = try await PracticeZoneRead.tail(for: local, since: next?.token) { _ in nil }
+        #expect(missing == nil)
+    }
+
+    @Test func expiredZoneTokenRequiresAVerifiedFullReadAndRejectsBaselineChanges() async throws {
+        let local = try binding(number: 1, account: account)
+        let expired = Data([1])
+        let recovered = try await PracticeZoneRead.tail(for: local, since: expired) { token in
+            if token == expired { throw CKError(.changeTokenExpired) }
+            #expect(token == nil)
+            return .init(contents: .init(manifest: .init(binding: local), operations: []), token: Data([2]), fullRead: true)
+        }
+        #expect(recovered?.token == Data([2]))
+        await #expect(throws: PracticeSyncError.invalidBaseline) {
+            try await PracticeZoneRead.tail(for: local, since: expired) { token in
+                if token != nil { throw CKError(.changeTokenExpired) }
+                return .init(contents: .init(manifest: nil, operations: []), token: Data([2]), fullRead: true)
+            }
+        }
+        await #expect(throws: PracticeSyncError.invalidBaseline) {
+            try await PracticeZoneRead.tail(for: local, since: expired) { _ in
+                .init(contents: .init(manifest: .init(binding: local), operations: []), token: Data([2]), fullRead: false)
+            }
+        }
+    }
+
+    @Test func directZoneTokenCannotFollowAnAccountOrGenerationChange() throws {
+        let local = try binding(number: 1, account: account)
+        let next = try binding(number: 2, account: account)
+        let other = PracticeSyncAccount(containerIdentifier: account.containerIdentifier, environment: .development,
+                                        userRecordName: "OtherFakeOwner")
+        let foreign = PracticeSyncBinding(account: other, practiceID: practiceID, generation: local.generation)
+        let saved = PracticeSyncEngineCheckpoint(binding: local, serialization: nil, zoneToken: Data([1]))
+        let bytes = try JSONEncoder().encode(saved)
+        #expect(PracticeSyncEngineCheckpoint.decode(bytes, for: local)?.zoneToken == Data([1]))
+        #expect(PracticeSyncEngineCheckpoint.decode(bytes, for: next) == nil)
+        #expect(PracticeSyncEngineCheckpoint.decode(bytes, for: foreign) == nil)
+    }
+
     @Test func ordinaryBatchCannotCarryAnOldAddressIntoTheReplacementZone() throws {
         let original = try binding(number: 1, account: account)
         let replacement = try binding(number: 2, account: account)
@@ -193,6 +246,9 @@ import Testing
         #expect(try await absencesOnly.pendingOperations(for: accepted).map(\.operation.id) == [absence.id])
         let pending = try await enabled.pendingOperations(for: accepted)
         #expect(pending.map(\.operation.id) == [absence.id, blackout.id])
+        #expect(try await enabled.hasReceivedAll(pending, for: accepted))
+        let collision = entry(.init(id: absence.id, recordType: "other", payloadJSON: "{}"), for: accepted)
+        #expect(try await !enabled.hasReceivedAll([collision], for: accepted))
         try await disabled.acknowledgeOperations(pending, for: accepted)
         #expect(try await enabled.pendingOperations(for: accepted) == pending)
 
@@ -290,12 +346,15 @@ import Testing
         }
         #expect(try author.soloPackageBalances()[client.id]?[package] == sessions - visits.count)
         #expect(try peer.soloPackageBalances()[client.id]?[package] == sessions)
+        #expect(try await !receiver.hasReceivedAll([last], for: binding))
         try await receiver.applyReceivedOperations([last, last], for: binding)
+        #expect(try await receiver.hasReceivedAll([last], for: binding))
         #expect(try peer.soloPackageBalances()[client.id]?[package] == sessions - 1)
         try await sender.acknowledgeOperations([last], for: binding)
         let remaining = receipts.filter { $0 != last }
         #expect(try await sender.pendingOperations(for: binding) == remaining)
         if !remaining.isEmpty {
+            #expect(try await !receiver.hasReceivedAll(receipts, for: binding))
             try await receiver.applyReceivedOperations(receipts, for: binding)
             try await sender.acknowledgeOperations(remaining, for: binding)
         }

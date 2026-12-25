@@ -281,6 +281,20 @@ extension PracticeStore {
         }
     }
 
+    /// The SDK and the direct zone reader can deliver the same batch. Skip
+    /// only exact, uncontested echoes. Otherwise replay the complete batch.
+    package func hasReceivedAll(_ operations: [PracticeSyncStoredOperation], for binding: PracticeSyncBinding) throws -> Bool {
+        try db.read { db in
+            try PracticeBookingSync.requireActiveBinding(binding, in: db)
+            return try operations.allSatisfy { entry in
+                try PracticeBookingSync.requireAddress(entry, for: binding)
+                let id = entry.operation.id
+                return try PracticeBookingSync.variants(for: id, in: db) == [entry]
+                    && !PracticeBookingSync.isQuarantined(id, in: db)
+            }
+        }
+    }
+
     /// Applies a complete ordinary fetch under its accepted binding. A booking
     /// whose client root is missing or quarantined stays in the exact receipt
     /// journal until that dependency is ready. Unsupported streams retain

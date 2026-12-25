@@ -13,6 +13,7 @@ public protocol PracticeSyncEngineStore: Sendable {
 
     /// Return durable outbox entries. Leave quarantined entries out of subsequent sends.
     func pendingOperations(for binding: PracticeSyncBinding) async throws -> [PracticeSyncStoredOperation]
+    func hasReceivedAll(_ operations: [PracticeSyncStoredOperation], for binding: PracticeSyncBinding) async throws -> Bool
     /// Apply all received records transactionally. Repeated delivery is permitted.
     func applyReceivedOperations(_ operations: [PracticeSyncStoredOperation], for binding: PracticeSyncBinding) async throws
     /// Acknowledge submitted envelopes whose exact immutable contents were verified on the server.

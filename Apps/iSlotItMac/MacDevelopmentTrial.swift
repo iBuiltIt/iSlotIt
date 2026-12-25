@@ -76,6 +76,9 @@ struct MacDevelopmentTrial: View {
         .task(id: scenePhase == .active ? sync.retryBinding : nil) {
             if scenePhase == .active { await sync.retryWhileNeeded() }
         }
+        .task(id: foregroundFetchBinding) {
+            await sync.checkWhileActive { foregroundFetchBinding }
+        }
         .onChange(of: sync.access?.account) {
             if sync.access == nil {
                 // Losing a verified workspace needs its own account check,
@@ -494,6 +497,16 @@ struct MacDevelopmentTrial: View {
         cloudChoice = nil
         canCreatePractice = false
         recovery = nil
+    }
+
+    private var foregroundFetchBinding: PracticeSyncBinding? {
+        // The calendar can stay visible beside another app that has focus.
+        guard scenePhase != .background, let workspace = openedWorkspace, practice?.store === workspace.store,
+              !choosing, !needsAccountRecheck, !showingReplacementBackup,
+              restoreReview == nil, confirmingStartOver == nil, !startingOver,
+              sync.access?.canSync == true, !sync.editsPaused,
+              workspace.binding == sync.cachedBinding, workspace.binding == sync.session.binding else { return nil }
+        return workspace.binding
     }
 
     private func checkCloudOnActivation() {

@@ -31,11 +31,9 @@
 - Report local save, CloudKit acknowledgement, successful fetch, and open
   conflicts separately. Acknowledgement says iCloud accepted the edit.
   A receiving device still needs to fetch and apply it.
-- Keep CloudKit's scheduled delivery enabled. While a verified practice
-  is open on the active iPhone, periodically check for missed changes
-  in its control and data zones. Skip busy, offline, pending, recovery
-  and blocked sessions. An empty check must not replay the practice,
-  send changes or advance the verified data-zone fetch time.
+- Keep CloudKit's scheduled delivery enabled alongside the periodic
+  checks on Mac and iPhone. A completed SDK request alone does not
+  establish that CloudKit read the practice zone.
 
 ## Replay and conflict rules
 
@@ -144,6 +142,20 @@ launch. Follow up on sendable changes left after reconnection, including
 attendance released by a booking acknowledgement. Verify missing receipts
 against iCloud before clearing local work. See [status](status.md) for
 device evidence.
+
+With a verified practice open on Mac or active on iPhone, check for missed
+iCloud changes about once a minute alongside CloudKit's automatic delivery.
+On Mac, keep checking when the calendar is visible beside another app.
+Check only the current practice and control zones. Skip busy, offline,
+pending, recovery and blocked sessions. Stop the timer
+when the scene enters the background or the practice binding changes.
+Read changes directly from the practice zone between matching verified
+active heads. Keep the zone token separate from the SDK cursor and bind
+both to the account, practice and generation. Verify the full baseline
+when establishing or replacing an expired token. Advance the token only
+after all pages are accepted locally. A check with no new operations
+does not replay the practice, send changes, refresh the calendar or
+advance the last verified fetch time.
 
 On sign-out or account mismatch, stop sync and lock access. Preserve the
 original binding, local copy, pending work and drafts. Do not create or

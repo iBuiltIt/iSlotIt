@@ -24,7 +24,21 @@ Updated 2026-12-25.
     Choosing a replacement in Day cleared Needs Attention on Back. Both
     visits survived relaunch. The Duo simulator restored one visit from
     the card with the same ID and skipped a blocked return in Day.
-    Physical iPhone gestures remain unchecked. Older builds lack the Away payload.
+  - All 347 sync tests and 38 targeted store tests passed, including
+    token expiry, account isolation, duplicate delivery, shortened ranges,
+    Undo, backup restore, interrupted saves and concurrent returns.
+  - The approved once-a-minute check now reads the practice zone directly
+    on both platforms. On matching signed development builds, two Mac
+    **Skip Again** saves reached the active iPhone 13 in about three seconds
+    each. The Mac's scheduled reads applied the phone's individual returns
+    after 25 and 35 seconds. With automatic data-zone delivery suppressed
+    on iPhone, the scheduled reads applied a skip in about 47 seconds and
+    its return in 12 seconds. Empty and duplicate checks left the Mac's
+    calendar revision and fetch time unchanged.
+  - Both apps stayed active during these round trips without **Sync Now**.
+    Day showed one weekly booking with the original ID and time. The phone
+    used the card's store calls in an isolated test workspace. Physical
+    iPhone gestures remain unchecked. Older builds lack the Away payload.
 
 - The owner accepted the profile draft and **Menu** fixes in
   **iSlotIt Test** on iPhone 13. TestFlight still has the earlier build.
@@ -56,7 +70,6 @@ Updated 2026-12-25.
   Use ™ on the About wordmarks, README heading and Help covers.
   Omit it from the icons, menus, titles and filenames.
 - Both signed review builds launched with GRDB 7.12.1 on Mac and iPhone 13.
-  No new two-device sync check was performed.
 - [Managed builds and tests](building.md#build-storage) reject incompatible
   requirements without rewriting the lockfiles. Both unsigned Release
   builds passed twice with unchanged pins, including Intel and Apple
@@ -116,18 +129,6 @@ Updated 2026-12-25.
   Both showed one of two sessions left and zero pending without
   **Sync Now**, reactivation or relaunch. This disconnect did not
   trigger another account lock.
-- An open, verified iPhone practice now checks its two zones for missed
-  changes about once a minute while idle. CloudKit still schedules
-  automatic delivery. The earlier trace could not distinguish a delayed
-  notification from a delayed fetch. On the signed iPhone 13 with
-  automatic scheduling temporarily disabled, the fallback applied a
-  matching Mac booking 55 seconds after the Mac cleared its outbox.
-  With scheduling enabled, two bookings arrived 13 and 3 seconds after
-  the Mac saves. An empty check left the last verified fetch time and
-  calendar revision unchanged. All 38 focused tests and both unsigned
-  customer Release builds passed, including Apple silicon and Intel on
-  Mac. The interval is a working default. Delivery timing still needs
-  release checks.
 - **Save Pricing** queues changes automatically. The signed Mac saved a
   $84.25 rate in a disposable development iCloud workspace. After automatic
   sync, a fresh Mac copy downloaded that rate and **Sync Now** completed.

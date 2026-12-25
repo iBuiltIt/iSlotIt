@@ -8,6 +8,33 @@ public enum CloudKitPracticeSyncError: Error, Equatable, Sendable {
     case missingResult
 }
 
+struct PracticeZoneRead: Sendable {
+    let contents: PracticeSyncZoneContents
+    let token: Data
+    let fullRead: Bool
+
+    /// Only a verified full read can establish a cursor. Published baseline
+    /// records are immutable for the lifetime of this generation.
+    static func tail(for binding: PracticeSyncBinding, since token: Data?,
+                     read: @Sendable (Data?) async throws -> Self?) async throws -> (operations: [PracticeSyncStoredOperation], token: Data)? {
+        let result: Self?
+        do {
+            result = try await read(token)
+        } catch let error as CKError where token != nil && error.code == .changeTokenExpired {
+            result = try await read(nil)
+        }
+        guard let result else { return nil }
+        let contents = result.contents
+        if result.fullRead {
+            _ = try contents.verifiedBaseline(for: binding)
+        } else {
+            guard contents.manifest == nil, !contents.operations.contains(where: \.isBaseline)
+            else { throw PracticeSyncError.invalidBaseline }
+        }
+        return (contents.operations.filter { !$0.isBaseline }, result.token)
+    }
+}
+
 /// The app supplies its separately provisioned development container. All
 /// requests go to the private database and use a zone owned by the verified user.
 public struct CloudKitPracticeSyncTransport: PracticeSyncRestoreTransport {
@@ -92,13 +119,19 @@ public struct CloudKitPracticeSyncTransport: PracticeSyncRestoreTransport {
     }
 
     public func contents(of binding: PracticeSyncBinding) async throws -> PracticeSyncZoneContents? {
+        try await readZone(for: binding, since: nil)?.contents
+    }
+
+    func readZone(for binding: PracticeSyncBinding, since saved: Data?) async throws -> PracticeZoneRead? {
         let zone = try dataZone(for: binding)
-        var token: CKServerChangeToken?
+        var token = saved.flatMap { try? NSKeyedUnarchiver.unarchivedObject(ofClass: CKServerChangeToken.self, from: $0) }
+        let fullRead = token == nil
         var manifest: PracticeSyncManifest?
         var operations: [PracticeSyncStoredOperation] = []
         var seen: Set<String> = []
 
-        repeat {
+        while true {
+            try Task.checkCancellation()
             try await requireAccount(binding.account)
             let page = try await changes(in: zone, since: token)
             try await requireAccount(binding.account)
@@ -120,12 +153,14 @@ public struct CloudKitPracticeSyncTransport: PracticeSyncRestoreTransport {
                 case .operation(let value): operations.append(value)
                 }
             }
-            if page.moreComing, page.changeToken == token { throw CloudKitPracticeSyncError.missingResult }
-            token = page.moreComing ? page.changeToken : nil
-        } while token != nil
-
-        Self.logger.info("Read \(operations.count, privacy: .public) operations. Manifest present: \(manifest != nil, privacy: .public).")
-        return PracticeSyncZoneContents(manifest: manifest, operations: operations)
+            if !page.moreComing {
+                let contents = PracticeSyncZoneContents(manifest: manifest, operations: operations)
+                let next = try NSKeyedArchiver.archivedData(withRootObject: page.changeToken, requiringSecureCoding: true)
+                return PracticeZoneRead(contents: contents, token: next, fullRead: fullRead)
+            }
+            guard page.changeToken != token else { throw CloudKitPracticeSyncError.missingResult }
+            token = page.changeToken
+        }
     }
 
     public func retire(_ command: PracticeSyncRestoreRetirement) async throws {

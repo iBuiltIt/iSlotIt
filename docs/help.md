@@ -94,6 +94,9 @@ entry after the revised material is in the generated edition.
   visits first when credit is short, and **Not Now** after a purchase.
   From **Review Payment**, the selected visit gets its session first.
   Explain that earlier matching credit counts toward the available total.
+- In Mac [Practice Setup](../manual/mac/practice-setup.md), explain that
+  an active Mac checks for missed iCloud changes about once a minute.
+  Keep **Sync Now** as the way to check immediately.
 - In both [Mac](../manual/mac/client-history.md) and
   [iPhone](../manual/ios/client-history.md) Client History, cover **Mark Away…**,
   inclusive dates, the visit review, **Copy List**, individual returns,

@@ -142,6 +142,10 @@ final class DevelopmentPracticeSyncStore: PracticeSyncEngineStore {
                                                                      includesSessionPricing: includesSessionPricing)
     }
 
+    func hasReceivedAll(_ operations: [PracticeSyncStoredOperation], for binding: PracticeSyncBinding) async throws -> Bool {
+        try currentStore(for: binding).hasReceivedAll(operations, for: binding)
+    }
+
     func applyReceivedOperations(_ operations: [PracticeSyncStoredOperation], for binding: PracticeSyncBinding) async throws {
         // A normal reopen can receive records already published by the opt-in trial.
         try currentStore(for: binding).applyReceivedPracticeSyncOperations(operations, for: binding,

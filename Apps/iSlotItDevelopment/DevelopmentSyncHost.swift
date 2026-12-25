@@ -451,6 +451,17 @@ final class DevelopmentSyncHost {
         return cachedBinding
     }
 
+    /// A foreground view owns the timer. Recheck its workspace after each
+    /// wait so an old timer cannot fetch into a newly opened practice.
+    func checkWhileActive(currentBinding: () -> PracticeSyncBinding?) async {
+        guard let binding = currentBinding() else { return }
+        while !Task.isCancelled {
+            do { try await Task.sleep(for: .seconds(60), tolerance: .seconds(3)) } catch { return }
+            guard !Task.isCancelled, currentBinding() == binding else { return }
+            await session.checkForRemoteChanges(for: binding)
+        }
+    }
+
     /// A booking receipt can release a second change after CloudKit has
     /// finished its send. Keep the backoff across intermediate syncing events.
     func retryWhileNeeded() async {
