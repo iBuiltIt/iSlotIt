@@ -82,8 +82,12 @@ extension PracticeStore {
                      pricingPlanID: planID, session: session, basePurchaseID: base?.id)
     }
 
+    public static func dropInPurchaseID(for operationID: UUID) -> UUID {
+        ScheduleIdentity.version5(namespace: operationID, name: "visit-payment-purchase")
+    }
+
     public func saveDropInPayment(_ choice: VisitDropInPayment.Choice, from review: VisitDropInPayment, id: UUID) throws {
-        let purchaseID = ScheduleIdentity.version5(namespace: id, name: "visit-payment-purchase")
+        let purchaseID = Self.dropInPurchaseID(for: id)
         let (operation, purchase) = try dropInPaymentOperation(choice, from: review, purchaseID: purchaseID)
         try db.write { db in
             let snapshot = try ledgerSnapshot(db)

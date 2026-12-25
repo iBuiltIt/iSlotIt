@@ -87,7 +87,7 @@ struct GroupPackagesView: View {
         .task(id: group?.revisionID ?? memberID) { reloadBalances() }
         .onChange(of: practice.packageBalanceRevision) { reloadBalances() }
         .sheet(item: $request, onDismiss: finishPurchase) { request in
-            GroupPurchaseEditor(practice: practice, account: .personal(memberID), offer: request.offer) {
+            GroupPurchaseEditor(practice: practice, account: .personal(memberID), offer: request.offer) { _ in
                 purchaseRecorded = true
                 reloadBalances()
             }
@@ -464,7 +464,9 @@ struct GroupPurchaseEditor: View {
     let practice: CalendarPractice
     private let target: Target
     private let paymentLine: VisitPaymentLine?
-    private let onSave: () -> Void
+    private var applyFirst: (() -> VisitPurchaseApplication)?
+    private let onSave: (VisitPurchaseApplication?) -> Void
+    @State private var recorded: SavedSessionPurchase?
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
@@ -482,19 +484,21 @@ struct GroupPurchaseEditor: View {
     @State private var error: String?
 
     init(practice: CalendarPractice, account: PackagePurchaseAccount, offer: GroupPurchaseOffer,
-         paymentLine: VisitPaymentLine? = nil, onSave: @escaping () -> Void) {
+         paymentLine: VisitPaymentLine? = nil, applyFirst: (() -> VisitPurchaseApplication)? = nil,
+         onSave: @escaping (VisitPurchaseApplication?) -> Void) {
         self.init(practice: practice, target: .account(account), offer: offer, package: paymentLine?.required,
                   pricingPlanID: paymentLine?.pricingPlanID, paymentLine: paymentLine, onSave: onSave)
+        self.applyFirst = applyFirst
     }
 
     init(practice: CalendarPractice, dropInPayment: VisitDropInPayment, onSave: @escaping () -> Void) {
         self.init(practice: practice, target: .dropIn(dropInPayment), offer: dropInPayment.offer,
-                  package: dropInPayment.required, pricingPlanID: dropInPayment.pricingPlanID, onSave: onSave)
+                  package: dropInPayment.required, pricingPlanID: dropInPayment.pricingPlanID) { _ in onSave() }
     }
 
     init(practice: CalendarPractice, edit: GroupPurchaseEditRequest, onSave: @escaping () -> Void = {}) {
         self.init(practice: practice, target: .edit(edit), offer: nil, package: edit.purchase.package,
-                  pricingPlanID: edit.purchase.planID, onSave: onSave)
+                  pricingPlanID: edit.purchase.planID) { _ in onSave() }
         _sessions = State(initialValue: String(edit.purchase.sessions))
         if let time = try? AppointmentTime(civilDate: edit.purchase.date, minuteOfDay: 720,
                                            zone: practice.store.timeZone, duration: 1) {
@@ -504,7 +508,7 @@ struct GroupPurchaseEditor: View {
 
     private init(practice: CalendarPractice, target: Target, offer: GroupPurchaseOffer?,
                  package: GroupPackage? = nil, pricingPlanID: UUID? = nil, paymentLine: VisitPaymentLine? = nil,
-                 onSave: @escaping () -> Void) {
+                 onSave: @escaping (VisitPurchaseApplication?) -> Void) {
         self.practice = practice
         self.target = target
         self.paymentLine = paymentLine
@@ -709,6 +713,12 @@ struct GroupPurchaseEditor: View {
         .padding(22)
         .frame(width: 460)
         .saveError($error)
+        .interactiveDismissDisabled(recorded != nil)
+        .modifier(OutstandingPaymentPrompt(purchase: recorded, reader: practice.reader, store: practice.store) {
+            practice.refreshPackageBalances()
+            onSave(recorded?.firstPayment)
+            dismiss()
+        })
     }
 
     private func pricingBreakdown(suggestedPrice: Int?) -> some View {
@@ -797,18 +807,17 @@ struct GroupPurchaseEditor: View {
     }
 
     private func save() {
-        guard let quote else { return }
+        guard recorded == nil, let quote else { return }
         do {
             if let purchaseEdit {
                 try practice.revisePackagePurchase(id: purchaseEdit.id, to: quote, ifCurrent: purchaseEdit.version)
-                onSave()
+                onSave(nil)
                 dismiss()
                 return
             }
             if let dropInPayment {
                 try practice.saveDropInPayment(.purchase(quote), from: dropInPayment, id: requestID)
-                onSave()
-                dismiss()
+                recorded = SavedSessionPurchase(id: PracticeStore.dropInPurchaseID(for: requestID), appliedAtPurchase: true)
                 return
             }
             let account: PackagePurchaseAccount
@@ -823,8 +832,7 @@ struct GroupPurchaseEditor: View {
             let result = try practice.recordPackagePurchase(quote, for: account, id: requestID, forVisit: paymentLine)
             switch result {
             case .recorded:
-                onSave()
-                dismiss()
+                recorded = SavedSessionPurchase(id: requestID, firstPayment: applyFirst?())
             case .review(let latest):
                 if latest.pricing.currency != currency {
                     priceInput = nil

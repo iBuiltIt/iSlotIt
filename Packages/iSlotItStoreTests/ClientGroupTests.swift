@@ -4491,3 +4491,135 @@ func savingRepeatingAppointmentBooksItsFirstVisitAtomically(isGroup: Bool) throw
     #expect(try peer.standingSlots() == [saved.slot])
     #expect(try peer.appointments() == [saved.firstVisit])
 }
+
+@Test(arguments: [2, 5])
+func outstandingPaymentsApplyOldestMatchingVisitsOnce(sessions: Int) throws {
+    let practice = GroupPractice()
+    let store = try practice.open()
+    let plan = SessionPricing.Plan(name: "Example", prices: [.init(duration: 60, people: 1, cents: 7500)])
+    try practice.setPricing(in: store, plans: [plan])
+    let client = try store.addClient(name: "Jamie Example")
+    let other = try store.addClient(name: "Sam Example")
+    let package = GroupPackage(duration: 60, people: 1)
+    let account = PackagePurchaseAccount.personal(client.id)
+    let offer = try store.packagePurchaseOffer(for: account)
+    let quote = try #require(offer.quote(package, sessions: sessions, date: "2026-11-26"))
+    let visits = try ["2026-11-24", "2026-11-22", "2026-11-23"].map {
+        try store.book(clientID: client.id, at: practice.time($0))
+    }
+    let longer = try store.book(clientID: client.id, at: practice.time("2026-11-20", duration: 90))
+    let unrelated = try store.book(clientID: other.id, at: practice.time("2026-11-21"))
+    let unmarked = try store.book(clientID: client.id, at: practice.time("2026-11-19"))
+    for visit in visits + [longer, unrelated] {
+        try store.recordAttendance(AttendanceInput(.attended), appointmentID: visit.id)
+    }
+    let id = UUID()
+    try store.recordPackagePurchase(quote, for: account, id: id)
+    let preview = try #require(try store.outstandingPayments(after: id))
+    #expect(preview.unpaid == 3 && preview.applying == min(sessions, 3))
+    #expect(preview.available == sessions)
+    let reopened = try practice.open()
+    #expect(try reopened.soloPackages(clientID: client.id).balances[package] == sessions)
+    #expect(try reopened.outstandingPayments(after: id) == preview)
+    let db = try DatabaseQueue(path: practice.database.path)
+    let count = try db.read { try Int.fetchOne($0, sql: "SELECT COUNT(*) FROM ledger_outbox") ?? 0 }
+    try db.write {
+        try $0.execute(sql: """
+            CREATE TRIGGER interrupt_batch BEFORE INSERT ON ledger_outbox
+            WHEN (SELECT COUNT(*) FROM ledger_outbox) = (\(count) + 1)
+            BEGIN SELECT RAISE(ABORT, 'interrupted settlement'); END
+            """)
+    }
+    #expect(throws: DatabaseError.self) { try store.applyOutstandingPayments(preview) }
+    #expect(try reopened.outstandingPayments(after: id) == preview)
+    try db.write { try $0.execute(sql: "DROP TRIGGER interrupt_batch") }
+    try reopened.applyOutstandingPayments(preview)
+    #expect(throws: AttendanceError.outcomeChanged) { try store.applyOutstandingPayments(preview) }
+    #expect(try store.outstandingPayments(after: id) == nil)
+    #expect(try store.soloPackages(clientID: client.id).balances[package] == sessions - preview.applying)
+    for visit in visits.dropFirst() {
+        #expect(try store.attendanceReview(appointmentID: visit.id).decision?.packagePayment == .prepaid(id))
+    }
+    #expect(try store.attendanceReview(appointmentID: visits[0].id).decision?.packagePayment ==
+            (sessions == 2 ? .needsPayment : .prepaid(id)))
+    #expect(try store.attendanceReview(appointmentID: longer.id).decision?.packagePayment == .needsPayment)
+    #expect(try store.attendanceReview(appointmentID: unrelated.id).decision?.packagePayment == .needsPayment)
+    #expect(try store.attendanceReview(appointmentID: unmarked.id).decision == nil)
+}
+
+@Test func outstandingPaymentsHonorGroupPayerAndRejectStaleReview() throws {
+    let practice = GroupPractice()
+    let store = try practice.open()
+    let plan = SessionPricing.Plan(id: practice.plan.id, name: practice.plan.name, prices: [
+        .init(duration: 90, people: 1, cents: 7500), .init(duration: 90, people: 2, cents: 10000)
+    ])
+    try practice.setPricing(in: store, plans: [plan])
+    let owner = try store.addClient(name: "Jamie Example")
+    let other = try store.addClient(name: "Sam Example")
+    let group = try store.createClientGroup(memberIDs: [owner.id, other.id], defaults: practice.defaults)
+    let visit = try store.book(groupID: group.id, expectedRevisionID: group.revisionID,
+                               at: practice.time("2026-11-21", duration: 90))
+    let session = try store.groupAttendanceSession(for: visit)
+    let attendance = try store.previewGroupAttendance([owner.id, other.id], in: session)
+    _ = try store.saveGroupAttendance(attendance, in: session)
+    func purchase(_ client: Client, people: Int) throws -> UUID {
+        let account = PackagePurchaseAccount.personal(client.id)
+        let offer = try store.packagePurchaseOffer(for: account)
+        let quote = try #require(offer.quote(.init(duration: 90, people: people), sessions: 2, date: "2026-11-26"))
+        let id = UUID()
+        try store.recordPackagePurchase(quote, for: account, id: id)
+        return id
+    }
+    let wrongPayer = try purchase(other, people: 2)
+    let tooSmall = try purchase(owner, people: 1)
+    #expect(try store.outstandingPayments(after: wrongPayer) == nil)
+    #expect(try store.outstandingPayments(after: tooSmall) == nil)
+    let id = try purchase(owner, people: 2)
+    let preview = try #require(try store.outstandingPayments(after: id))
+    #expect(preview.applying == 1)
+    let peer = try practice.open()
+    let current = try peer.groupAttendanceSession(for: visit)
+    _ = try peer.saveGroupAttendance(peer.previewGroupPayerChange(to: other.id, in: current), in: current)
+    #expect(throws: AttendanceError.outcomeChanged) { try store.applyOutstandingPayments(preview) }
+    let updated = try #require(try store.outstandingPayments(after: wrongPayer))
+    try store.applyOutstandingPayments(updated)
+    #expect(try store.groupAttendanceSession(for: visit).review?.decision?.purchaseID == wrongPayer)
+}
+
+@Test func outstandingPaymentsIncludeSeparateDropInsAcrossReceiptsAndRestore() throws {
+    let practice = GroupPractice()
+    let store = try practice.open()
+    let plan = SessionPricing.Plan(name: "Example", prices: [.init(duration: 60, people: 1, cents: 7500)])
+    try practice.setPricing(in: store, plans: [plan])
+    let host = try store.addClient(name: "Jamie Example")
+    let buyer = try store.addClient(name: "Sam Example")
+    let visit = try store.book(clientID: host.id, at: practice.time("2026-11-21"))
+    let session = try store.groupAttendanceSession(for: visit)
+    let attendance = try store.previewGroupAttendance([host.id, buyer.id], additionalOwnSessions: [buyer.id], in: session)
+    _ = try store.saveGroupAttendance(attendance, in: session)
+    let solo = try store.book(clientID: buyer.id, at: practice.time("2026-11-22"))
+    try store.recordAttendance(AttendanceInput(.attended), appointmentID: solo.id)
+    let account = PackagePurchaseAccount.personal(buyer.id)
+    let offer = try store.packagePurchaseOffer(for: account)
+    let package = GroupPackage(duration: 60, people: 1)
+    let first = UUID(), second = UUID()
+    for (id, date) in [(first, "2026-11-23"), (second, "2026-11-24")] {
+        let quote = try #require(offer.quote(package, sessions: 1, date: date))
+        try store.recordPackagePurchase(quote, for: account, id: id)
+    }
+    let preview = try #require(try store.outstandingPayments(after: second))
+    #expect(preview.applying == 2 && preview.available == 2)
+    try store.applyOutstandingPayments(preview)
+    let backup = practice.directory.appending(path: "Settled.json")
+    _ = try store.exportBackup(to: backup)
+    let destination = GroupPractice()
+    let restored = try destination.open()
+    try restored.restoreBackup(restored.previewRestore(from: backup))
+    for copy in [store, restored] {
+        let outcome = try #require(try copy.groupAttendanceSession(for: visit).review?.decision)
+        #expect(outcome.needsPayment)
+        #expect(outcome.attendeePayments[buyer.id] == .prepaid(first))
+        #expect(try copy.attendanceReview(appointmentID: solo.id).decision?.packagePayment == .prepaid(second))
+        #expect(try copy.soloPackages(clientID: buyer.id).balances[package] == 0)
+    }
+}

@@ -37,7 +37,9 @@ struct PhonePaymentPurchaseEditor: View {
     let practice: PhonePractice
     let source: PhonePaymentPurchaseSource
     let onPurchaseEdit: (PhonePurchaseEditReceipt) -> Void
-    let didSave: (String) -> Void
+    let applyFirst: (VisitPaymentLine) -> VisitPurchaseApplication
+    let didSave: (VisitPurchaseApplication?) -> Void
+    @State private var recorded: SavedSessionPurchase?
     let reviewChanged: (String) -> Void
 
     @Environment(\.dismiss) private var dismiss
@@ -66,11 +68,14 @@ struct PhonePaymentPurchaseEditor: View {
     }
 
     init(practice: PhonePractice, source: PhonePaymentPurchaseSource,
-         onPurchaseEdit: @escaping (PhonePurchaseEditReceipt) -> Void, didSave: @escaping (String) -> Void,
+         onPurchaseEdit: @escaping (PhonePurchaseEditReceipt) -> Void,
+         applyFirst: @escaping (VisitPaymentLine) -> VisitPurchaseApplication,
+         didSave: @escaping (VisitPurchaseApplication?) -> Void,
          reviewChanged: @escaping (String) -> Void) {
         self.practice = practice
         self.source = source
         self.onPurchaseEdit = onPurchaseEdit
+        self.applyFirst = applyFirst
         self.didSave = didSave
         self.reviewChanged = reviewChanged
         let offer = source.offer
@@ -189,6 +194,10 @@ struct PhonePaymentPurchaseEditor: View {
             }
         }
         .interactiveDismissDisabled(saving)
+        .modifier(OutstandingPaymentPrompt(purchase: recorded, reader: practice.reader, store: practice.store) {
+            didSave(recorded?.firstPayment)
+            dismiss()
+        })
     }
 
     private var purchaseTerms: some View {
@@ -276,7 +285,7 @@ struct PhonePaymentPurchaseEditor: View {
             switch source {
             case .apply(let payment):
                 try practice.store.saveDropInPayment(.purchase(quote), from: payment, id: operationID)
-                didSave("Purchase recorded and 1 session applied to this visit.")
+                recorded = SavedSessionPurchase(id: PracticeStore.dropInPurchaseID(for: operationID), appliedAtPurchase: true)
             case .record(let line, _):
                 let account: PackagePurchaseAccount
                 if canChooseBuyer, let buyerID, let group = offer.group {
@@ -292,9 +301,8 @@ struct PhonePaymentPurchaseEditor: View {
                 onPurchaseEdit(PhonePurchaseEditReceipt(title: "Purchase", purchaseID: operationID,
                     before: GroupPurchaseVersion(purchase: nil, headIDs: []),
                     after: GroupPurchaseVersion(purchase: quote, headIDs: [operationID])))
-                didSave("Purchase recorded. Review the available credit for this visit.")
+                recorded = SavedSessionPurchase(id: operationID, firstPayment: applyFirst(line))
             }
-            dismiss()
         } catch {
             saving = false
             let message = phonePaymentError(error)

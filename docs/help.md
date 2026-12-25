@@ -89,6 +89,11 @@ Track pending chapters, wording, and pictures here. For a picture, record
 the edition, chapter, image filename, and state it should show. Remove the
 entry after the revised material is in the generated edition.
 
+- In Purchases and Follow Up on [Mac](../manual/mac/purchases.md) and
+  [iPhone](../manual/ios/purchases.md), explain **Apply All**, the oldest
+  visits first when credit is short, and **Not Now** after a purchase.
+  From **Review Payment**, the selected visit gets its session first.
+  Explain that earlier matching credit counts toward the available total.
 - In iPhone [Client History](../manual/ios/client-history.md), explain
   **Resume** and **Discard → Discard Draft** for an interrupted profile.
   **Menu** stays available. In [Add a Client and Book a Visit](../manual/ios/add-client-book-visit.md),

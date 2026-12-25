@@ -60,6 +60,7 @@ struct PhonePurchaseEditor: View {
     @State private var requestID = UUID()
     @State private var updatedPricing = false
     @State private var saving = false
+    @State private var recorded: SavedSessionPurchase?
     @State private var staleReceipt = false
     @State private var confirmingDiscard = false
     @State private var saveError: String?
@@ -210,6 +211,11 @@ struct PhonePurchaseEditor: View {
             }
         }
         .interactiveDismissDisabled(hasChanges || saving)
+        .modifier(OutstandingPaymentPrompt(purchase: recorded, reader: practice.reader, store: practice.store,
+            binding: connectedAccess?.binding, verify: { try connectedAccess?.verify() }) {
+                didSave()
+                dismiss()
+            })
         .task(id: loadAttempt) { await loadOffer() }
         .alert("Discard purchase changes?", isPresented: $confirmingDiscard) {
             Button("Keep Editing", role: .cancel) {}
@@ -419,6 +425,8 @@ struct PhonePurchaseEditor: View {
                 onEdit(PhonePurchaseEditReceipt(title: "Purchase", purchaseID: requestID,
                     before: GroupPurchaseVersion(purchase: nil, headIDs: []),
                     after: GroupPurchaseVersion(purchase: quote, headIDs: [requestID])))
+                recorded = SavedSessionPurchase(id: requestID)
+                return
             case .receipt(let receipt):
                 let written = try practice.store.revisePackagePurchase(id: receipt.id, to: quote,
                     ifCurrent: receipt.version, operationID: requestID)

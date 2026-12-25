@@ -87,10 +87,14 @@ struct PhonePaymentReview: View {
             switch sheet.content {
             case .purchase(let source):
                 PhonePaymentPurchaseEditor(practice: practice, source: source, onPurchaseEdit: onPurchaseEdit,
-                                           didSave: { message in
-                                               if case .record(let line, _) = source { applyPurchasedSession(line) }
-                                               else { changed(message) }
-                                           }, reviewChanged: reload)
+                    applyFirst: applyPurchasedSession, didSave: { outcome in
+                        if outcome == .complete {
+                            didSave()
+                            dismiss()
+                        } else {
+                            changed(outcome?.message ?? "Purchase recorded and 1 session applied to this visit.")
+                        }
+                    }, reviewChanged: reload)
             case .payer(let line):
                 PhonePaymentPayerEditor(practice: practice, line: line, profiles: snapshot?.profiles ?? [],
                                         didSave: changed, reviewChanged: reload)
@@ -204,13 +208,10 @@ struct PhonePaymentReview: View {
         }
     }
 
-    private func applyPurchasedSession(_ line: VisitPaymentLine) {
-        let outcome = VisitPurchaseApplication.finish(line, read: {
+    private func applyPurchasedSession(_ line: VisitPaymentLine) -> VisitPurchaseApplication {
+        VisitPurchaseApplication.finish(line, read: {
             try practice.store.reviewVisitPayment(for: appointment)
         }, apply: { try apply($0, operationID: UUID()) })
-        didSave()
-        if outcome == .complete { dismiss() }
-        else { reload(message: outcome.message) }
     }
 
     private func apply(_ settlement: VisitPaymentLine.Settlement, operationID: UUID) throws {

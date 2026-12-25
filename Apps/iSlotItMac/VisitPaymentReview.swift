@@ -69,8 +69,9 @@ struct VisitPaymentReview: View {
         .task { load() }
         .sheet(item: $purchase, onDismiss: { load(message: notice) }) { request in
             GroupPurchaseEditor(practice: practice, account: request.line.account, offer: request.offer,
-                                paymentLine: request.line) {
-                applyPurchasedSession(for: request.line)
+                                paymentLine: request.line, applyFirst: { applyPurchasedSession(for: request.line) }) { outcome in
+                if outcome == .complete { dismiss() }
+                else { load(message: outcome?.message) }
             }
         }
         .sheet(item: $dropInAction, onDismiss: { load(message: notice) }) { request in
@@ -181,12 +182,10 @@ struct VisitPaymentReview: View {
         loading = false
     }
 
-    private func applyPurchasedSession(for line: VisitPaymentLine) {
-        let outcome = VisitPurchaseApplication.finish(line, read: {
+    private func applyPurchasedSession(for line: VisitPaymentLine) -> VisitPurchaseApplication {
+        VisitPurchaseApplication.finish(line, read: {
             try practice.store.reviewVisitPayment(for: appointment)
         }, apply: apply)
-        if outcome == .complete { dismiss() }
-        else { load(message: outcome.message) }
     }
 
     private func apply(_ settlement: VisitPaymentLine.Settlement) throws {

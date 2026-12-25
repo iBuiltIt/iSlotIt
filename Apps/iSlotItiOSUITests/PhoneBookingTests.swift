@@ -786,6 +786,39 @@ final class PhoneBookingTests: XCTestCase {
     }
 
     @MainActor
+    func testOutstandingPaymentsCanWaitThenApplyAll() {
+        let app = launchSamplePractice(priced: true, minute: 720)
+        let ids = [bookMorningVisit(at: 540, in: app), bookMorningVisit(at: 600, in: app)]
+        for id in ids {
+            let mark = app.buttons["day.attendance.\(id)"]
+            XCTAssertTrue(mark.waitForExistence(timeout: 8), app.debugDescription)
+            mark.tap()
+            XCTAssertTrue(mark.wait(for: \.label, toEqual: "Edit attendance, Attended for Avery Example", timeout: 8))
+        }
+        openExampleProfile(in: app)
+        let buy = element("buy-sessions", in: app)
+        let save = element("save-purchase", in: app)
+        for action in ["Not Now", "Apply All"] {
+            revealPurchaseControl(buy, in: app).tap()
+            XCTAssertTrue(save.wait(for: \.isEnabled, toEqual: true, timeout: 8))
+            save.tap()
+            let alert = app.alerts.firstMatch
+            XCTAssertTrue(alert.buttons[action].waitForExistence(timeout: 8), app.debugDescription)
+            if action == "Not Now" {
+                XCTAssertTrue(alert.buttons["Apply 1"].exists, alert.debugDescription)
+            }
+            alert.buttons[action].tap()
+            XCTAssertTrue(save.waitForNonExistence(timeout: 8))
+        }
+        revealPurchaseControl(element("open-client-history", in: app), in: app, towardStart: true).tap()
+        for id in ids {
+            let row = element("history-visit-\(id)", in: app)
+            XCTAssertTrue(row.waitForExistence(timeout: 8), app.debugDescription)
+            XCTAssertTrue(row.label.contains("Charged 1 session"), row.label)
+        }
+    }
+
+    @MainActor
     func testHistoryShowsRemainingPackagesAfterAttendanceAndCorrection() {
         let app = launchSamplePractice(priced: true)
         buyAveryReceipt(in: app)

@@ -1,8 +1,21 @@
 # Project status
 
-Updated 2026-12-22.
+Updated 2026-12-25.
 
 ## Current focus
+
+- [Settling multiple visits](product.md#attendance-and-payments) after
+  a purchase is ready for owner review on Mac and iPhone. In the Mac
+  verification app, **Apply 2** paid the oldest two of three visits and
+  left only the newest in **Needs Attention**. The Duo simulator kept
+  both visits unpaid with **Not Now**, then **Apply All** used both
+  purchases. History showed one charge per visit. The simulator also
+  settled the selected group visit from **Review Payment**.
+  All 47 focused tests passed, including interrupted saves, duplicate
+  attempts, a payer change, separate drop-in payment and backup restore.
+  Signed **iSlotIt Test** builds with this change launched on Mac and
+  iPhone 13 in the usual test workspace. The prompt and iCloud delivery
+  of these payments still need a signed two-device walkthrough.
 
 - The owner accepted the profile draft and **Menu** fixes in
   **iSlotIt Test** on iPhone 13. TestFlight still has the earlier build.

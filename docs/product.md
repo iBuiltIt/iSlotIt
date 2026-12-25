@@ -276,6 +276,18 @@ data, backend paths, and native conflict reviews for those records.
   paid upgrade, or marking a drop-in as complimentary keeps the smaller
   session. An upgrade records the collected difference without issuing
   credit. Each choice preserves the visit and separate personal debits.
+- After saving a new personal purchase, offer to pay the buyer’s matching
+  **Needs Payment** visits together on Mac and iPhone. Use the available
+  balance for that session length and number of people, including earlier
+  matching credit. Follow the usual session selection rules for each payer.
+  Include separately billed attendees. Leave overages, disputed payments
+  and visits with no attendance for individual review.
+  Show how many visits can be paid and the remaining credit or unpaid count.
+  If short, pay the oldest matching visits first. **Not Now** keeps the
+  purchase. From **Review Payment**, settle the selected visit first and
+  offer the remaining credit only after that succeeds. Recheck the preview
+  on confirmation. A stale review or interrupted batch must leave the
+  receipt and any first payment intact without applying a partial batch.
 - In **Review Payment**, offer **Record Purchase** only if the visit can
   accept payment and no eligible session is ready to apply. Recheck the
   booking, attendance, payer and credit in the purchase transaction.

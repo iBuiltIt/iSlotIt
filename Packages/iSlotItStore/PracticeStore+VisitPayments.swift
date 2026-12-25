@@ -59,8 +59,9 @@ extension PracticeStore {
         try db.read { try reviewVisitPayment(for: appointment, snapshot: ledgerSnapshot($0), in: $0) }
     }
 
-    func reviewVisitPayment(for appointment: Appointment, snapshot: LedgerSnapshot, in db: Database) throws -> [VisitPaymentLine] {
-        let bookings = try bookingStates(in: db)
+    func reviewVisitPayment(for appointment: Appointment, snapshot: LedgerSnapshot, bookings existing: [BookingState]? = nil,
+                            in db: Database) throws -> [VisitPaymentLine] {
+        let bookings = try existing ?? bookingStates(in: db)
         guard let booking = bookings.first(where: { $0.id == appointment.id }),
               booking.canEdit, booking.overlappingBookingIDs.isEmpty
         else { throw AttendanceError.appointmentNotEligible }
