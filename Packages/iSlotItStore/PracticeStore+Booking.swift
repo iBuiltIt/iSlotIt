@@ -120,11 +120,11 @@ public struct BookingMovePreview: Equatable, Sendable {
 }
 
 extension PracticeStore {
-    public func bookRepeatingAppointment(clientID: UUID, startingAt time: AppointmentTime,
+    public func bookRepeatingAppointment(clientID: UUID, startingAt time: AppointmentTime, duringTimeAway: Bool = false,
                                          recurrence: StandingRecurrence = .weekly, id: UUID = UUID(),
                                          capture: ((StandingEditReceipt) -> Void)? = nil)
         throws -> (slot: StandingSlot, firstVisit: Appointment) {
-        try bookRepeatingAppointment(startingAt: time, capture: capture) { db in
+        try bookRepeatingAppointment(startingAt: time, duringTimeAway: duringTimeAway, capture: capture) { db in
             let client = try Self.client(withID: clientID, in: db)
             return StandingSlot(id: id, client: client, firstTime: time, recurrence: recurrence)
         }
@@ -140,7 +140,8 @@ extension PracticeStore {
         }
     }
 
-    private func bookRepeatingAppointment(startingAt time: AppointmentTime, capture: ((StandingEditReceipt) -> Void)?,
+    private func bookRepeatingAppointment(startingAt time: AppointmentTime, duringTimeAway: Bool = false,
+                                          capture: ((StandingEditReceipt) -> Void)?,
                                           makeSlot: (Database) throws -> StandingSlot)
         throws -> (slot: StandingSlot, firstVisit: Appointment) {
         guard time.zone == timeZone else { throw ScheduleError.invalidTime }
@@ -158,7 +159,15 @@ extension PracticeStore {
             }
             let before = try standingEditBefore(seriesID: slot.id, bookings: [first.id], capture: capture, in: db)
             try insertStandingSlot(slot, in: db)
-            let booked = try commit(first, requireSelectedTime: true, in: db)
+            let booked: Appointment
+            if slot.group == nil, duringTimeAway {
+                booked = Appointment(id: first.id, client: slot.client, time: time)
+                try validateDestination(booked, in: db)
+                try appendBooking(booked, kind: .create, occurrence: first, in: db)
+            } else {
+                if slot.group == nil { try requireAwayAgreement(slot.client.id, at: time, in: db) }
+                booked = try commit(first, requireSelectedTime: true, in: db)
+            }
             try captureStandingEdit(seriesID: slot.id, effects: [slot.id], before: before, capture: capture, in: db)
             return (slot, booked)
         }
@@ -253,7 +262,9 @@ extension PracticeStore {
             let validation = try bookingValidation(in: db)
             return try days.flatMap { day in
                 try validation.slots.compactMap { slot in
-                    guard let visit = slot.visit(on: day), validation.states[visit.id] == nil else { return nil }
+                    guard let visit = slot.visit(on: day), validation.states[visit.id] == nil,
+                          !validation.absences.contains(where: { $0.soloExceptions != nil && $0.includes(visit) })
+                    else { return nil }
                     return try standingBookingPreview(visit, using: validation, in: db)
                 }
             }
@@ -1009,6 +1020,7 @@ extension PracticeStore {
         let blocks: [TrainerBlock]
         let disputedProfiles: Set<UUID>
         let availability: [UUID: [Int: WeeklyAvailability]]
+        let away: [UUID: AwayPeriod]
         let absences: [ClientAbsence]
         let schedule: StandingSchedule
         let overlappingVisit: (AppointmentTime, UUID) -> StandingVisit?
@@ -1020,7 +1032,7 @@ extension PracticeStore {
         let states = try bookings ?? bookingStates(in: db)
         let blocks = try TrainerBlockRecords.active(in: db, zone: timeZone)
         let records = try ClientScheduleRecords(in: db, zone: timeZone)
-        let absences = records.absences.values.map(\.absence)
+        let absences = records.scheduleAbsences
         let schedule = StandingSchedule(slots: slots, bookings: [], trainerBlocks: blocks,
                                         bookingStates: states)
         let standing = try PracticeStandingCommandProjection(zone: timeZone, in: db)
@@ -1033,7 +1045,7 @@ extension PracticeStore {
             competingStandingSlots: standing.suppressedEffects,
             blocks: blocks,
             disputedProfiles: try Set(UUID.fetchAll(db, sql: "SELECT client_id FROM client_profile_dispute")),
-            availability: records.availability, absences: absences, schedule: schedule,
+            availability: records.availability, away: records.away, absences: absences, schedule: schedule,
             overlappingVisit: schedule.overlapLookup(during: absences)
         )
     }
@@ -1117,7 +1129,7 @@ extension PracticeStore {
         }
     }
 
-    private func validateDestination(_ appointment: Appointment, overridingAvailability: Bool = false,
+    func validateDestination(_ appointment: Appointment, overridingAvailability: Bool = false,
                                      using validation: BookingValidation, added: [Appointment] = [],
                                      replacing: Set<UUID> = [], in db: Database) throws {
         let time = appointment.time
@@ -1145,7 +1157,7 @@ extension PracticeStore {
             throw ScheduleError.overlap(client: try storedConflict.group?.name ?? Self.client(withID: storedConflict.clientID, in: db).name)
         }
         guard !validation.absences.contains(where: { absence in
-            appointment.participantIDs.contains { absence.overlaps(clientID: $0, time: time) }
+            absence.soloExceptions == nil && appointment.participantIDs.contains { absence.overlaps(clientID: $0, time: time) }
         }) else {
             throw ScheduleError.outsideClientAvailability
         }

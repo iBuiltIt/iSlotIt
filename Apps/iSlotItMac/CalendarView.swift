@@ -211,7 +211,7 @@ struct CalendarView: View {
     let openVisit: (UUID, Date) -> Void
     @State private var dayPreviewFailed = false
     @State private var previewAttempt = 0
-    @State private var dayPreviews: (query: DayQuery, visits: [StandingBookingPreview])?
+    @State private var dayPreviews: (query: DayQuery, visits: [StandingBookingPreview], returns: [AwayReturn])?
     @State private var draft: BookingDraft?
     @State private var error: String?
     @State private var weekRemoval: (summary: String, save: () throws -> Void)?
@@ -611,12 +611,14 @@ struct CalendarView: View {
 
     private func loadDayPreviews(_ query: DayQuery) async {
         do {
-            let previews = try await practice.reader.read { try $0.previewStandingBookings(intersectingDay: query.day) }
+            let (previews, returns) = try await practice.reader.read { store in
+                try (store.previewStandingBookings(intersectingDay: query.day), store.awayReturns(on: query.day))
+            }
             guard !Task.isCancelled else { return }
-            dayPreviews = (query, previews)
+            dayPreviews = (query, previews, returns)
         } catch {
             guard !Task.isCancelled else { return }
-            dayPreviews = (query, [])
+            dayPreviews = (query, [], [])
             dayPreviewFailed = true
         }
     }
@@ -633,7 +635,8 @@ struct CalendarView: View {
         let addAppointment: ((Int) -> Void)? = practice.activeClients.isEmpty ? nil : { startMinute in
             draft = .new(day: day, startMinute: startMinute)
         }
-        return DayTimeline(practice: practice, day: interval, calendar: practice.calendar, hours: practice.hours, jump: $dayJump,
+        return DayTimeline(practice: practice, day: interval, returns: dayPreviews?.returns ?? [],
+                           calendar: practice.calendar, hours: practice.hours, jump: $dayJump,
                            appointments: appointments, confirmedIDs: practice.confirmedBookingIDs,
                            repeatingBookingIDs: practice.repeatingBookingIDs,
                            attendance: practice.visitAttendance, sharedAttendanceIDs: practice.sharedAttendanceIDs,
@@ -1066,6 +1069,7 @@ private struct DayTimeline: View {
     @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColor
     let practice: CalendarPractice
     let day: DateInterval
+    let returns: [AwayReturn]
     let calendar: Calendar
     let hours: PracticeHours
     @Binding var jump: DayTimelineJump?
@@ -1201,6 +1205,12 @@ private struct DayTimeline: View {
         let birthdays = birthdayPlacement()
         return ScrollView {
             VStack(alignment: .leading, spacing: 18) {
+                let pending = returns.filter { includedClientIDs.isEmpty || includedClientIDs.contains($0.client.id) }
+                if !pending.isEmpty {
+                    AwayDayReturns(store: practice.store, rows: pending, record: practice.recordAway) {
+                        practice.refreshAfterSessionBookingEdit()
+                    }
+                }
                 if !unplaced.isEmpty {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("Needs a new time").font(.headline)
@@ -2420,6 +2430,7 @@ struct BookingEditor: View {
     var didSave: (Date) -> Void
     @Environment(\.dismiss) private var dismiss
     @State private var error: String?
+    @State private var confirmAway = false
     @State private var startTimeText = ""
     @State private var formattedStartTime: String?
     @State private var startTimeError: String?
@@ -2600,6 +2611,8 @@ struct BookingEditor: View {
                     }
                     do {
                         try save()
+                    } catch AwayError.confirm {
+                        confirmAway = true
                     } catch {
                         if draft.standingMove != nil {
                             self.error = bookedVisitMoveMessage(error)
@@ -2642,6 +2655,14 @@ struct BookingEditor: View {
             } else {
                 focusExactTime = true
             }
+        }
+        .alert("Book during time away?", isPresented: $confirmAway) {
+            Button("Cancel", role: .cancel) {}
+            Button("Book This Visit") {
+                do { try save(duringTimeAway: true) } catch { self.error = saveMessage(error) }
+            }
+        } message: {
+            Text("This client is away. Only this visit will be added during that time.")
         }
         .saveError($error)
     }
@@ -2822,7 +2843,7 @@ struct BookingEditor: View {
         draft.duration = practice.appointmentDuration(for: participant, weekly: draft.isStanding)
     }
 
-    private func save() throws {
+    private func save(duringTimeAway: Bool = false) throws {
         let savedDate: Date
         if let selection = draft.standingMove {
             savedDate = try practice.saveStandingMove(selection, draft: draft)
@@ -2851,9 +2872,9 @@ struct BookingEditor: View {
             }
             savedDate = try practice.saveMove(preview)
         } else if draft.isStanding {
-            savedDate = try practice.saveRepeatingAppointment(draft).time.start
+            savedDate = try practice.saveRepeatingAppointment(draft, duringTimeAway: duringTimeAway).time.start
         } else {
-            savedDate = try practice.save(draft).time.start
+            savedDate = try practice.save(draft, duringTimeAway: duringTimeAway).time.start
         }
         didSave(savedDate)
         dismiss()

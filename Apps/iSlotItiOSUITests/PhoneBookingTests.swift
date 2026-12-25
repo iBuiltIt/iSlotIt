@@ -2,6 +2,61 @@ import XCTest
 
 final class PhoneBookingTests: XCTestCase {
     @MainActor
+    func testMarkAwayAndRestoreFromCard() {
+        let app = launchSamplePractice(minute: 480)
+        let visitID = bookMorningVisit(at: 540, in: app)
+        openExampleProfile(in: app)
+        for action in ["away.new", "away.review", "away.save", "away.restore", "away.save"] {
+            let button = element(action, in: app)
+            XCTAssertTrue(button.wait(for: \.isHittable, toEqual: true, timeout: 10), app.debugDescription)
+            button.tap()
+        }
+        XCTAssertTrue(labelled("Restored", in: app).waitForExistence(timeout: 8), app.debugDescription)
+        element("open-client-history", in: app).tap()
+        let filter = element("session-log-filter", in: app)
+        XCTAssertTrue(filter.waitForExistence(timeout: 8))
+        filter.tap()
+        labelled("Scheduled", in: app).tap()
+        XCTAssertTrue(element("history-visit-\(visitID)", in: app).waitForExistence(timeout: 8), app.debugDescription)
+    }
+
+    @MainActor
+    func testAwayConflictRemainsUnscheduledUntilSkippedInDay() {
+        let app = launchSamplePractice(minute: 480)
+        let visitID = bookMorningVisit(at: 540, in: app)
+        openExampleProfile(in: app)
+        func tap(_ id: String) {
+            let button = element(id, in: app)
+            XCTAssertTrue(button.wait(for: \.isHittable, toEqual: true, timeout: 10), app.debugDescription)
+            button.tap()
+        }
+        tap("away.new")
+        tap("away.review")
+        tap("away.save")
+        XCTAssertTrue(element("away.restore", in: app).waitForExistence(timeout: 8))
+        openWorkspacePage("Calendar", in: app)
+        tap("day.open.540")
+        chooseClient("Robin Example", in: app)
+        tap("booking.save")
+        XCTAssertTrue(visits(in: app).firstMatch.waitForExistence(timeout: 8))
+        openExampleProfile(in: app)
+        let disclosure = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "Away ·")).firstMatch
+        XCTAssertTrue(disclosure.waitForExistence(timeout: 8), app.debugDescription)
+        if !element("away.all", in: app).isHittable { disclosure.tap() }
+        tap("away.all")
+        XCTAssertTrue(labelled("Booked by Robin Example", in: app).waitForExistence(timeout: 8), app.debugDescription)
+        tap("away.save")
+        tap("open-client-history")
+        tap("history-visit-\(visitID)")
+        XCTAssertTrue(element("away.choose", in: app).waitForExistence(timeout: 8), app.debugDescription)
+        XCTAssertFalse(element("day.visit.\(visitID)", in: app).exists)
+        tap("away.decline")
+        tap("away.save")
+        XCTAssertTrue(element("away.choose", in: app).waitForNonExistence(timeout: 8))
+        XCTAssertTrue(visits(in: app).firstMatch.label.contains("Robin Example"))
+    }
+
+    @MainActor
     func testClockGapAppearsInAllPeriodsAndCanBeSkippedAndUndone() {
         let app = launchSamplePractice(boundaryDate: "2026-03-08")
         let gap = app.descendants(matching: .any).matching(NSPredicate(

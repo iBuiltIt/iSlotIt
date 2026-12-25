@@ -94,6 +94,16 @@ entry after the revised material is in the generated edition.
   visits first when credit is short, and **Not Now** after a purchase.
   From **Review Payment**, the selected visit gets its session first.
   Explain that earlier matching credit counts toward the available total.
+- In both [Mac](../manual/mac/client-history.md) and
+  [iPhone](../manual/ios/client-history.md) Client History, cover **Mark Away…**,
+  inclusive dates, the visit review, **Copy List**, individual returns,
+  **Skip Again…**, **Edit Dates…** and **Restore All…**. Show a skipped
+  repeat, a locked booking and a return needing a new time. In both Day
+  and Calendar and Follow Up chapters, show **Choose Time…**, **Skip…** and
+  Back to **Needs Attention**. Explain the exception prompt in Add a Client
+  and Book a Visit and the planned absence in Groups.
+- In Mac Client History, refresh `mac-clients-needs-attention.png` with
+  **Mark Away…** between Sessions and Group, keeping the attention marks.
 - In iPhone [Client History](../manual/ios/client-history.md), explain
   **Resume** and **Discard → Discard Draft** for an interrupted profile.
   **Menu** stays available. In [Add a Client and Book a Visit](../manual/ios/add-client-book-visit.md),
@@ -104,4 +114,4 @@ entry after the revised material is in the generated edition.
 - In iPhone [Client History](../manual/ios/client-history.md), replace
   `ios-client-profile-navigation.png` with a folded Duo profile showing
   the client’s full name below **Menu** and **Edit Profile**, with
-  **Back** and **Forward** at the bottom.
+  **Mark Away…** below History and **Back** and **Forward** at the bottom.

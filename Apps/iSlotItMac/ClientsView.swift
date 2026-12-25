@@ -163,6 +163,7 @@ struct ClientsView: View {
     let profileDraft: (UUID) -> Binding<ClientProfileDraft?>
     let openPurchaseHistory: (UUID) -> Void
     let openSessions: (UUID) -> Void
+    let openAwayDay: (UUID, Date) -> Void
     let openGroup: (UUID) -> Void
     let openPastGroup: (UUID) -> Void
     @Environment(\.pricingSettingsRevision) private var pricingSettingsRevision
@@ -272,7 +273,7 @@ struct ClientsView: View {
                                   identity: listedClientDetails[client.id], pricing: pricing, groupEdits: groupEdits,
                                   canEditUsingShortcut: matchingClients.contains { $0.id == client.id },
                                   draft: profileDraft(client.id), openPurchaseHistory: { openPurchaseHistory(client.id) },
-                                  openSessions: openSessions, openGroup: openGroup,
+                                  openSessions: openSessions, openAwayDay: openAwayDay, openGroup: openGroup,
                                   openPastGroup: openPastGroup,
                                   didChangeArchive: { archived in
                                       if archived {
@@ -657,6 +658,7 @@ private struct ClientProfileView: View {
     @Binding var draft: ClientProfileDraft?
     let openPurchaseHistory: () -> Void
     let openSessions: (UUID) -> Void
+    let openAwayDay: (UUID, Date) -> Void
     let openGroup: (UUID) -> Void
     let openPastGroup: (UUID) -> Void
     let didChangeArchive: (Bool) -> Void
@@ -746,6 +748,14 @@ private struct ClientProfileView: View {
                                   openPurchaseHistory: openPurchaseHistory,
                                   openSessionLog: { openSessions(client.id) })
                 Divider()
+                if !archived && !hasConflict && draft == nil {
+                    ClientAwayView(store: practice.store, reader: practice.reader, client: client,
+                                   openDay: openAwayDay, revision: practice.visitPlanningRevision, record: practice.recordAway) {
+                        practice.refreshAfterSessionBookingEdit()
+                    }
+                        .id(client.id)
+                    Divider()
+                }
                 if draft == nil || groupEdits.destinationID == client.id || groups.contains(where: { $0.id == groupEdits.destinationID }) {
                     ForEach(groups) { group in
                         groupSection(group)

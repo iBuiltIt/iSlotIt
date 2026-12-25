@@ -11,6 +11,7 @@ final class PhoneScheduleHistory {
     }
 
     private enum Resource: Hashable {
+        case away(UUID)
         case booking(UUID)
         case series(UUID)
         case profile(UUID)
@@ -22,6 +23,7 @@ final class PhoneScheduleHistory {
     }
 
     private enum Version: Equatable {
+        case away(AwayEditState)
         case booking(BookingEditSnapshot)
         case series(StandingEditState)
         case profile(ClientProfileSnapshot)
@@ -35,6 +37,7 @@ final class PhoneScheduleHistory {
     private typealias Versions = [Resource: Version]
 
     private enum Reversal {
+        case away(UUID)
         case booking
         case series(StandingEditReceipt)
         case profile(PhoneProfileEditReceipt)
@@ -58,6 +61,11 @@ final class PhoneScheduleHistory {
 
     var undoTitle: String? { undoEntries.last?.title }
     var redoTitle: String? { redoEntries.last?.title }
+
+    func record(_ receipt: AwayEditReceipt) {
+        record("Time Away", resource: .away(receipt.clientID), before: .away(receipt.before),
+               after: .away(receipt.after), reversal: .away(receipt.clientID))
+    }
 
     func record(_ receipt: BookingEditReceipt, title: String) {
         record(Entry(title: title, before: Self.versions(receipt.before), after: Self.versions(receipt.after), reversal: .booking))
@@ -190,6 +198,12 @@ final class PhoneScheduleHistory {
     private func reverse(_ reversal: Reversal, to destination: Versions, from expected: Versions,
                          in store: PracticeStore) throws -> Versions {
         switch reversal {
+        case .away(let id):
+            let resource = Resource.away(id)
+            guard case .away(let target)? = destination[resource], case .away(let current)? = expected[resource] else {
+                throw SavedBookingEditError.changed
+            }
+            return [resource: .away(try store.restoreAwayEdit(target, ifCurrent: current))]
         case .booking:
             return try Self.versions(store.restoreBookingEdit(Self.bookings(destination), ifCurrent: Self.bookings(expected)))
         case .series(let receipt):

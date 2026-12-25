@@ -4,6 +4,7 @@ import iSlotItDomain
 
 struct ClientScheduleRecords {
     enum Change: Codable, Equatable {
+        case away(AwayPeriod)
         case addAbsence(firstDate: String, lastDate: String)
         case addPartialDayAbsence(civilDate: String, localMinutes: Range<Int>)
         case withdrawAbsence(UUID)
@@ -15,6 +16,9 @@ struct ClientScheduleRecords {
         let change: Change
     }
 
+    private(set) var away: [UUID: AwayPeriod] = [:]
+    private(set) var mergedHeads: [UUID: [UUID]] = [:]
+    private(set) var scheduleAbsences: [ClientAbsence] = []
     private(set) var absences: [UUID: ClientAbsenceRecord] = [:]
     private(set) var availability: [UUID: [Int: WeeklyAvailability]] = [:]
 
@@ -33,6 +37,7 @@ struct ClientScheduleRecords {
     }
 
     init(in db: Database, zone: TimeZone) throws {
+        var superseded = Set<UUID>()
         let decoder = JSONDecoder()
         let rows = try Row.fetchCursor(db, sql: "SELECT id, client_id, payload FROM client_schedule_op ORDER BY sequence")
         while let row = try rows.next() {
@@ -40,6 +45,11 @@ struct ClientScheduleRecords {
             let clientID: UUID = row["client_id"]
             let change = try decoder.decode(Change.self, from: row["payload"])
             switch change {
+            case .away(let period):
+                guard period.clientID == clientID, period.id == id else { throw AwayError.changed }
+                try period.validate(in: zone)
+                superseded.formUnion(period.parents)
+                away[id] = period
             case .addAbsence(let firstDate, let lastDate):
                 absences[id] = try ClientAbsenceRecord(
                     id: id, clientID: clientID, firstDate: firstDate, lastDate: lastDate, zone: zone
@@ -53,6 +63,21 @@ struct ClientScheduleRecords {
             case .setAvailability:
                 break
             }
+        }
+        let tips = away.values.filter { !superseded.contains($0.id) }
+        for (parent, siblings) in Dictionary(grouping: tips, by: \.previous) where siblings.count > 1 {
+            guard let parent, let combined = away[parent]?.merging(siblings) else { continue }
+            let others = siblings.map(\.id).filter { $0 != combined.id }.sorted { $0.uuidString < $1.uuidString }
+            mergedHeads[combined.id] = others
+            superseded.formUnion(others)
+            away[combined.id] = combined
+        }
+        for id in superseded { away.removeValue(forKey: id) }
+        scheduleAbsences = absences.values.map(\.absence)
+        for period in away.values where !period.ended {
+            let exceptions = Set(period.visits.filter { $0.status == .restored }.map(\.id))
+            scheduleAbsences.append(ClientAbsence(clientID: period.clientID, interval: try period.interval(in: zone),
+                                                  soloExceptions: exceptions))
         }
         let weekly = try PracticeWeeklyScheduleSyncHistory(in: db, includesHours: false)
         for subject in weekly.subjects {

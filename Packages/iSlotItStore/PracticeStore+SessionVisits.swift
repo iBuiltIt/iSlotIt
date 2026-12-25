@@ -25,6 +25,7 @@ public struct SessionVisit: Identifiable, Equatable, Sendable {
 
     public let id: UUID
     public let source: Source
+    public let awayStatus: AwayVisit.Status?
     public let time: AppointmentTime
     public let groupName: String?
     public let attendedDropIns: Int
@@ -56,7 +57,7 @@ public struct SessionVisit: Identifiable, Equatable, Sendable {
         return attention.filter { issue in
             switch issue.kind {
             case .needsAttendance: time.end <= date
-            case .needsNewTime: time.end > date
+            case .needsNewTime: awayStatus == .needsTime || time.end > date
             default: true
             }
         }
@@ -205,6 +206,16 @@ extension PracticeStore {
         }
         let blocks = validation.blocks
         let absences = validation.absences
+        var awayStatuses: [UUID: AwayVisit.Status] = [:]
+        for period in validation.away.values {
+            for item in period.visits where item.sharedVisit == nil {
+                if period.ended && item.status == .declined { continue }
+                if let effect = item.effect, let state = validation.states[item.id],
+                   state.phase == .cancelled, state.headIDs.contains(effect) {
+                    awayStatuses[item.id] = item.status
+                }
+            }
+        }
         let repeatingBookings = Self.repeatingBookingIDs(for: bookings, slots: validation.slots, at: cutoff)
         let savedAttention = try SessionAttentionRecords.current(in: db, calendar: sessionCalendar)
         let notes = clientID != nil && visitID == nil ? try currentSessionNotes(in: db) : [:]
@@ -261,9 +272,11 @@ extension PracticeStore {
             var sharedIssues: [SessionAttention.Kind] = []
             if let booking, booking.phase == .conflict || !booking.overlappingBookingIDs.isEmpty {
                 sharedIssues.append(.bookingConflict)
+            } else if awayStatuses[id] == .needsTime {
+                sharedIssues.append(.needsNewTime)
             } else if (blocked && blackouts.isEmpty) || (booking?.canEdit == true && time.end > cutoff &&
                       (regularIDs.contains { people[$0]?.isActive(on: time.civilDate) == false } ||
-                       absences.contains { absence in regularIDs.contains { absence.overlaps(clientID: $0, time: time) } })) {
+                       absences.contains { absence in absence.soloExceptions == nil && regularIDs.contains { absence.overlaps(clientID: $0, time: time) } })) {
                 sharedIssues.append(.needsNewTime)
             }
             if (!hasOutcome && disputed) || (showsBilling && disputedProfile) ||
@@ -334,7 +347,7 @@ extension PracticeStore {
                 let expected = allowExpectedCharge ? expectedSessionCharges(for: person, payer: expectedPayer,
                     duration: time.duration, planned: plannedIDs, guests: plannedGuests,
                     dropIns: dropIns, noCharge: ledger.noChargeClientIDs) : []
-                let row = SessionVisit(id: id, source: source, time: reportedTime,
+                let row = SessionVisit(id: id, source: source, awayStatus: awayStatuses[id], time: reportedTime,
                     groupName: sharedOutcome.flatMap { $0.soloHostID == nil ? $0.roster.name : nil } ?? groupName,
                     attendedDropIns: sharedOutcome.map { decision?.attendedDropInCount(in: $0.roster) ?? 0 } ?? 0,
                     isRepeating: repeating, isParticipant: isParticipant,

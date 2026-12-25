@@ -55,6 +55,15 @@
   intervals, including the interval the cancelling device saw. Independent
   one-offs remain distinct even when they overlap. Reject new saves into
   known holds. Preserve already saved overlapping bookings for review.
+- A client **Away** revision uses the dated absence stream's `awayV1`
+  payload, parent revision IDs and dated visit references. Save the
+  period, booking exceptions, attendee plan changes and pending operations
+  in one local transaction. Stage a received period until its parents
+  and referenced changes arrive. Combine concurrent changes to different
+  visits in the same range and retain both parents on the next edit.
+  Preserve competing changes. Replaying a receipt must not duplicate
+  the visit. Preserve the period through backup and restore. Check with
+  matching builds before using this feature in a shared practice.
 - A standing occurrence with no valid start can be skipped using the
   booking operation `skipMissingTime`. Its existing time fields carry
   the occurrence date, practice zone, noon and the series duration.

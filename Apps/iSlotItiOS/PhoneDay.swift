@@ -4,6 +4,7 @@ import iSlotItStore
 
 struct PhoneDay: Sendable {
     let date: Date
+    let returns: [AwayReturn]
     let clients: [Client]
     let groups: [ClientGroup]
     let groupOwners: [UUID: UUID]
@@ -112,7 +113,7 @@ struct PhoneDay: Sendable {
             let links = profile.details.references.filter { $0.target != .desktopFile }
             return links.isEmpty ? nil : (profile.client.id, links)
         })
-        return Self(date: day.start, clients: clients, groups: groups, groupOwners: groupOwners,
+        return Self(date: day.start, returns: try store.awayReturns(on: day.start), clients: clients, groups: groups, groupOwners: groupOwners,
                     attendanceUnavailable: attendanceUnavailable, plansUnavailable: includesVisitDetails && details?.plans == nil,
                     clientWebLinks: clientWebLinks, entries: entries,
                     pausedBookingIDs: pausedBookingIDs, repeatingBookingIDs: standing.repeatingBookingIDs,

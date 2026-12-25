@@ -627,8 +627,8 @@ struct WorkspaceView: View {
                            searchRequest: clientSearchRequest, groupEdits: groupEdits,
                            selectClient: { open(.clients($0)) }, profileDraft: draft(for:),
                            openPurchaseHistory: { open(.personalPurchaseHistory($0)) },
-                           openSessions: openSessions, openGroup: { open(.group($0)) },
-                           openPastGroup: { open(.pastGroup($0)) })
+                           openSessions: openSessions, openAwayDay: { open(.calendarVisit($0, $1)) },
+                           openGroup: { open(.group($0)) }, openPastGroup: { open(.pastGroup($0)) })
     }
 
     private func openSessions(_ clientID: UUID) {
@@ -1374,6 +1374,15 @@ final class CalendarPractice {
         redoEdits.removeAll { !resources.isDisjoint(with: $0.before.keys) }
     }
 
+    func recordAway(_ receipt: AwayEditReceipt) {
+        registerSessionEdit("Time Away", resource: .away(receipt.clientID), before: receipt.before,
+                            after: receipt.after) { practice, desired, expected in
+            let restored = try practice.store.restoreAwayEdit(desired, ifCurrent: expected)
+            practice.refreshAfterSessionBookingEdit()
+            return restored
+        }
+    }
+
     func recordBookingEdit(_ title: String) -> (BookingEditReceipt) -> Void {
         { receipt in
             self.registerSessionEdit(title, before: Self.bookingVersions(receipt.before),
@@ -1605,7 +1614,7 @@ final class CalendarPractice {
             }
     }
 
-    func saveRepeatingAppointment(_ draft: BookingDraft) throws -> Appointment {
+    func saveRepeatingAppointment(_ draft: BookingDraft, duringTimeAway: Bool = false) throws -> Appointment {
         let time = try appointmentTime(for: draft)
         let saved: (slot: StandingSlot, firstVisit: Appointment)
         switch draft.participant {
@@ -1614,7 +1623,7 @@ final class CalendarPractice {
                                                         startingAt: time, recurrence: draft.recurrence, id: draft.id,
                                                         capture: recordStandingEdit("Add Repeating Appointment"))
         case .client(let client):
-            saved = try store.bookRepeatingAppointment(clientID: client.id, startingAt: time, recurrence: draft.recurrence,
+            saved = try store.bookRepeatingAppointment(clientID: client.id, startingAt: time, duringTimeAway: duringTimeAway, recurrence: draft.recurrence,
                                                         id: draft.id, capture: recordStandingEdit("Add Repeating Appointment"))
         case nil:
             throw ScheduleError.clientUnavailable
@@ -1962,12 +1971,12 @@ final class CalendarPractice {
         }
     }
 
-    func save(_ draft: BookingDraft) throws -> Appointment {
+    func save(_ draft: BookingDraft, duringTimeAway: Bool = false) throws -> Appointment {
         let time = try appointmentTime(for: draft)
         let appointment: Appointment
         switch draft.participant {
         case .client(let client):
-            appointment = try store.book(clientID: client.id, at: time, recording: recordBookingEdit("Book Appointment"))
+            appointment = try store.book(clientID: client.id, at: time, duringTimeAway: duringTimeAway, recording: recordBookingEdit("Book Appointment"))
         case .group(let group):
             appointment = try store.book(groupID: group.id, expectedRevisionID: group.revisionID, at: time, id: draft.id,
                                          recording: recordBookingEdit("Book Appointment"))
@@ -2026,7 +2035,7 @@ final class CalendarPractice {
 }
 
 enum SessionUndoResource: Hashable {
-    case profile(UUID), booking(UUID), standing(UUID), group(UUID), attendees(UUID), purchase(UUID), pricing
+    case away(UUID), profile(UUID), booking(UUID), standing(UUID), group(UUID), attendees(UUID), purchase(UUID), pricing
 }
 
 struct SessionUndoValue: Equatable {

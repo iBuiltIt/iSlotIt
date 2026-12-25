@@ -5,7 +5,7 @@ struct PracticeClientAbsenceSyncWire {
     static let recordType = "client-dated-absence-v1"
 
     private struct Payload: Codable {
-        enum Kind: String, Codable { case wholeDays, partOfDay, withdraw }
+        enum Kind: String, Codable { case wholeDays, partOfDay, withdraw, awayV1 }
 
         let clientID: UUID
         let kind: Kind
@@ -14,6 +14,7 @@ struct PracticeClientAbsenceSyncWire {
         var civilDate: String? = nil
         var startMinute: Int? = nil
         var endMinute: Int? = nil
+        var period: AwayPeriod? = nil
         var absenceID: UUID? = nil
     }
 
@@ -34,6 +35,8 @@ struct PracticeClientAbsenceSyncWire {
     func entry(id: UUID, binding: PracticeSyncBinding) throws -> PracticeSyncStoredOperation {
         let payload: Payload
         switch change {
+        case .away(let period):
+            payload = .init(clientID: clientID, kind: .awayV1, period: period)
         case .addAbsence(let firstDate, let lastDate):
             payload = .init(clientID: clientID, kind: .wholeDays, firstDate: firstDate, lastDate: lastDate)
         case .addPartialDayAbsence(let date, let minutes):
@@ -58,6 +61,10 @@ struct PracticeClientAbsenceSyncWire {
         else { throw PracticeSyncImportError.unsupportedPayload }
         let change: ClientScheduleRecords.Change
         switch payload.kind {
+        case .awayV1:
+            guard let period = payload.period, period.id == operation.id, period.clientID == payload.clientID,
+                  (try? period.validate(in: zone)) != nil else { throw PracticeSyncImportError.unsupportedPayload }
+            change = .away(period)
         case .wholeDays:
             guard let first = payload.firstDate, let last = payload.lastDate,
                   (try? ClientAbsenceRecord(id: operation.id, clientID: payload.clientID, firstDate: first, lastDate: last, zone: zone)) != nil

@@ -455,6 +455,12 @@ struct DayView: View {
                     Button("Try Again") { reload += 1 }
                 }
             } else if let day = currentDay {
+                let returns = day.returns.filter { visibleClientIDs.isEmpty || visibleClientIDs.contains($0.client.id) }
+                if showsPracticeActions && !returns.isEmpty {
+                    AwayDayReturns(store: practice.store, rows: returns,
+                                   record: { scheduleHistory?.record($0) }, didSave: didEdit)
+                        .disabled(!writesEnabled)
+                }
                 let entries = displayedEntries(day)
                 let birthdays = birthdayPlacement(for: day, entries: entries)
                 if day.attendanceUnavailable || day.plansUnavailable {

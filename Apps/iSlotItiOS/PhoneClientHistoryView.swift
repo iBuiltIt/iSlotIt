@@ -741,7 +741,7 @@ struct PhoneClientHistoryView: View {
 
     private func restoreOffer(_ visit: SessionVisit) -> RestoreOffer? {
         guard loadedRequest == request, !loadFailed,
-              case .booking(let booking) = visit.source, booking.phase == .cancelled else { return nil }
+              visit.awayStatus == nil, case .booking(let booking) = visit.source, booking.phase == .cancelled else { return nil }
         if booking.canRestoreStandingProposal, let skip = restorableSkip(booking) {
             return .visit(skip, booking.headIDs)
         }
@@ -837,6 +837,10 @@ struct PhoneClientHistoryView: View {
         if !visit.blackouts.isEmpty { labels.append("Paused by blackout") }
         if visit.outcome == .noShow {
             labels.append("No-show")
+        } else if visit.awayStatus == .skipped {
+            labels.append("Away")
+        } else if visit.awayStatus == .needsTime {
+            labels.append("Unscheduled")
         } else if visit.wasRemoved {
             if case .booking(let booking) = visit.source, booking.canRestoreStandingProposal {
                 labels.append("Skipped")

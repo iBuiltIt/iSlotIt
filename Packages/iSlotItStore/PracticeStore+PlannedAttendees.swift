@@ -561,3 +561,17 @@ extension PracticeStore {
                                  arguments: [slotID]) ?? slotID
     }
 }
+
+extension PracticeStore {
+    func setAway(_ away: Bool, clientID: UUID, plan: PlannedAttendeesReview, in db: Database) throws -> UUID {
+        let id = UUID()
+        let person = PlannedAttendeeID.client(clientID)
+        guard plan.attendeeIDs.contains(person) else { throw AwayError.changed }
+        var desired = plan.storedAway
+        if away { desired.insert(person) } else { desired.remove(person) }
+        try PlannedAttendeeRecords.append(id: id, visitID: plan.id, after: plan.revisionID, away: desired,
+                                          dropIns: plan.oneTimeDropIns, removed: plan.removedRecurring, in: db)
+        try PracticePlannedAttendeeSync.setTarget(.init(plan.target, bookingHeads: plan.bookingHeads), for: id, in: db)
+        return id
+    }
+}

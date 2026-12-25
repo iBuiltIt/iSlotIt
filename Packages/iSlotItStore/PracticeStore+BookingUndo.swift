@@ -9,7 +9,7 @@ public enum SavedBookingEditError: Error, Equatable {
 
 public struct BookingEditSnapshot: Equatable, Sendable {
     fileprivate let revisionIDs: Set<UUID>
-    fileprivate let state: BookingState?
+    let state: BookingState?
 }
 
 public struct BookingEditReceipt: Sendable {

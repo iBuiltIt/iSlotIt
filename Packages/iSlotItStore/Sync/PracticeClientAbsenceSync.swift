@@ -121,15 +121,47 @@ enum PracticeClientAbsenceSync {
               AND NOT EXISTS(SELECT 1 FROM client_schedule_op WHERE id = received.op_id)
             ORDER BY op_id
             """, arguments: [PracticeClientAbsenceSyncWire.recordType])
+        var holidays: [(id: UUID, wire: PracticeClientAbsenceSyncWire)] = []
         var withdrawals: [(id: UUID, wire: PracticeClientAbsenceSyncWire)] = []
         for row in rows {
             let entry = try decodeEnvelope(row, for: binding)
             let wire = try PracticeClientAbsenceSyncWire.decode(entry, zone: zone)
-            if wire.targetID != nil {
+            if case .away = wire.change {
+                holidays.append((entry.operation.id, wire))
+            } else if wire.targetID != nil {
                 withdrawals.append((entry.operation.id, wire))
             } else if try clientIsReady(wire.clientID, forSend: false, in: db) {
                 try ClientScheduleRecords.insert(wire.change, clientID: wire.clientID, id: entry.operation.id, in: db)
             }
+        }
+        // An Away edit references ordinary booking and attendee revisions. The
+        // receipt can arrive first, including before a parent in the same fetch.
+        while !holidays.isEmpty {
+            let count = holidays.count
+            for (id, wire) in holidays {
+                guard case .away(let period) = wire.change,
+                      try clientIsReady(wire.clientID, forSend: false, in: db) else { continue }
+                guard try period.parents.allSatisfy({ previous in
+                    guard let parent = try ClientScheduleRecords.storedOperation(previous, in: db),
+                          try !PracticeBookingSync.isQuarantined(previous, in: db) else { return false }
+                    guard parent.clientID == wire.clientID, case .away = parent.change
+                    else { throw PracticeSyncImportError.unsupportedPayload }
+                    return true
+                }) else { continue }
+                guard try period.visits.allSatisfy({ item in
+                    guard let effect = item.effect else { return true }
+                    guard try !PracticeBookingSync.isQuarantined(effect, in: db) else { return false }
+                    if item.sharedVisit != nil {
+                        return try UUID.fetchOne(db, sql: "SELECT visit_id FROM planned_attendees_revision WHERE id = ?",
+                                                  arguments: [effect]) == item.id
+                    }
+                    return try UUID.fetchOne(db, sql: "SELECT appointment_id FROM appointment_op WHERE id = ? AND client_id = ?",
+                                              arguments: [effect, wire.clientID]) == item.id
+                }) else { continue }
+                try ClientScheduleRecords.insert(wire.change, clientID: wire.clientID, id: id, in: db)
+                holidays.removeAll { $0.id == id }
+            }
+            if count == holidays.count { break }
         }
         for (id, wire) in withdrawals {
             guard try targetIsReady(wire, forSend: false, zone: zone, in: db),

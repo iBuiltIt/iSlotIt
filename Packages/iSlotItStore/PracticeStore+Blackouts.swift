@@ -194,7 +194,7 @@ extension PracticeStore {
         let bookings = try blackoutBookings(blocks: [block], in: db)
         let schedule = StandingSchedule(slots: try standingSlots(in: db), bookings: [], trainerBlocks: [block],
                                         bookingStates: try bookingStates(in: db))
-        let absences = try ClientScheduleRecords(in: db, zone: timeZone).absences.values.map(\.absence)
+        let absences = try ClientScheduleRecords(in: db, zone: timeZone).scheduleAbsences
         let proposals = sessionProjectionDates(asOf: cutoff).flatMap { day in
             schedule.visitsNeedingNewTime(on: day, during: absences).filter {
                 guard let time = $0.time, time.end > cutoff else { return false }

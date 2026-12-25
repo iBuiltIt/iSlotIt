@@ -5,6 +5,56 @@ import iSlotItDomain
 import Testing
 
 @Suite struct PracticeClientAbsenceSyncTests {
+    @Test func concurrentIndividualAwayReturnsSurviveTheNextEdit() throws {
+        let fixture = try Fixture()
+        let left = try fixture.peer()
+        let right = try fixture.peer()
+        let clientID = fixture.client.id
+        func pending(_ store: PracticeStore) throws -> [PracticeSyncStoredOperation] {
+            try store.pendingBookingSyncOperations(for: fixture.binding) +
+                store.pendingClientAbsenceSyncOperations(for: fixture.binding)
+        }
+        let original = try left.saveAway(left.previewAway(for: clientID, change: .dates(first: "2026-03-07", last: "2026-03-21")))
+        try right.applyReceivedPracticeSyncOperations(pending(left), for: fixture.binding)
+        let first = try #require(original.visits.first)
+        let last = try #require(original.visits.last)
+        try left.saveAway(left.previewAway(for: clientID, replacing: original, change: .restore(first.id)))
+        try right.saveAway(right.previewAway(for: clientID, replacing: original, change: .restore(last.id)))
+        let a = try pending(left)
+        let b = try pending(right)
+        try left.applyReceivedPracticeSyncOperations(b, for: fixture.binding)
+        try right.applyReceivedPracticeSyncOperations(a.reversed(), for: fixture.binding)
+        let merged = try #require(try left.awayPeriods(for: clientID).first)
+        #expect(try right.awayPeriods(for: clientID) == [merged])
+        #expect(merged.visits.map(\.status) == [.restored, .skipped, .restored])
+        let done = try left.saveAway(left.previewAway(for: clientID, replacing: merged, change: .restoreAll))
+        try right.applyReceivedPracticeSyncOperations(pending(left).reversed(), for: fixture.binding)
+        #expect(try right.awayPeriods(for: clientID) == [done])
+        #expect(try right.bookingStates().isEmpty)
+    }
+
+    @Test func awayWaitsForEffectsAndReplaysOnceAcrossDevices() throws {
+        let fixture = try Fixture()
+        let author = try fixture.peer()
+        let receiver = try fixture.peer()
+        let id = fixture.client.id
+        let away = try author.saveAway(author.previewAway(for: id, change: .dates(first: "2026-03-07", last: "2026-03-21")))
+        #expect(away.visits.count == 3)
+        let first = try #require(away.visits.first)
+        let edited = try author.saveAway(author.previewAway(for: id, replacing: away, change: .restore(first.id)))
+        let periods = try author.pendingClientAbsenceSyncOperations(for: fixture.binding)
+        let bookings = try author.pendingBookingSyncOperations(for: fixture.binding)
+        #expect(periods.count == 2)
+        #expect(bookings.count == 4)
+        try receiver.applyReceivedPracticeSyncOperations(periods.reversed(), for: fixture.binding)
+        #expect(try receiver.awayPeriods(for: id).isEmpty)
+        try receiver.applyReceivedPracticeSyncOperations(bookings.reversed(), for: fixture.binding)
+        try receiver.applyReceivedPracticeSyncOperations(bookings + periods, for: fixture.binding)
+        #expect(try receiver.awayPeriods(for: id) == [edited])
+        #expect(try receiver.bookingStates() == author.bookingStates())
+        #expect(try receiver.pendingClientAbsenceSyncOperations(for: fixture.binding).isEmpty)
+    }
+
     @Test func editsAndExactIntentsRollBackTogetherAndOnlyTheMatchingAcknowledgmentClears() throws {
         let fixture = try Fixture()
         let store = try fixture.peer()

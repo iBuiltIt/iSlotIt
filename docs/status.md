@@ -17,6 +17,15 @@ Updated 2026-12-25.
   iPhone 13 in the usual test workspace. The prompt and iCloud delivery
   of these payments still need a signed two-device walkthrough.
 
+- [Away Stage 1](product.md#client-time-away) is ready for owner review on
+  Mac and iPhone. Blocked returns stay unscheduled. Suggested times and
+  dragging unscheduled visits remain outside the approved work.
+  - In a local Mac workspace, another client took the released time.
+    Choosing a replacement in Day cleared Needs Attention on Back. Both
+    visits survived relaunch. The Duo simulator restored one visit from
+    the card with the same ID and skipped a blocked return in Day.
+    Physical iPhone gestures remain unchecked. Older builds lack the Away payload.
+
 - The owner accepted the profile draft and **Menu** fixes in
   **iSlotIt Test** on iPhone 13. TestFlight still has the earlier build.
   - On the Duo simulator, **Discard Changes** cleared the right draft

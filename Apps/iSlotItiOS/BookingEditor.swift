@@ -19,6 +19,7 @@ struct BookingEditor: View {
     @State private var recurrence: StandingRecurrence?
     @State private var requestID = UUID()
     @State private var saveError: String?
+    @State private var confirmAway = false
     @State private var saving = false
     @State private var saved = false
     @FocusState private var durationFocused: Bool
@@ -121,12 +122,18 @@ struct BookingEditor: View {
                         .accessibilityIdentifier("booking.cancel")
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save", action: save)
+                    Button("Save") { save() }
                         .keyboardShortcut(.defaultAction)
                         .disabled(!writesEnabled() || subject == nil || saving || saved)
                         .accessibilityIdentifier("booking.save")
                 }
             }
+        }
+        .alert("Book during time away?", isPresented: $confirmAway) {
+            Button("Cancel", role: .cancel) {}
+            Button("Book This Visit") { save(duringTimeAway: true) }
+        } message: {
+            Text("This client is away. Only this visit will be added during that time.")
         }
         .onChange(of: date) {
             switch subject {
@@ -187,7 +194,7 @@ struct BookingEditor: View {
         return Int(digits.map(String.init).joined())
     }
 
-    private func save() {
+    private func save(duringTimeAway: Bool = false) {
         guard writesEnabled(), !saving, !saved, let subject else { return }
         saving = true
         defer { saving = false }
@@ -200,10 +207,10 @@ struct BookingEditor: View {
             switch subject {
             case .client(let id):
                 if let recurrence {
-                    booking = try practice.store.bookRepeatingAppointment(clientID: id, startingAt: time,
+                    booking = try practice.store.bookRepeatingAppointment(clientID: id, startingAt: time, duringTimeAway: duringTimeAway,
                         recurrence: recurrence, id: requestID, capture: recordingStanding).firstVisit
                 } else {
-                    booking = try practice.store.book(clientID: id, at: time, recording: recording)
+                    booking = try practice.store.book(clientID: id, at: time, duringTimeAway: duringTimeAway, recording: recording)
                 }
             case .group(let id):
                 guard let group = activeGroups.first(where: { $0.id == id }) else { throw ClientGroupError.groupChanged }
@@ -218,6 +225,8 @@ struct BookingEditor: View {
             saved = true
             onSave(booking)
             dismiss()
+        } catch AwayError.confirm {
+            confirmAway = true
         } catch {
             saveError = message(for: error)
             errorFocused = true

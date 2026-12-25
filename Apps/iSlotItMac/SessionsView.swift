@@ -653,6 +653,10 @@ struct SessionsView: View {
         }
         if row.outcome == .noShow {
             labels.append("No-show")
+        } else if row.awayStatus == .skipped {
+            labels.append("Away")
+        } else if row.awayStatus == .needsTime {
+            labels.append("Unscheduled")
         } else if row.wasRemoved {
             if case .booking(let booking) = row.source, booking.canRestoreStandingProposal { labels.append("Skipped") }
             else { labels.append("Cancelled") }
@@ -733,7 +737,7 @@ struct SessionsView: View {
         if canChange, let appointment, attendeeConflict {
             Button("Review Attendee Plan Conflict…") { conflictReview = .attendees(.booking(appointment)) }
         }
-        if booking.phase == .cancelled {
+        if booking.phase == .cancelled && row.awayStatus == nil {
             restoreActions(for: booking, row: row)
         } else if canChange, let appointment {
             scheduleActions(for: appointment, booking: booking, row: row, attendeeConflict: attendeeConflict, asOf: now)

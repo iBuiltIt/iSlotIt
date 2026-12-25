@@ -72,7 +72,7 @@ extension PracticeStore {
                 return SessionNoteVisit(id: state.id, time: time, clientID: state.clientID, groupID: state.group?.id)
             }
             let schedule = try standingSchedule(slots: standingSlots(in: db), states: states, in: db)
-            let absences = try ClientScheduleRecords(in: db, zone: timeZone).absences.values.map(\.absence)
+            let absences = try ClientScheduleRecords(in: db, zone: timeZone).scheduleAbsences
             let targets = bookings.filter { bookedIDs.contains($0.id) } + proposals.compactMap { visit in
                 schedule.includesSessionNoteTarget(visit, during: absences) ? SessionNoteVisit(visit) : nil
             }

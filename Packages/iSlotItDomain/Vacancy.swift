@@ -4,13 +4,21 @@ public struct ClientAbsence: Equatable, Sendable {
     public let clientID: UUID
     public let interval: Range<Date>
 
-    public init(clientID: UUID, interval: Range<Date>) {
+    // A holiday releases solo occurrences. A shared visit keeps its time.
+    package let soloExceptions: Set<UUID>?
+
+    public init(clientID: UUID, interval: Range<Date>, soloExceptions: Set<UUID>? = nil) {
+        self.soloExceptions = soloExceptions
         self.clientID = clientID
         self.interval = interval
     }
 
     public func includes(_ visit: StandingVisit) -> Bool {
         guard let time = visit.time else { return false }
+        if let soloExceptions {
+            return visit.slot.group == nil && !soloExceptions.contains(visit.id)
+                && overlaps(clientID: visit.slot.client.id, time: time)
+        }
         return visit.slot.participantIDs.contains { overlaps(clientID: $0, time: time) }
     }
 

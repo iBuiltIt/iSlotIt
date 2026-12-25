@@ -122,12 +122,39 @@ data, backend paths, and native conflict reviews for those records.
   Preserve fixed slots and confirmed visits. Recheck eligibility and occupancy
   on acceptance, and apply a selected batch atomically.
 - Whole-day absences have inclusive dates. Timed exceptions have an
-  exclusive end. Client absences suppress affected proposals and flag dated
-  visits without freeing their booked time. A practice blackout pauses a
+  exclusive end. An availability-only absence suppresses affected proposals
+  and flags dated bookings for review. A practice blackout pauses a
   whole overlapping visit, even a confirmed one-off. Paused visits keep
   their locks and holds and create neither expected charges nor attendance
   reminders. Removing the last overlapping block resumes eligible visits
   and preserves explicit moves, skips, cancellations, and recorded outcomes.
+
+### Client time away
+
+- On a client card, **Mark Away…** previews a range of inclusive calendar
+  days. Review the entire range, including one-time, repeating, moved and
+  locked visits. Use the scheduled interval, including overnight overlap.
+  Do not change visits already started, recorded or independently removed.
+  Save the reviewed changes together. Reject a stale review.
+- Free the client's solo times without attendance, reminders, expected
+  charges or changes to the series. For visits with another host or a
+  group, mark this person away in the dated attendee plan. Keep the
+  appointment and other people's plans. A new solo repeat observes the
+  holiday. Confirm before booking a new visit for that client during it.
+- Show the dates and skipped visits together on the card. **Copy List**
+  copies dates, times and lengths without other clients' names. **Restore**
+  exempts one visit. **Skip Again…** puts it back on the list. **Edit Dates…**
+  reviews the changes, including visits that can return when the period
+  gets shorter. **Restore All…** ends the period and reviews the remaining
+  upcoming visits. To change overlapping dates, edit the existing period.
+- Restore an unchanged repeat as a proposal and a booked visit under its
+  original ID, with its original lock at the agreed time. Recheck occupancy
+  including standing visits before restoring. Leave a blocked return
+  unscheduled, without reserving a time or moving another client. Show it
+  on the card, in **History → Needs Attention**, and above the Day schedule.
+  **Choose Time…** preserves the duration and checks the chosen destination.
+  **Skip…** dismisses the return. Until then, keep it in Needs Attention
+  even after the original time passes. Back from Day shows the updated list.
 
 ## Clients, groups, and references
 

@@ -4492,6 +4492,23 @@ func savingRepeatingAppointmentBooksItsFirstVisitAtomically(isGroup: Bool) throw
     #expect(try peer.appointments() == [saved.firstVisit])
 }
 
+@Test func clientAwayKeepsTheGroupVisitAndOtherMembersPlans() throws {
+    let fixture = GroupPractice()
+    let store = try fixture.open()
+    try fixture.setPricing(in: store)
+    let first = try store.addClient(name: "Sam Example")
+    let second = try store.addClient(name: "Robin Example")
+    let group = try store.createClientGroup(memberIDs: [first.id, second.id], defaults: fixture.defaults)
+    let visit = try store.book(groupID: group.id, expectedRevisionID: group.revisionID, at: fixture.time("2026-12-01"))
+    let original = try store.reviewPlannedAttendees(for: .booking(visit))
+    _ = try store.savePlannedAttendees([.client(second.id)], review: original, id: UUID())
+    let away = try store.saveAway(store.previewAway(for: first.id, change: .dates(first: "2026-12-01", last: "2026-12-02")))
+    #expect(try store.appointments() == [visit])
+    #expect(try store.reviewPlannedAttendees(for: .booking(visit)).away == [.client(first.id), .client(second.id)])
+    try store.saveAway(store.previewAway(for: first.id, replacing: away, change: .restoreAll))
+    #expect(try store.reviewPlannedAttendees(for: .booking(visit)).away == [.client(second.id)])
+}
+
 @Test(arguments: [2, 5])
 func outstandingPaymentsApplyOldestMatchingVisitsOnce(sessions: Int) throws {
     let practice = GroupPractice()

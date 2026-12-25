@@ -804,7 +804,7 @@ public final class PracticeStore {
             let states = try bookingStates(in: db)
             let schedule = try standingSchedule(slots: slots, states: states, in: db)
             let records = try ClientScheduleRecords(in: db, zone: timeZone)
-            let visits = schedule.calendarVisits(on: days, during: records.absences.values.map(\.absence))
+            let visits = schedule.calendarVisits(on: days, during: records.scheduleAbsences)
             return StandingCalendar(unblocked: visits.unblocked, blocked: visits.blocked,
                                     trainerBlocks: schedule.trainerBlocks, bookingStates: states,
                                     repeatingBookingIDs: Self.repeatingBookingIDs(for: states, slots: slots, at: now()))
@@ -815,7 +815,7 @@ public final class PracticeStore {
         try db.read { db in
             let schedule = try standingSchedule(slots: standingSlots(in: db), in: db)
             let records = try ClientScheduleRecords(in: db, zone: timeZone)
-            return read(schedule, records.absences.values.map(\.absence))
+            return read(schedule, records.scheduleAbsences)
         }
     }
 
@@ -894,7 +894,7 @@ public final class PracticeStore {
         let records = try ClientScheduleRecords(in: db, zone: timeZone)
         let clientID = slots.first { $0.id == movingSlotID }?.client.id
         let availability = clientID.flatMap { records.availability[$0] } ?? [:]
-        let absences = records.absences.values.map(\.absence)
+        let absences = records.scheduleAbsences
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = timeZone
         return { schedule, day, now in
@@ -905,11 +905,12 @@ public final class PracticeStore {
     }
 
     @discardableResult
-    public func book(clientID: UUID, at time: AppointmentTime,
+    public func book(clientID: UUID, at time: AppointmentTime, duringTimeAway: Bool = false,
                      overridingAvailability: Bool = false, recording: ((BookingEditReceipt) -> Void)? = nil) throws -> Appointment {
         let id = UUID()
         return try writeBookingEdit([id], recording: recording) { db in
             let client = try Self.client(withID: clientID, in: db)
+            if !duringTimeAway { try requireAwayAgreement(clientID, at: time, in: db) }
             return try createDatedBooking(Appointment(id: id, client: client, time: time),
                                           overridingAvailability: overridingAvailability, in: db)
         }

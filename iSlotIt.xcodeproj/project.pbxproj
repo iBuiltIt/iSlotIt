@@ -45,8 +45,10 @@
 		DD0000000000000000000B90 /* PaymentTrackingSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000B90 /* PaymentTrackingSettings.swift */; };
 		DD0000000000000000000B11 /* PracticeHoursSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000B10 /* PracticeHoursSettings.swift */; };
 		DD0000000000000000000BF0 /* ClientFilterControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000BF0 /* ClientFilterControls.swift */; };
+		DD0000000000000000000CF0 /* ClientAwayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000CF0 /* ClientAwayView.swift */; };
 		DD0000000000000000000DF0 /* OutstandingPaymentPrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000DF0 /* OutstandingPaymentPrompt.swift */; };
 		DD0000000000000000000BF1 /* ClientFilterControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000BF0 /* ClientFilterControls.swift */; };
+		DD0000000000000000000CF1 /* ClientAwayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000CF0 /* ClientAwayView.swift */; };
 		DD0000000000000000000DF1 /* OutstandingPaymentPrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000DF0 /* OutstandingPaymentPrompt.swift */; };
 		DD0000000000000000000B91 /* PaymentTrackingSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000B90 /* PaymentTrackingSettings.swift */; };
 		DD0000000000000000000BD2 /* DayAttendance.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000BD2 /* DayAttendance.swift */; };
@@ -199,6 +201,7 @@
 		AA0000000000000000000399 /* ScheduleConflictReview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ScheduleConflictReview.swift; path = Apps/iSlotItShared/ScheduleConflictReview.swift; sourceTree = SOURCE_ROOT; };
 		AA0000000000000000000B10 /* PracticeHoursSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PracticeHoursSettings.swift; path = Apps/iSlotItShared/PracticeHoursSettings.swift; sourceTree = SOURCE_ROOT; };
 		AA0000000000000000000BF0 /* ClientFilterControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ClientFilterControls.swift; path = Apps/iSlotItShared/ClientFilterControls.swift; sourceTree = SOURCE_ROOT; };
+		AA0000000000000000000CF0 /* ClientAwayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ClientAwayView.swift; path = Apps/iSlotItShared/ClientAwayView.swift; sourceTree = SOURCE_ROOT; };
 		AA0000000000000000000DF0 /* OutstandingPaymentPrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OutstandingPaymentPrompt.swift; path = Apps/iSlotItShared/OutstandingPaymentPrompt.swift; sourceTree = SOURCE_ROOT; };
 		AA0000000000000000000B90 /* PaymentTrackingSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PaymentTrackingSettings.swift; path = Apps/iSlotItShared/PaymentTrackingSettings.swift; sourceTree = SOURCE_ROOT; };
 		AA0000000000000000000BD2 /* DayAttendance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DayAttendance.swift; path = Apps/iSlotItShared/DayAttendance.swift; sourceTree = SOURCE_ROOT; };
@@ -449,6 +452,7 @@
 				AA0000000000000000000399 /* ScheduleConflictReview.swift */,
 				AA0000000000000000000B10 /* PracticeHoursSettings.swift */,
 				AA0000000000000000000BF0 /* ClientFilterControls.swift */,
+				AA0000000000000000000CF0 /* ClientAwayView.swift */,
 				AA0000000000000000000DF0 /* OutstandingPaymentPrompt.swift */,
 				AA0000000000000000000B90 /* PaymentTrackingSettings.swift */,
 				AA0000000000000000000BD0 /* VisitStatusIndicators.swift */,
@@ -667,6 +671,7 @@
 				DD0000000000000000000399 /* ScheduleConflictReview.swift in Sources */,
 				DD0000000000000000000B10 /* PracticeHoursSettings.swift in Sources */,
 				DD0000000000000000000BF0 /* ClientFilterControls.swift in Sources */,
+				DD0000000000000000000CF0 /* ClientAwayView.swift in Sources */,
 				DD0000000000000000000DF0 /* OutstandingPaymentPrompt.swift in Sources */,
 				DD0000000000000000000B90 /* PaymentTrackingSettings.swift in Sources */,
 				DD0000000000000000000BD0 /* VisitStatusIndicators.swift in Sources */,
@@ -738,6 +743,7 @@
 				DD0000000000000000000400 /* ScheduleConflictReview.swift in Sources */,
 				DD0000000000000000000B11 /* PracticeHoursSettings.swift in Sources */,
 				DD0000000000000000000BF1 /* ClientFilterControls.swift in Sources */,
+				DD0000000000000000000CF1 /* ClientAwayView.swift in Sources */,
 				DD0000000000000000000DF1 /* OutstandingPaymentPrompt.swift in Sources */,
 				DD0000000000000000000B91 /* PaymentTrackingSettings.swift in Sources */,
 				DD0000000000000000000BD1 /* VisitStatusIndicators.swift in Sources */,

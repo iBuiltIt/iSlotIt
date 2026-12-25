@@ -245,7 +245,7 @@ struct PhoneClientsView: View {
                                      pricing: pricing, history: history,
                                      dataRevision: dataRevision, profilesOnly: profilesOnly,
                                      personalPurchaseAccess: personalPurchaseAccess,
-                                     openHistory: { client in
+                                     openAwayDay: onOpenVisit, openHistory: { client in
                                          let reading = PhoneClientHistoryView.ReadingPosition(needsAttention: attention.contains(client.id))
                                          clientPath.wrappedValue.append(.detail(.history(client, reading)))
                                      },
@@ -346,6 +346,7 @@ private struct PhoneClientDetailView: View {
     let dataRevision: Int
     let profilesOnly: Bool
     let personalPurchaseAccess: PhonePersonalPurchaseAccess?
+    let openAwayDay: (UUID, Date) -> Void
     let openHistory: (Client) -> Void
 
     @Environment(\.scenePhase) private var scenePhase
@@ -380,7 +381,7 @@ private struct PhoneClientDetailView: View {
     init(practice: PhonePractice, initialProfile: ClientProfile, identity: String?, pricing: SessionPricing?,
          history: PhoneScheduleHistory?, dataRevision: Int,
          profilesOnly: Bool, personalPurchaseAccess: PhonePersonalPurchaseAccess?,
-         openHistory: @escaping (Client) -> Void,
+         openAwayDay: @escaping (UUID, Date) -> Void, openHistory: @escaping (Client) -> Void,
          didChange: @escaping (ClientProfile, PhoneProfileEditReceipt?) -> Void, didChangeRelatedData: @escaping () -> Void) {
         self.practice = practice
         self.identity = identity
@@ -391,6 +392,7 @@ private struct PhoneClientDetailView: View {
         self.dataRevision = dataRevision
         self.profilesOnly = profilesOnly
         self.personalPurchaseAccess = personalPurchaseAccess
+        self.openAwayDay = openAwayDay
         self.openHistory = openHistory
         _profile = State(initialValue: initialProfile)
     }
@@ -427,6 +429,13 @@ private struct PhoneClientDetailView: View {
                 }
                 .accessibilityValue(needsAttention ? "Needs Attention" : "")
                 .accessibilityIdentifier("open-client-history")
+            }
+            if !archived && !profilesOnly && !profile.client.hasProfileConflict {
+                Section {
+                    ClientAwayView(store: practice.store, reader: practice.reader, client: profile.client,
+                                   openDay: openAwayDay, revision: dataRevision + relatedRevision, record: { history?.record($0) },
+                                   didSave: relatedDataChanged)
+                }
             }
             profileSections
             if !profilesOnly, !profile.client.hasProfileConflict {
